@@ -82,6 +82,8 @@ it couldn't place, so send that list over.
   - It rolls in along the track as a ball and never says a word. Noelle talks to Kris, and you answer her through two choices.
   - Then it roars and draws its sword, with Chapter 3's own sprites and timing.
   - The fight plays "Nuzlocke". It has 9500 HP. Party damage is 20% lower and FIGHT another 3% lower, so abilities are the way to hit it. At 50% HP it's caught off guard.
+  - Every attack Chapter 3 coded for the knight but never uses (Swordslash, the old sword tunnel, the X attacks, the under-box swords, the combination attack, falling swords, diagonal bullets, the extra tracking-sword mixes and the knight lines) comes in every other turn.
+  - **HoldBreath** is back as Kris's ACT, and it stacks: the first one speeds the SOUL up like in Chapter 3. The second has Kris smile and push through for even more speed. Both play Chapter 1's Red Buster / Dual Heal SOUL shine.
   - It flickers like at the end of the Chapter 3 fight, but there's no swoon this time: Kris cuts it down for real with a plain slash from his kart.
 - **BlackKnife:** the knight's sword, the point of no return.
   - +20 ATK, +3 DEF, and it hits with Chapter 3's BlackShard slash.

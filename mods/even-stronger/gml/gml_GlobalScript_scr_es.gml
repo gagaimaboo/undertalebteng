@@ -295,8 +295,10 @@ function scr_es_addkrisacts()
             continue;
         var xn = scr_es_blackknife() ? "SWOON" : "X-Slash";
         var xc = scr_es_blackknife() ? 250 : 62;
+        // the knight keeps its own HoldBreath (its Chapter 3 code handles it as the second ACT)
+        var hb = (i_ex(global.monsterinstance[i]) && global.monsterinstance[i].object_index == obj_knight_enemy) ? 1 : 0;
         // already in shape?
-        if (global.canact[i][1] == 1 && global.actname[i][1] == xn && global.canact[i][2] == 1 && global.actname[i][2] == "Slashrush" && global.canact[i][3] == 0)
+        if (global.canact[i][1 + hb] == 1 && global.actname[i][1 + hb] == xn && global.canact[i][2 + hb] == 1 && global.actname[i][2 + hb] == "Slashrush" && global.canact[i][3 + hb] == 0)
             continue;
         var hascheck = (global.canact[i][0] == 1 && global.actname[i][0] == "Check");
         for (var k = 0; k < 6; k++)
@@ -308,6 +310,16 @@ function scr_es_addkrisacts()
             global.canactnoe[i][k] = 0;
         }
         var at = hascheck ? 1 : 0;
+        if (hb)
+        {
+            global.canact[i][at] = 1;
+            global.actname[i][at] = "HoldBreath";
+            global.actdesc[i][at] = "";
+            global.actcost[i][at] = 0;
+            global.actactor[i][at] = 1;
+            global.actsimul[i][at] = 0;
+            at++;
+        }
         global.canact[i][at] = 1;
         global.actname[i][at] = xn;
         global.actdesc[i][at] = scr_es_blackknife() ? "Knight's#cut" : "Physical#damage";

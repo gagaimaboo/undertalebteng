@@ -67,3 +67,64 @@ if (scr_es_knightfight())
 if (scr_es_on() && scr_es_blackknife())
     tdamage = max(1, ceil(tdamage * (1 - scr_es_inthedark())));
 @end
+
+@@ gml_Object_obj_knight_enemy_Step_0  # HoldBreath stacks: the second one speeds the SOUL up again
+@find
+if (holdbreathcount > 0 && i_ex(obj_heart))
+{
+    obj_heart.wspeed = 5;
+}
+if (holdbreathcount > 0 && i_ex(obj_knight_roaring2) && i_ex(obj_heart))
+{
+    obj_heart.wspeed = 6;
+}
+@replace
+if (holdbreathcount > 0 && i_ex(obj_heart))
+{
+    obj_heart.wspeed = 4 + min(holdbreathcount, 2);
+}
+if (holdbreathcount > 0 && i_ex(obj_knight_roaring2) && i_ex(obj_heart))
+{
+    obj_heart.wspeed = 5 + min(holdbreathcount, 2);
+}
+@end
+
+@@ gml_Object_obj_knight_enemy_Step_0  # HoldBreath: twice, with Chapter 1's SOUL shine (Red Buster / Dual Heal)
+@find
+holdbreathcount++;
+if (holdbreathcount <= 1)
+{
+    msgsetloc(0, "* Kris held their breath.&* Their heartbeat quickened.&* The SOUL now moves faster./%", "obj_knight_enemy_slash_Step_0_gml_497_0");
+}
+if (holdbreathcount > 1)
+{
+    msgsetloc(0, "* Kris held their breath...&* Kris smiled.&* Nothing happened./%", "obj_knight_enemy_slash_Step_0_gml_415_0");
+}
+scr_battletext_default();
+holdbreathcount = 1;
+@replace
+holdbreathcount++;
+if (holdbreathcount <= 1)
+{
+    msgsetloc(0, "* Kris held their breath.&* Their heartbeat quickened.&* The SOUL now moves faster./%", "obj_knight_enemy_slash_Step_0_gml_497_0");
+    scr_es_soulshine();
+}
+else if (holdbreathcount == 2)
+{
+    msgsetloc(0, "* Kris smiled^1, and through sheer&  determination^1, they managed&  to speed up./", "es_hb_1");
+    msgnextloc("* The SOUL moves even faster!/%", "es_hb_2");
+    scr_es_soulshine();
+}
+else
+{
+    msgsetloc(0, "* Kris held their breath...&* Kris smiled.&* Nothing happened./%", "obj_knight_enemy_slash_Step_0_gml_415_0");
+}
+scr_battletext_default();
+holdbreathcount = min(holdbreathcount, 3);
+@end
+
+@@ gml_Object_obj_knight_enemy_Other_10  # every attack Chapter 3 coded but never uses, mixed into the fight
+@append
+if (scr_es_on())
+    scr_es_knight_pick();
+@end

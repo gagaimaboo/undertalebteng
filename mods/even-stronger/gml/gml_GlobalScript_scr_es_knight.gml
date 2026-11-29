@@ -115,3 +115,62 @@ function scr_es_shake(_sx, _sy, _sp)
         shakespeed = _sp;
     }
 }
+
+// Chapter 1's Red Buster / Dual Heal start: snd_boost, Kris's SOUL shines in his chest, Kris flashes.
+// In the knight fight Kris sits in his kart, so it shines there.
+function scr_es_soulshine()
+{
+    var who = noone;
+    if (instance_exists(obj_herokris))
+        who = instance_find(obj_herokris, 0);
+    with (obj_ch2_scene11a)
+    {
+        if (variable_instance_exists(id, "coaster_kris") && i_ex(coaster_kris) && coaster_kris.actor != -1 && i_ex(coaster_kris.actor))
+            who = coaster_kris.actor;
+    }
+    if (who == noone)
+        exit;
+    snd_play(snd_boost);
+    var a = instance_create(who.x + 30, who.y + 50, obj_animation);
+    with (a)
+    {
+        depth = -20;
+        image_index = 0;
+        image_xscale = 2;
+        image_yscale = 2;
+        image_speed = 1;
+        sprite_index = spr_soulshining;
+    }
+    with (who)
+        scr_oflash();
+}
+
+// Runs in the knight after it picks its attack (its Other_10). Chapter 3's knight never reaches
+// attacks 0, 3, 4, 6, 7, 10, 12, 16, 17 and 20 (phase 1 ends at turn 5, and the rest are never
+// picked at all). Every other turn one of them replaces the regular pick, in this order, then
+// they come around again a bit harder. The roar (9) and its charge-up (-1) are never replaced.
+function scr_es_knight_pick()
+{
+    if (!variable_instance_exists(id, "es_kt"))
+    {
+        es_kt = 0;
+        es_ki = 0;
+    }
+    // test hook: force one (99 = attack 0)
+    if (variable_global_exists("es_kforce") && global.es_kforce != 0)
+    {
+        myattackchoice = (global.es_kforce == 99) ? 0 : global.es_kforce;
+        difficulty = 0;
+        exit;
+    }
+    if (phase == 4 || myattackchoice == -1 || myattackchoice == 9)
+        exit;
+    es_kt++;
+    if ((es_kt % 2) == 0)
+    {
+        var extra = [12, 0, 16, 3, 10, 4, 17, 6, 7, 20];
+        myattackchoice = extra[es_ki % array_length(extra)];
+        difficulty = (es_ki >= array_length(extra)) ? 1 : 0;
+        es_ki++;
+    }
+}
