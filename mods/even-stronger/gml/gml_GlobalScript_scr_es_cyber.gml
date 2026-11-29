@@ -73,6 +73,10 @@ function scr_es_roomstart()
             visible = 0;
         }
     }
+    // a save point right before the rollercoaster (on the platform by its door), so a loss to the
+    // knight doesn't mean the teacups again
+    if (room == room_dw_cyber_teacup_final && global.plot < 64 && !instance_exists(obj_savepoint))
+        instance_create(2540, 1700, obj_savepoint);
     // puzzles: Noelle freezes them (or already has)
     var pf = scr_es_puzzle_flags();
     if (is_array(pf))

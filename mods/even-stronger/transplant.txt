@@ -9,6 +9,14 @@ sprite spr_roaringknight_ball_transition
 sprite spr_roaringknight_idle_overworld
 sprite spr_roaringknight_idle_overworld_sword
 sprite spr_attack_shard
+# the retry scene: the knight waiting with its back turned, turning, drooping, and its power-pulling reach
+object obj_ch3_PTB02_roaringknight_pull_test
+sprite spr_roaringknight_faceaway_eye
+sprite spr_roaringknight_faceaway_turning
+sprite spr_roaringknight_droop
+sprite spr_roaringknight_droop_up
+sprite spr_roaringknight_reach_base
+sound snd_knight_stretch
 # its pattern types, in a controller of its own (Chapter 2 keeps its obj_dbulletcontroller)
 dbc obj_es_kdbc 98 99 101 102 103 104 105 106 107 108 109 151 152 153 154
 rename obj_dbulletcontroller obj_es_kdbc

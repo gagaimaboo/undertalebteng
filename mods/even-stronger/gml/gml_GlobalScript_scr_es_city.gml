@@ -37,6 +37,12 @@ function scr_es_scene11a_step()
         es_tt = 0;
         es_tornado = noone;
         es_bhp = 0;
+        // back on the coaster after losing to the knight: it's already waiting (see scr_es_rc_retry)
+        es_retry = scr_es_rc_retry();
+        es_beam = 0;
+        es_bm = noone;
+        es_bmt = 0;
+        es_ice = noone;
         // Kris and Noelle take the first two cars; Berdly's car waits offscreen
         coaster_ralsei.x = -2000;
         coaster_berdly.x = -2000;
@@ -116,6 +122,11 @@ function scr_es_scene11a_step()
         c_var_instance(id, "looptrack", true);
         c_var_instance(id, "loopcity", true);
         c_wait(60);
+        if (es_retry)
+        {
+            scr_es_rc_retry_scene();
+            exit;
+        }
 
         // Queen catches up. No capsules: she brought Berdly instead.
         c_sel(qu);
@@ -309,6 +320,8 @@ function scr_es_scene11a_step()
     if (con == 20 && !instance_exists(obj_cutscene_master))
     {
         con = 21;
+        // from here on, coming back to the coaster skips straight to the knight
+        scr_es_rc_mark(1);
         global.es_kfight = 1;
         global.es_kdone = 0;
         global.flag[9] = 2;
@@ -405,6 +418,7 @@ function scr_es_scene11a_step()
     if (con == 49 && !i_ex(obj_cutscene_master))
     {
         con = 60;
+        scr_es_rc_mark(0);
         snd_free_all();
         global.plot = 64;
         room_goto(room_dw_city_intro);
@@ -624,6 +638,84 @@ function scr_es_scene11a_fx()
             kn.visible = 1;
             kn.state = 0;
             es_roar = 3;
+        }
+    }
+    // the retry: the knight reaches for Noelle's power (Chapter 3's reach at Toriel), and it freezes
+    if (es_beam == 1 && i_ex(kn))
+    {
+        es_beam = 10;
+        es_bm = instance_create(kn.x, kn.y, obj_ch3_PTB02_roaringknight_pull_test);
+        es_bm.depth = kn.depth - 5;
+        es_bm.base_sprite = spr_roaringknight_reach_base;
+        // where Noelle's rider is drawn on her sleigh (same as scr_es_berdly_rider_xy)
+        var cs = coaster_susie;
+        es_bm.es_ex = cs.x + cs.sinerx + cs.character_offset_x + 24;
+        es_bm.es_ey = cs.y + cs.sinery + cs.character_offset_y + 36;
+        kn.state = 4;
+        kn.hover_pause = true;
+        kn.visible = 0;
+        snd_play_x(snd_knight_stretch, 1, 0.6);
+    }
+    if (es_beam == 2 && i_ex(es_bm))
+    {
+        es_beam = 11;
+        // snapshot the beam as it is, then freeze the snapshot
+        var cx = camerax();
+        var cy = cameray();
+        var trix = (es_bm.hand_x_pos + 16) - cx;
+        var triy = (es_bm.hand_y_pos + 12) - cy;
+        var hh = es_bm.triheight;
+        var ex = -100;
+        var ey = es_bm.es_ey - cy;
+        var sf = surface_create(640, 480);
+        surface_set_target(sf);
+        draw_clear_alpha(c_black, 0);
+        draw_set_color(c_purple);
+        draw_set_alpha(0.75);
+        draw_triangle(trix, triy, ex, ey + hh, ex + 20, ey - hh, false);
+        draw_set_alpha(1);
+        surface_reset_target();
+        var spr = sprite_create_from_surface(sf, 0, 0, 640, 480, false, false, 0, 0);
+        surface_free(sf);
+        es_ice = instance_create(cx, cy, obj_es_icebeam);
+        es_ice.sprite_index = spr;
+        es_ice.depth = es_bm.depth - 1;
+        es_ice.bx0 = 0;
+        es_ice.bx1 = min(640, trix);
+        es_ice.by0 = max(0, min(ey - hh, triy));
+        es_ice.by1 = min(480, max(ey + hh, triy));
+        // the real beam stops pulling (its shape stays in the ice)
+        es_bm.con = 8;
+        es_bm.triheight = 0;
+    }
+    if (es_beam == 3)
+    {
+        es_beam = 12;
+        es_bmt = 0;
+        with (es_ice)
+            con = 1;
+        snd_play(snd_break2);
+        scr_es_sndx(snd_glassbreak, 1, 0.9);
+        scr_es_shake(8, 8, 2);
+        if (i_ex(es_bm))
+            es_bm.con = 7;
+    }
+    if (es_beam == 12)
+    {
+        es_bmt++;
+        if (es_bmt == 17)
+        {
+            with (es_bm)
+                instance_destroy();
+            if (i_ex(kn))
+            {
+                kn.state = 0;
+                kn.hover_pause = false;
+                kn.visible = 1;
+                kn.sprite_index = spr_roaringknight_idle_overworld;
+                kn.image_speed = 0;
+            }
+            es_beam = 13;
         }
     }
     // the sword: the cutscene knight's own draw-sword sequence
@@ -1382,4 +1474,108 @@ function scr_es_swoon_cuts()
     scr_es_snd("es_snd_knight_cut2", 8, 0.12);
     scr_es_snd("es_snd_knight_cut2", 8, 0.18);
     scr_es_snd("es_snd_knight_cut2", 8, 0.24);
+}
+
+// Coming back to the coaster after losing to the knight. Remembered in memory and in a small file
+// next to the saves (a game over reloads the save from before the coaster).
+function scr_es_rc_retry()
+{
+    if (variable_global_exists("es_rc_try") && global.es_rc_try == 1)
+        return 1;
+    ini_open("es_progress.ini");
+    var v = ini_read_real("coaster", "file" + string(global.filechoice), 0);
+    ini_close();
+    return v;
+}
+
+function scr_es_rc_mark(_v)
+{
+    global.es_rc_try = _v;
+    ini_open("es_progress.ini");
+    ini_write_real("coaster", "file" + string(global.filechoice), _v);
+    ini_close();
+}
+
+// The retry: no Queen, no Berdly. The knight already stands on the track with its back turned,
+// like Chapter 3's PTB02: its eye glints, it turns, droops, looks up, and reaches for Noelle's
+// power. The reach freezes like a frozen enemy and shatters. Then it draws its sword.
+function scr_es_rc_retry_scene()
+{
+    // Berdly's car fight already happened in this world
+    global.flag[2452] += 1;
+    kn = instance_create(1420, coaster_berdly.y - 70, obj_ch3_PTB02_roaringknight);
+    kn.sprite_index = spr_roaringknight_faceaway_eye;
+    kn.image_index = 0;
+    kn.image_speed = 0;
+    kn.ystart = kn.y;
+    kn.depth = coaster_berdly.depth - 10;
+    kn.visible = 0;
+    es_kin = 3;
+    c_var_instance(kn, "visible", 1);
+    c_mus2("initloop", "knight_appears.ogg", 0);
+    c_mus2("volume", 0, 0);
+    c_mus2("volume", 1, 120);
+    c_wait(90);
+    c_msgside("bottom");
+    c_speaker("noelle");
+    c_msgsetloc(0, "\\E6* ...Kris./", "es_rt_1");
+    c_msgnextloc("\\E6* It's..^1. waiting for us./%", "es_rt_2");
+    c_talk_wait();
+    c_wait(30);
+    // its eye glints
+    c_var_instance(kn, "eye_shine", true);
+    c_var_lerp_instance(kn, "eye_shine_anim", 0, 3, 6);
+    c_soundplay(snd_stardrop);
+    c_wait(15);
+    c_var_lerp_instance(kn, "eye_shine_anim", 3, 0, 6);
+    c_wait(6);
+    c_var_instance(kn, "eye_shine", false);
+    c_wait(5);
+    // it turns around
+    c_var_instance(kn, "sprite_index", spr_roaringknight_faceaway_turning);
+    c_var_instance(kn, "state", 0);
+    c_var_instance(kn, "image_index", 0);
+    c_var_instance(kn, "image_speed", 0);
+    c_wait(10);
+    c_var_instance(kn, "image_index", 1);
+    c_wait(10);
+    c_var_instance(kn, "image_index", 2);
+    c_wait(30);
+    c_var_instance(kn, "image_speed", 0.2);
+    c_wait(36);
+    c_var_instance(kn, "sprite_index", spr_roaringknight_droop);
+    c_var_instance(kn, "image_index", 0);
+    c_var_instance(kn, "image_speed", 0.1);
+    c_wait(90);
+    c_var_instance(kn, "sprite_index", spr_roaringknight_droop_up);
+    c_var_instance(kn, "image_index", 0);
+    c_var_instance(kn, "image_speed", 0.2);
+    c_wait(30);
+    c_var_instance(kn, "image_speed", 0);
+    c_wait(30);
+    // it reaches for her power
+    c_var_instance(id, "es_beam", 1);
+    c_wait(8);
+    c_var_instance(id, "es_shock", 1);
+    c_wait(90);
+    c_speaker("noelle");
+    c_msgsetloc(0, "\\E6* It's..^1. pulling at me.../%", "es_rt_3");
+    c_talk_wait();
+    c_wait(30);
+    c_msgsetloc(0, "\\E7* ...no./%", "es_rt_4");
+    c_talk_wait();
+    // it freezes, then breaks
+    c_var_instance(id, "es_beam", 2);
+    c_wait(60);
+    c_var_instance(id, "es_beam", 3);
+    c_wait(60);
+    c_var_instance(id, "es_shock", 0);
+    c_speaker("noelle");
+    c_msgsetloc(0, "\\E7* Don't. Touch. Me./%", "es_rt_5");
+    c_talk_wait();
+    c_wait(30);
+    c_mus("free_all");
+    c_var_instance(id, "es_sword", 1);
+    c_wait(140);
+    c_var_instance(id, "con", 20);
 }

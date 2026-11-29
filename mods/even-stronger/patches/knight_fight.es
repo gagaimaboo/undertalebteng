@@ -128,3 +128,25 @@ holdbreathcount = min(holdbreathcount, 3);
 if (scr_es_on())
     scr_es_knight_pick();
 @end
+
+@@ gml_Object_obj_ch3_PTB02_roaringknight_pull_test_Draw_0  # the reach aims at Noelle (es_ex/es_ey) instead of off-screen left
+@find
+var trix = x + handx + 16;
+@after
+var _ex = variable_instance_exists(id, "es_ex") ? es_ex : (camerax() - 100);
+var _ey = variable_instance_exists(id, "es_ey") ? es_ey : triy;
+@end
+
+@@ gml_Object_obj_ch3_PTB02_roaringknight_pull_test_Draw_0  # (the beam)
+@find
+draw_triangle(trix, triy, camerax() - 100, triy + triheight, camerax() - 80, triy - triheight, false);
+@replace
+draw_triangle(trix, triy, camerax() - 100, _ey + triheight, camerax() - 80, _ey - triheight, false);
+@end
+
+@@ gml_Object_obj_ch3_PTB02_roaringknight_pull_test_Draw_0  # (its particles come from her)
+@find
+var particle = instance_create(camerax() - 80, triy + random_range(-triheight * 0.8, triheight * 0.8), obj_marker);
+@replace
+var particle = instance_create(_ex, _ey + random_range(-triheight * 0.5, triheight * 0.5), obj_marker);
+@end
