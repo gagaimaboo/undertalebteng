@@ -8,6 +8,7 @@
 //   2454  freezes this playthrough
 //   2455  Noelle has killed (outside the opening fight): weird-route sprites from now on
 //   2456  Berdly killed: LV 3
+//   2457-2459  the secret rings (scr_es_rings)
 //
 // spells added: 40 X-Slash (Kris), 41 Slashrush (Kris), 42 FrostNova (Noelle)
 
@@ -99,7 +100,10 @@ function scr_es_markslashkill(argument0, argument1)
 function scr_es_countkill(argument0)
 {
     if (global.flag[51 + argument0] == 1 || global.flag[51 + argument0] == 6)
+    {
         global.flag[2452] += 1;
+        scr_es_ring_onkill();
+    }
     if (global.flag[51 + argument0] == 6)
     {
         global.flag[2454] += 1;

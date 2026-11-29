@@ -26,7 +26,7 @@ namespace EvenStronger;
 
 static class Program
 {
-    const string Version = "0.1.38";
+    const string Version = "0.1.39";
     const string BackupName = "data.win.even_stronger_backup";
     const string MarkerCode = "gml_GlobalScript_scr_es_version";
 
@@ -369,7 +369,7 @@ static class Program
         // art/*.png: the mod's own sprite edits (Noelle's late-game sprites), loaded with sprite_add
         if (modDir != null)
         {
-            foreach (var (sub, pat) in new[] { ("music", "*.ogg"), ("art", "*.png") })
+            foreach (var (sub, pat) in new[] { ("music", "*.ogg"), ("art", "*.png"), ("art", "*.txt") })
             {
                 string d = Path.Combine(modDir, sub);
                 if (Directory.Exists(d))

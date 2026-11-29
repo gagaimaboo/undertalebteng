@@ -91,7 +91,10 @@ if (t == 90 && hitdone == 0)
             global.hittarget[s] = 0;
             if (damage >= global.monsterhp[s] && i_ex(global.monsterinstance[s]))
             {
-                if (global.monsterinstance[s].freezable == 1)
+                if (scr_es_noellekill(s, damage))
+                {
+                }
+                else if (global.monsterinstance[s].freezable == 1)
                     global.flag[51 + s] = 6;
                 else
                     scr_es_markslashkill(s, damage);

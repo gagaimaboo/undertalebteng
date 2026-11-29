@@ -94,6 +94,9 @@ it couldn't place, so send that list over.
   - **InTheDark:** the party takes 5% less damage in boss and miniboss fights and 2% less everywhere else.
   - Kris's FIGHT works again (about 180 on a good hit), and Noelle's FIGHT does its full vanilla damage from here on.
   - X-Slash becomes **SWOON** (100% TP, about 750 damage, scales with ATK): the Roaring Knight's swoon. The screen goes black, one white slash, the low cuts, the big hit and a red SWOON.
+- **Noelle's secret rings** (both past the ThornRing, both optional):
+  - **ToxicRing** (+16 ATK, +16 MAG): Spamton sells it for 500 after his city fight. His shop stays open even if you killed him, unlike vanilla. It slowly poisons Noelle in battle (worse than the ThornRing) and cuts her ice spells' TP cost to 40%. Her magic turns **acid**: her spells glow green, and whatever they kill melts into a bubbling puddle instead of freezing.
+  - **BloodRing** (+22 ATK, +24 MAG): once Berdly is dead, the weird route's path north of his city alley opens. The ring is caught on the ladder of the manhole at the end (the manhole itself leads nowhere in the mod). It drains Noelle harder still and cuts ice spells to 25% TP. Every kill gives her back a fifth of her HP. Her magic turns to **blood**: her spells glow red, and her kills turn to dust like Kris's, never frozen.
 - **FIGHT kills:** a kill with Kris's or Noelle's FIGHT gets the same death as an X-Slash kill.
 - **Into the city:**
   - Noelle climbs out of the trash with you.

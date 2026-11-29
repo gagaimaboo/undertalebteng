@@ -187,6 +187,23 @@ function scr_es_test_tick()
                 // how many music streams are alive, and is the battle song playing
                 scr_es_test_log("astreams=" + string(instance_number(obj_astream)) + " batmusic=" + string(audio_is_playing(global.batmusic[1])));
                 break;
+            case "weapon":
+                scr_weaponget(real(n1));
+                break;
+            case "equip4":
+                // equip4 <weapon id>: straight onto Noelle (costs refresh like an equip)
+                global.charweapon[4] = real(n1);
+                scr_spellinfo_all();
+                break;
+            case "shopsel":
+                // shopsel <row>: Spamton's BUY list with the cursor on that row
+                with (obj_shop_ch2_spamton)
+                {
+                    menu = 1;
+                    menuc[1] = real(n1);
+                    onebuffer = 2;
+                }
+                break;
             case "lvup":
                 scr_es_berdly_lv();
                 break;

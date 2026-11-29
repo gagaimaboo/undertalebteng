@@ -12,3 +12,6 @@ pieces = [];
 rain = [];
 hitdone = 0;
 flash = 0;
+
+// the rings change what her magic looks like
+tint = scr_es_ringtint();

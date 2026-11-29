@@ -29,6 +29,7 @@
     <EmbeddedResource Include="../transplant.txt" LogicalName="transplant.txt" />
     <EmbeddedResource Include="../music/*.ogg" LogicalName="music/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../art/*.png" LogicalName="art/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../art/*.txt" LogicalName="art/%(Filename)%(Extension)" />
     <!-- UTMT's per-game decompiler definitions, unpacked to a temp folder at run time -->
     <EmbeddedResource Include="$(UTMT)/UndertaleModLib/GameSpecificData/**/*.json" LogicalName="gsd/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

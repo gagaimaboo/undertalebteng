@@ -8,3 +8,4 @@ obj_es_whitein depth=-12000
 obj_es_swoonatk depth=-9500
 obj_es_icebeam depth=-400
 obj_es_vapor depth=-400
+obj_es_melt depth=-10
