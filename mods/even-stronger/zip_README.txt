@@ -14,5 +14,6 @@ The "Chapter Select" button in the file menu doesn't go anywhere here
 
 Credits
 - DELTARUNE by Toby Fox. This package is built from your own copy of the game.
+- Berdly's death: Undertale's vaporize effect and sound, by Toby Fox.
 - Roaring Knight fight: "Nuzlocke" by wd gaster (photons_negative) and
   audacitation. Go check them out, they make some very good fan tracks!

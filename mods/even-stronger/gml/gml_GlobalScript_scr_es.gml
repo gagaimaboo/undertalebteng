@@ -7,6 +7,7 @@
 //   2453  opening done
 //   2454  freezes this playthrough
 //   2455  Noelle has killed (outside the opening fight): weird-route sprites from now on
+//   2456  Berdly killed: LV 3
 //
 // spells added: 40 X-Slash (Kris), 41 Slashrush (Kris), 42 FrostNova (Noelle)
 

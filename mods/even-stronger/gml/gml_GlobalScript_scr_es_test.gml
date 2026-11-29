@@ -177,6 +177,15 @@ function scr_es_test_tick()
                 // the pre-swoon sound stack, for listening tests
                 scr_es_swoon_cuts();
                 break;
+            case "vapor":
+                // vapor <sprite name>: Undertale's death on that sprite, mid-screen at 2x
+                var _vp = instance_create(camerax() + 260, cameray() + 140, obj_es_vapor);
+                _vp.sprite_index = asset_get_index(n1);
+                _vp.depth = -5000;
+                break;
+            case "lvup":
+                scr_es_berdly_lv();
+                break;
             case "cut1":
                 scr_es_snd("es_snd_knight_cut2", 1, 1);
                 break;

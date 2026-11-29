@@ -189,3 +189,11 @@ global.flag[926]++;
 if (scr_es_on() && global.flag[50] == 1)
     global.flag[50] = 6;
 @end
+
+@@ gml_Object_obj_darkcontroller_Draw_0  # LV 3 once a Lightner is dead
+@find
+var ch_y;
+@before
+if (global.flag[2456] == 1)
+    falselv = "3";
+@end

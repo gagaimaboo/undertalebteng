@@ -18,6 +18,7 @@ function scr_es_scene11a_step()
         es_boom = 0;
         es_boomt = 0;
         es_bdie = 0;
+        es_blv = 0;
         es_kin = 0;
         es_kt = 0;
         es_roar = 0;
@@ -275,7 +276,12 @@ function scr_es_scene11a_step()
             c_talk_wait();
             c_wait(20);
             c_var_instance(id, "es_bdie", 1);
-            c_wait(110);
+            c_wait(70);
+            c_var_instance(id, "es_blv", 1);
+            c_speaker("no_name");
+            c_msgsetloc(0, "* Your LOVE increased./%", "es_rc_lv");
+            c_talk_wait();
+            c_wait(30);
             // the knight rolls in along the track
             c_var_instance(id, "es_kin", 1);
             // Chapter 3's knight ambience, fading in
@@ -466,6 +472,18 @@ function scr_es_scene11a_step()
 }
 
 // where Berdly's rider is drawn (obj_coaster draws its actor at x + offset, scale 2)
+// LV 3 (the party menu, the save file and the light world all read it), with the stats to match
+function scr_es_berdly_lv()
+{
+    if (global.flag[2456] == 1)
+        exit;
+    global.flag[2456] = 1;
+    snd_play(snd_levelup);
+    global.lv = max(global.lv, 3);
+    global.llv = max(global.llv, 3);
+    scr_levelup();
+}
+
 function scr_es_berdly_rider_xy()
 {
     var cb = coaster_berdly;
@@ -572,14 +590,22 @@ function scr_es_scene11a_fx()
     {
         es_bdie = 2;
         var r = scr_es_berdly_rider_xy();
-        var d = instance_create(r[0] - (sprite_get_xoffset(r[2]) * 2), r[1] - (sprite_get_yoffset(r[2]) * 2), obj_deathanim);
+        // a Lightner: Undertale's death, not a Darkner's red dust
+        var d = instance_create(r[0] - (sprite_get_xoffset(r[2]) * 2), r[1] - (sprite_get_yoffset(r[2]) * 2), obj_es_vapor);
         d.sprite_index = r[2];
         d.image_index = 0;
-        d.image_xscale = 2;
-        d.image_yscale = 2;
         d.depth = coaster_berdly.depth - 1;
+        d.follow = coaster_berdly;
+        d.fx = d.x - (coaster_berdly.x + coaster_berdly.sinerx);
+        d.fy = d.y - (coaster_berdly.y + coaster_berdly.sinery);
         coaster_berdly.character_offset_y = 9999;
         global.flag[2452] += 1;
+    }
+    // killing a Lightner is worth more than any Darkner: LV 3
+    if (es_blv == 1)
+    {
+        es_blv = 2;
+        scr_es_berdly_lv();
     }
     // the knight (Chapter 3's own cutscene knight): rolls in as a ball, unrolls, hovers
     if (es_kin == 1)
