@@ -1696,6 +1696,15 @@ function scr_es_mice_tick()
     }
     if (room == room_dw_city_mice3)
     {
+        // built unsolved anyway (a save from past the second room): mark it solved and build it again.
+        // The solved room's own creation code removes the controller, so this only happens once.
+        if (instance_exists(obj_controller_city_mice3))
+        {
+            global.flag[379] = 1;
+            global.plot = max(global.plot, 78);
+            room_restart();
+            exit;
+        }
         global.flag[379] = 1;
         global.plot = max(global.plot, 78);
     }
