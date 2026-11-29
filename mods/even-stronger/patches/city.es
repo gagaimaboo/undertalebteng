@@ -242,3 +242,21 @@ if (scr_es_on() && scr_es_city_frozen())
     exit;
 }
 @end
+
+@@ gml_Object_obj_ch2_city_car_a_Step_0  # the Queen car ride: Kris and Noelle alone, no traffic, wind (scr_es_cardrive)
+@prepend
+if (scr_es_on() && global.plot < 80)
+{
+    scr_es_car_a_step();
+    exit;
+}
+@end
+
+@@ gml_Object_obj_caradventure_car_Step_0  # the ride itself: no traffic, Noelle talks instead of Queen
+@prepend
+if (scr_es_on() && room == room_dw_city_traffic_4)
+{
+    scr_es_cardrive_step();
+    exit;
+}
+@end

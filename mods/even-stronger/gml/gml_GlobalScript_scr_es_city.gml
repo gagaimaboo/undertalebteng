@@ -1656,6 +1656,9 @@ function scr_es_city_music_tick()
         exit;
     if (!variable_global_exists("currentsong") || !is_array(global.currentsong) || array_length(global.currentsong) < 2)
         exit;
+    // a song a scene wants at its own speed (the car ride's wind)
+    if (variable_global_exists("es_musfree") && global.es_musfree == 1)
+        exit;
     // the battery acid scene's King track keeps its own (barely slowed) speed
     with (obj_ch2_scene13)
     {
