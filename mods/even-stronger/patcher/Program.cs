@@ -26,7 +26,7 @@ namespace EvenStronger;
 
 static class Program
 {
-    const string Version = "0.1.27";
+    const string Version = "0.1.28";
     const string BackupName = "data.win.even_stronger_backup";
     const string MarkerCode = "gml_GlobalScript_scr_es_version";
 
@@ -366,19 +366,23 @@ static class Program
         string outDir = Path.Combine(chDir, "even_stronger");
         Directory.CreateDirectory(outDir);
         int n = 0;
+        // art/*.png: the mod's own sprite edits (Noelle's late-game sprites), loaded with sprite_add
         if (modDir != null)
         {
-            string d = Path.Combine(modDir, "music");
-            if (Directory.Exists(d))
-                foreach (var f in Directory.GetFiles(d, "*.ogg")) { File.Copy(f, Path.Combine(outDir, Path.GetFileName(f)), true); n++; }
+            foreach (var (sub, pat) in new[] { ("music", "*.ogg"), ("art", "*.png") })
+            {
+                string d = Path.Combine(modDir, sub);
+                if (Directory.Exists(d))
+                    foreach (var f in Directory.GetFiles(d, pat)) { File.Copy(f, Path.Combine(outDir, Path.GetFileName(f)), true); n++; }
+            }
         }
         else
         {
             var asm = Assembly.GetExecutingAssembly();
-            foreach (var r in asm.GetManifestResourceNames().Where(x => x.StartsWith("music/")))
+            foreach (var r in asm.GetManifestResourceNames().Where(x => x.StartsWith("music/") || x.StartsWith("art/")))
             {
                 using var s = asm.GetManifestResourceStream(r);
-                using var f = File.Create(Path.Combine(outDir, r.Substring(6)));
+                using var f = File.Create(Path.Combine(outDir, r.Substring(r.IndexOf('/') + 1)));
                 s.CopyTo(f);
                 n++;
             }

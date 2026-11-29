@@ -10,6 +10,7 @@ if (roomtimer == 2)
     scr_es_roomstart();
 scr_es_cyber_music_tick();
 scr_es_city_music_tick();
+scr_es_noelle_art_tick();
 if (global.flag[2455] == 1)
 {
     with (obj_caterpillarchara)

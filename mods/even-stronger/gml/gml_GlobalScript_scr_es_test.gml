@@ -168,6 +168,15 @@ function scr_es_test_tick()
             case "flag":
                 global.flag[real(n1)] = real(n2);
                 break;
+            case "spr":
+                // spr <sprite name> <frame>: shows that frame (2x) in a grid on screen
+                if (!variable_global_exists("es_sprn"))
+                    global.es_sprn = 0;
+                var _sm = scr_dark_marker(camerax() + 40 + ((global.es_sprn mod 6) * 100), cameray() + 120 + (floor(global.es_sprn / 6) * 130), asset_get_index(n1));
+                global.es_sprn++;
+                _sm.image_index = real(n2);
+                _sm.depth = -5000;
+                break;
             case "getflag":
                 scr_es_test_log("flag[" + n1 + "]=" + string(global.flag[real(n1)]));
                 break;

@@ -486,3 +486,40 @@ function scr_es_noelle_sad_sprites()
     lsprite = spr_noelle_walk_left_sad_dw;
     usprite = spr_noelle_walk_up_dw;
 }
+
+// Noelle's late-game sprites (the player's own edits, shipped in even_stronger/): from the knight
+// fight on, they're copied over the game's own sprites, so every place that uses them shows the new
+// ones. The originals are kept, so loading an earlier save puts them back.
+function scr_es_noelle_art_tick()
+{
+    if (!variable_global_exists("es_nart"))
+    {
+        global.es_nart = 0;
+        global.es_nart_list = -1;
+    }
+    var want = (global.flag[2471] == 1 || scr_es_knightfight()) ? 1 : 0;
+    if (want == global.es_nart)
+        exit;
+    if (!is_array(global.es_nart_list))
+    {
+        var L = [[spr_noelle_walk_left_lw, "es_noelle_walk_left_lw"], [spr_noelle_walk_right_lw, "es_noelle_walk_right_lw"], [spr_noelleb_act, "es_noelleb_act"], [spr_noelleb_battleintro_sideb, "es_noelleb_battleintro_sideb"]];
+        global.es_nart_list = [];
+        for (var i = 0; i < array_length(L); i++)
+        {
+            var t = L[i][0];
+            var path = working_directory + "even_stronger/" + L[i][1] + ".png";
+            if (!file_exists(path))
+                continue;
+            var custom = sprite_add(path, sprite_get_number(t), false, false, sprite_get_xoffset(t), sprite_get_yoffset(t));
+            if (custom < 0)
+                continue;
+            array_push(global.es_nart_list, [t, custom, sprite_duplicate(t)]);
+        }
+    }
+    for (var j = 0; j < array_length(global.es_nart_list); j++)
+    {
+        var e = global.es_nart_list[j];
+        sprite_assign(e[0], want ? e[1] : e[2]);
+    }
+    global.es_nart = want;
+}

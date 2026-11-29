@@ -36,3 +36,14 @@ dsprite = spr_noelle_walk_down_dw;
 if (scr_es_noelle_changed())
     scr_es_noelle_sad_sprites();
 @end
+
+@@ gml_Object_obj_encounterbasic_Create_0  # battle intro: changed Noelle uses the weird-route intro
+@find
+var _sideb = scr_sideb_get_phase();
+c[1].sprite_index = spr_noelleb_battleintro;
+if (_sideb >= 2)
+@replace
+var _sideb = scr_sideb_get_phase();
+c[1].sprite_index = spr_noelleb_battleintro;
+if (_sideb >= 2 || scr_es_noelle_changed())
+@end
