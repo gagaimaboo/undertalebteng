@@ -102,7 +102,7 @@ it couldn't place, so send that list over.
   - Noelle climbs out of the trash with you.
   - At the split nobody leaves.
   - In the alley where vanilla Noelle joins, Queen comes looking for Berdly, sees who's standing there, and backs away. Slowly.
-- **Queen's battery acid scene:** mostly vanilla, with new lines. She's drunk at the bar waiting for Berdly to call, still throws her glasses, walks over the shards and talks about her frozen city full of dust. Noelle's box disguise, the arcade machine and Berdly's statue are gone. Then Kris draws the sword, and Chapter 1's "Never better." music creeps in, slowed. Queen backs off and Kris keeps sliding after her. At the last step he swings and misses, and Queen runs on ahead.
+- **Queen's battery acid scene:** mostly vanilla, with new lines. She's drunk at the bar waiting for Berdly to call, still throws her glasses, walks over the shards and talks about her frozen city full of dust. Noelle's box disguise, the arcade machine and Berdly's statue are gone. Then Kris draws the sword, and Chapter 1's "Never better." music creeps in, slightly slowed. Queen backs off and Kris keeps sliding after her. At the last step he swings and misses, and Queen runs on ahead.
 - **The city:** it plays as vanilla's own weird route. Kills count the same as freezes for its events.
   - Every car on the roads is frozen in place, drawn like the frozen enemies in the overworld. Nothing new drives in. You can walk right past them, and Noelle isn't scared crossing the roads anymore.
   - The carnival's cotton candy stand is empty.

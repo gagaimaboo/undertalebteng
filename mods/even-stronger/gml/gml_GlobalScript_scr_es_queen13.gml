@@ -246,7 +246,7 @@ function scr_es_scene13()
     c_soundplay(snd_weaponpull);
     c_wait(20);
     c_mus2("initloop", "GALLERY.ogg", 0);
-    c_mus2("pitch", 0.7);
+    c_mus2("pitch", 0.9);
     c_sel(qu);
     c_emote("!", 25);
     c_shakeobj();
