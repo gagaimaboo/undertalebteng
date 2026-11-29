@@ -1,4 +1,7 @@
 // Chapter 3's obj_dw_ch3_tvsnow layers, heavier: more opaque, plus two extra layers
+// not over battles
+if (global.fighting == 1 || instance_exists(obj_battlecontroller))
+    exit;
 if (view_current == 0)
 {
     var xpos = camerax() * 0.75;

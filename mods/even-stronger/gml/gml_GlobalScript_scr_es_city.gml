@@ -1622,7 +1622,7 @@ function scr_es_frozencar_draw()
     }
 }
 
-// Cyber City's music, slowed to a fifteenth (outside battles)
+// Cyber City's music, slowed to a quarter (outside battles)
 function scr_es_city_music_tick()
 {
     if (!scr_es_city_frozen() || global.fighting == 1)
@@ -1631,5 +1631,5 @@ function scr_es_city_music_tick()
         exit;
     var s = global.currentsong[1];
     if (audio_is_playing(s))
-        audio_sound_pitch(s, 1 / 15);
+        audio_sound_pitch(s, 1 / 4);
 }
