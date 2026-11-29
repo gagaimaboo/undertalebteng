@@ -170,7 +170,10 @@ function scr_es_car_a_step()
         c_wait(30);
         c_msc(24520);
         c_talk_wait();
-        c_wait(30);
+        // the weird route's sting: from here on, Noelle isn't holding back anymore
+        c_wait(40);
+        c_soundplay(snd_ominous);
+        c_wait(90);
         c_panobj(kr_actor, 15);
         c_wait(16);
         c_pannable(0);
@@ -190,6 +193,7 @@ function scr_es_car_a_step()
         global.interact = 0;
         global.facing = 0;
         global.es_musfree = 0;
+        global.flag[2465] = 1;
         if (global.flag[465] == 0)
             global.flag[465] = 1;
         // Noelle comes along on foot

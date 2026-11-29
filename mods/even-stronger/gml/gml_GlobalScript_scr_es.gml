@@ -9,6 +9,7 @@
 //   2455  Noelle has killed (outside the opening fight): weird-route sprites from now on
 //   2456  Berdly killed: LV 3
 //   2457-2459  the secret rings (scr_es_rings)
+//   2465  Noelle turned, after the car ride (the weird route sting)
 //
 // spells added: 40 X-Slash (Kris), 41 Slashrush (Kris), 42 FrostNova (Noelle)
 
