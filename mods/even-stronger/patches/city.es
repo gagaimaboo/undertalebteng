@@ -129,3 +129,27 @@ if (scr_es_on() && global.plot < 95 && con != 0)
     exit;
 }
 @end
+
+@@ gml_Object_obj_traffic_car_Step_0  # Cyber City: every car is frozen where it stands
+@prepend
+if (scr_es_on() && scr_es_city_frozen())
+    active = 0;
+@end
+
+@@ gml_Object_obj_traffic_car_Draw_0  # (drawn like a frozen overworld enemy)
+@prepend
+if (scr_es_on() && scr_es_city_frozen())
+{
+    scr_es_frozencar_draw();
+    exit;
+}
+@end
+
+@@ gml_Object_obj_traffic_car_generator_Step_0  # (the roads still fill up once, then nothing new drives in)
+@find
+    prepopulate = 0;
+}
+@after
+if (scr_es_on() && scr_es_city_frozen())
+    exit;
+@end

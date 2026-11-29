@@ -73,6 +73,9 @@ function scr_es_roomstart()
             visible = 0;
         }
     }
+    // Cyber City: a little snow
+    if (scr_es_city_frozen() && !instance_exists(obj_es_snow))
+        instance_create(0, 0, obj_es_snow);
     // a save point right before the rollercoaster (on the platform by its door), so a loss to the
     // knight doesn't mean the teacups again
     if (room == room_dw_cyber_teacup_final && global.plot < 64 && !instance_exists(obj_savepoint))

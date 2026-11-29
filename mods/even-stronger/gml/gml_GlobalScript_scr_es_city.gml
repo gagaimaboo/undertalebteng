@@ -1579,3 +1579,57 @@ function scr_es_rc_retry_scene()
     c_wait(140);
     c_var_instance(id, "con", 20);
 }
+
+// ---- Cyber City after the freeze: frozen traffic, a little snow ----
+function scr_es_city_frozen()
+{
+    return string_pos("room_dw_city", room_get_name(room)) == 1;
+}
+
+// obj_frozennpc's look: the sprite, ice-colored copies offset by 2 over it, and a pale additive glaze
+function scr_es_frozen_sprite(_spr, _ix, _x, _y, _xs, _ys)
+{
+    var ice = merge_color(c_navy, c_white, 0.8);
+    draw_sprite_ext(_spr, _ix, _x, _y, _xs, _ys, 0, c_white, 1);
+    d3d_set_fog(true, ice, 0, 0);
+    draw_sprite_ext(_spr, _ix, _x - 2, _y - 2, _xs, _ys, 0, c_blue, 0.8);
+    draw_sprite_ext(_spr, _ix, _x + 2, _y - 2, _xs, _ys, 0, c_blue, 0.4);
+    draw_sprite_ext(_spr, _ix, _x - 2, _y + 2, _xs, _ys, 0, c_blue, 0.4);
+    draw_sprite_ext(_spr, _ix, _x + 2, _y + 2, _xs, _ys, 0, c_blue, 0.8);
+    d3d_set_fog(false, c_white, 0, 0);
+    draw_set_blend_mode(bm_add);
+    draw_sprite_ext(_spr, _ix, _x, _y, _xs, _ys, 0, ice, 0.4);
+    draw_set_blend_mode(bm_normal);
+}
+
+// a traffic car frozen mid-step (its own Draw's layout, legs still)
+function scr_es_frozencar_draw()
+{
+    if (walkdir == "down")
+    {
+        scr_es_frozen_sprite(spr_traffic_car_legs, 0, x, y, image_xscale, image_yscale);
+        scr_es_frozen_sprite(sprite_index, image_index, x, y, image_xscale, image_yscale);
+    }
+    if (walkdir == "right")
+    {
+        scr_es_frozen_sprite(spr_traffic_car_side_legs_only, 0, x, y - 32, image_xscale, image_yscale);
+        scr_es_frozen_sprite(spr_traffic_car_side, image_index, x, y, image_xscale, image_yscale);
+    }
+    if (walkdir == "left")
+    {
+        scr_es_frozen_sprite(spr_traffic_car_side_legs_only, 0, sprite_width + x, y - 32, -image_xscale, image_yscale);
+        scr_es_frozen_sprite(spr_traffic_car_side, image_index, sprite_width + x, y, -image_xscale, image_yscale);
+    }
+}
+
+// Cyber City's music, slowed to a fifteenth (outside battles)
+function scr_es_city_music_tick()
+{
+    if (!scr_es_city_frozen() || global.fighting == 1)
+        exit;
+    if (!variable_global_exists("currentsong") || !is_array(global.currentsong) || array_length(global.currentsong) < 2)
+        exit;
+    var s = global.currentsong[1];
+    if (audio_is_playing(s))
+        audio_sound_pitch(s, 1 / 15);
+}
