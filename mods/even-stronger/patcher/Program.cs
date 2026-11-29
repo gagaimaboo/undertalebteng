@@ -26,7 +26,7 @@ namespace EvenStronger;
 
 static class Program
 {
-    const string Version = "0.1.26";
+    const string Version = "0.1.27";
     const string BackupName = "data.win.even_stronger_backup";
     const string MarkerCode = "gml_GlobalScript_scr_es_version";
 
@@ -360,7 +360,6 @@ static class Program
     }
 
     // ---------- the mod's own music (ships inside the exe) ----------
-    // es_battle.ogg: encounter battle theme, "SWORD (FM Cover)" by plrusek
     // es_knight.ogg: the Roaring Knight fight, "Nuzlocke" by wd gaster (photons_negative) and audacitation
     static void ExportMusic(string chDir)
     {
@@ -384,7 +383,7 @@ static class Program
                 n++;
             }
         }
-        if (n > 0) Console.WriteLine($"Music: {n} track(s) -> {outDir}  (SWORD FM cover by plrusek; Nuzlocke by wd gaster + audacitation)");
+        if (n > 0) Console.WriteLine($"Music: {n} track(s) -> {outDir}  (Nuzlocke by wd gaster + audacitation)");
     }
 
     // ---------- borrowed assets from Chapters 3 and 4 ----------

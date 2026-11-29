@@ -137,15 +137,12 @@ if (scr_es_on())
 }
 @end
 
-@@ gml_GlobalScript_snd_init  # encounter battle theme: SWORD (FM Cover) by plrusek
+@@ gml_GlobalScript_snd_init  # encounter battle theme: Chapter 3's Vapor Buster (battle_vapor.ogg, in the shared mus folder)
 @find
 initsongvar = dir + arg0;
 @before
-if (scr_es_on() && arg0 == "battle.ogg" && file_exists(working_directory + "even_stronger/es_battle.ogg"))
-{
-    dir = working_directory + "even_stronger/";
-    arg0 = "es_battle.ogg";
-}
+if (scr_es_on() && arg0 == "battle.ogg")
+    arg0 = "battle_vapor.ogg";
 // the mod's own tracks (es_*.ogg) live in even_stronger/
 if (scr_es_on() && string_copy(arg0, 1, 3) == "es_" && file_exists(working_directory + "even_stronger/" + arg0))
     dir = working_directory + "even_stronger/";

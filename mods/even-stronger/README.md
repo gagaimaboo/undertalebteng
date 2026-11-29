@@ -111,11 +111,10 @@ it couldn't place, so send that list over.
   - The fight ends the moment she hits 0.
 - **Queen's death:** a long last talk, with three of her memories shown as pictures: her lit-up city, the lights going out, then snow. Then she really dies. Berdly's city scenes are skipped.
 - **City music:** the city and the trash zone play the alternate Cyber City track.
-- **Battle theme:** regular encounters play **"SWORD (FM Cover)" by plrusek** instead of the normal battle music. Bosses keep theirs.
+- **Battle theme:** regular encounters play Chapter 3's **Vapor Buster** instead of the normal battle music. Bosses keep theirs.
 
 ## Credits
 
-- Encounter battle theme: "SWORD (FM Cover)" by **plrusek**. It's a cover of SWORD from DELTARUNE Chapter 3.
 - Roaring Knight fight: "Nuzlocke" by **wd gaster (photons_negative)** and **audacitation**. Go check them out, they make some very good fan tracks!
 
 ## Building
