@@ -525,3 +525,39 @@ function scr_es_itemspell(_id)
     }
     return 1;
 }
+
+// scr_itemnamelist (overworld ITEM menu): runs with itemid and i set by the caller
+function scr_es_itemnamelist(_id)
+{
+    switch (_id)
+    {
+        case 60:
+            global.itemname[i] = "CDDonut";
+            return 1;
+        case 61:
+            global.itemname[i] = "DJMeal";
+            return 1;
+        case 62:
+        case 63:
+            global.itemname[i] = "RhythmTension";
+            return 1;
+    }
+    return 0;
+}
+
+// scr_itemdesc_single: the long description in the ITEM menu ("" = not one of ours)
+function scr_es_itemdesc(_id)
+{
+    switch (_id)
+    {
+        case 60:
+            return "Heals 110 HP. A donut-shaped CD.#Still spinning.";
+        case 61:
+            return "Heals the team 50 HP.#A burger, fries and a drink.";
+        case 62:
+            return "Battle only. 65% TP now,#35% TP on the second use.";
+        case 63:
+            return "Battle only. 35% TP.#The last of the bottle.";
+    }
+    return "";
+}

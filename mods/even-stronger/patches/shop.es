@@ -59,3 +59,19 @@ case 60:
     scr_es_frozendrop_info();
     break;
 @end
+
+@@ gml_GlobalScript_scr_itemnamelist  # the overworld ITEM menu's names for 60-63 (without them it read past the list and crashed)
+@find
+switch (itemid)
+@before
+if (scr_es_on() && scr_es_itemnamelist(itemid))
+    exit;
+@end
+
+@@ gml_GlobalScript_scr_itemdesc_single  # and their descriptions
+@find
+switch (arg0)
+@before
+if (scr_es_on() && scr_es_itemdesc(arg0) != "")
+    return scr_es_itemdesc(arg0);
+@end
