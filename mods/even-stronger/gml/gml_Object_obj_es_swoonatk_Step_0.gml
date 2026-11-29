@@ -17,11 +17,9 @@ if (t == 1)
     fx.sc = 2;
     fx.life = 45;
     fx.depth = depth - 1;
-    scr_es_snd("es_snd_knight_cut2", 1, 1);
+    // Chapter 3's five knight cuts, stacked and pitched way down
+    scr_es_swoon_cuts();
 }
-// the five cuts (Chapter 3 plays them 0.06 to 0.24s apart)
-if (t == 3 || t == 5 || t == 7 || t == 9 || t == 13)
-    scr_es_snd("es_snd_knight_cut2", 0.9, 1);
 if (t == 46)
 {
     // the big hit: Chapter 3's swoon shake and sound stack, SWOON instead of a number
@@ -34,7 +32,7 @@ if (t == 46)
     scr_es_sndx(snd_glassbreak, 0.8, 0.4);
     if (global.monster[star] == 1)
     {
-        var dam = scr_es_xslashdmg(caster, star) * 2;
+        var dam = scr_es_swoondmg(caster, star);
         scr_es_markslashkill(star, dam);
         global.hittarget[star] = 0;
         var maxid = -1;

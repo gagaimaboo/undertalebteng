@@ -26,16 +26,14 @@ if (instance_exists(obj_battlecontroller) && global.fighting == 1)
         var mul = (global.flag[2451] == 1) ? 1.1 : 1.2;
         for (var i = 0; i < 3; i++)
         {
-            if (global.monster[i] == 1 && global.monsterhp[i] > 0 && global.monsterhp[i] >= global.monstermaxhp[i])
+            // (not the knight: its 9500 is exact)
+            if (!scr_es_knightfight() && global.monster[i] == 1 && global.monsterhp[i] > 0 && global.monsterhp[i] >= global.monstermaxhp[i])
             {
                 global.monstermaxhp[i] = ceil(global.monstermaxhp[i] * mul);
                 global.monsterhp[i] = global.monstermaxhp[i];
             }
         }
         scr_es_setspells();
-        // BlackKnife: every battle starts at 40% TP
-        if (scr_es_blackknife())
-            global.tension = max(global.tension, round(global.maxtension * 0.4));
     }
     if (global.mnfight != 2)
         scr_es_addkrisacts();

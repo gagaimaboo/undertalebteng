@@ -42,21 +42,22 @@ function scr_es_setspells()
 function scr_es_fightdmg(argument0)
 {
     var d = argument0;
-    // BlackKnife: Kris's FIGHT works again, and SlayCyber hits Darkners 1.5x
-    if (char == 1 && scr_es_blackknife() && scr_es_darkner(global.chartarget[myself]))
-        d = ceil(d * 1.5);
     // the Roaring Knight: FIGHT works, but the party hits 20% softer and FIGHT another 3% softer
     if (scr_es_knightfight())
         return max(1, round(d * 0.8 * 0.97));
     if (global.flag[2451] == 1)
         return d;
+    // BlackKnife: Kris's FIGHT works again (about 180 on a good hit)
     if (char == 1 && scr_es_blackknife())
-        return d;
+        return max(1, round(d * 0.7));
     if (char == 1)
     {
         scr_es_try_snap();
         return 0;
     }
+    // after the knight, Noelle hits for real
+    if (char == 4 && global.flag[2471] == 1)
+        return d;
     if (char == 4)
     {
         d = ceil(d * 0.12);
@@ -120,7 +121,7 @@ function scr_es_spellinfo(argument0)
                 spelldescb = "Knight's#cut";
                 spelldesc = "The Roaring Knight's cut.#Depends on Attack.";
                 spelltarget = 2;
-                cost = 13;
+                cost = 250;
                 spellusable = 0;
                 return 1;
             }
@@ -168,6 +169,16 @@ function scr_es_spelltext(argument0, argument1)
         case 42:
             global.msg[0] = "* " + nm + " cast FROSTNOVA!/%";
             return 1;
+        case 260:
+            global.msg[0] = "* " + nm + " used the CDDONUT!/%";
+            return 1;
+        case 261:
+            global.msg[0] = "* " + nm + " used the DJMEAL!/%";
+            return 1;
+        case 262:
+        case 263:
+            global.msg[0] = "* " + nm + " used the RHYTHMTENSION!/%";
+            return 1;
     }
     return 0;
 }
@@ -176,6 +187,8 @@ function scr_es_spelltext(argument0, argument1)
 function scr_es_spell(argument0, argument1)
 {
     var sp = argument0;
+    if (sp >= 260 && sp <= 263)
+        return scr_es_itemspell(sp - 200);
     if (sp != 9 && sp != 40 && sp != 41 && sp != 42)
         return 0;
     // the first ability ever used: Pain.
@@ -229,9 +242,21 @@ function scr_es_spell(argument0, argument1)
 function scr_es_xslashdmg(argument0, argument1)
 {
     var d = max(1, round(((((global.battleat[argument0] * 150) / 20) - (global.monsterdf[argument1] * 3)) * 1.25) * scr_es_abilitymul()));
-    if (global.char[argument0] == 1 && scr_es_blackknife() && scr_es_darkner(argument1))
-        d = ceil(d * 1.5);
     return d;
+}
+
+// SWOON damage: about 750, scaling with Attack
+function scr_es_swoondmg(argument0, argument1)
+{
+    return max(1, round(((global.battleat[argument0] * 22) - (global.monsterdf[argument1] * 3)) * scr_es_abilitymul()));
+}
+
+// InTheDark (BlackKnife): the party takes 5% less damage in boss and miniboss fights, 2% elsewhere.
+// (Fire attacks will be 10% once something in this mod uses them.)
+function scr_es_inthedark()
+{
+    var boss = scr_es_knightfight() || instance_exists(obj_queen_enemy) || instance_exists(obj_gigaqueen_enemy) || instance_exists(obj_spamton_neo_enemy) || instance_exists(obj_berdlyb_enemy) || instance_exists(obj_berdlyb2_enemy) || instance_exists(obj_sweet_enemy) || instance_exists(obj_tasque_manager_enemy) || instance_exists(obj_mauswheel_enemy) || instance_exists(obj_rouxls_enemy);
+    return boss ? 0.05 : 0.02;
 }
 
 // Kris is holding the knight's sword
@@ -269,7 +294,7 @@ function scr_es_addkrisacts()
         if (global.monster[i] != 1 || global.monstertype[i] == 50)
             continue;
         var xn = scr_es_blackknife() ? "SWOON" : "X-Slash";
-        var xc = scr_es_blackknife() ? 13 : 62;
+        var xc = scr_es_blackknife() ? 250 : 62;
         // already in shape?
         if (global.canact[i][1] == 1 && global.actname[i][1] == xn && global.canact[i][2] == 1 && global.actname[i][2] == "Slashrush" && global.canact[i][3] == 0)
             continue;

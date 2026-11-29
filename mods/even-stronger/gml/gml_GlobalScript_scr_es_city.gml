@@ -33,6 +33,10 @@ function scr_es_scene11a_step()
         es_kst = 0;
         es_bk = 0;
         es_kshard = noone;
+        es_torn = 0;
+        es_tt = 0;
+        es_tornado = noone;
+        es_bhp = 0;
         // Kris and Noelle take the first two cars; Berdly's car waits offscreen
         coaster_ralsei.x = -2000;
         coaster_berdly.x = -2000;
@@ -140,7 +144,9 @@ function scr_es_scene11a_step()
         c_msgnextloc("\\E1* So I Brought Something Better/", "es_rc_b1");
         c_msgnextloc("\\ED* Backup/%", "es_rc_b2");
         c_talk_wait();
-        // Berdly rides in, weird-route serious
+        // Berdly rides in, weird-route serious, and his weird-route Cyber City theme starts
+        c_mus("free_all");
+        c_mus2("initloop", "berdly_battle_heartbeat_true.ogg", 0);
         c_var_instance(coaster_berdly, "character_sprite", spr_berdlyb_idle_serious);
         c_var_instance(coaster_berdly, "character_offset_x", -52);
         c_var_lerp_instance(coaster_berdly, "x", 1890, 1490, 15);
@@ -170,13 +176,14 @@ function scr_es_scene11a_step()
         c_talk_wait();
         c_var_instance(id, "con", 10);
     }
-    // Berdly's car fight: the weird-route Cyber City Berdly theme, and he can't be hurt
+    // Berdly's car fight. flag 9 = 2: the battle leaves the music alone, so his theme (started in
+    // the cutscene) keeps playing
     if (con == 10 && !instance_exists(obj_cutscene_master))
     {
         con = 11;
         global.flag[9] = 2;
-        global.batmusic[0] = snd_init("berdly_battle_heartbeat_true.ogg");
         global.es_bturns = 0;
+        es_bhp = 0;
         es_bm = 0;
         instance_create(0, 0, obj_berdly_encounter_setup);
         with (obj_battleback)
@@ -184,17 +191,24 @@ function scr_es_scene11a_step()
     }
     if (con == 11 && instance_exists(obj_battlecontroller))
     {
+        // 9999 HP so he can't be killed before the knight shows up; he still takes the damage
         if (global.monster[0] == 1)
         {
-            global.monstermaxhp[0] = 9999;
-            global.monsterhp[0] = 9999;
+            if (es_bhp == 0)
+            {
+                es_bhp = 1;
+                global.monstermaxhp[0] = 9999;
+                global.monsterhp[0] = 9999;
+            }
+            if (global.monsterhp[0] < 999)
+                global.monsterhp[0] = 999;
             global.mercymod[0] = 0;
         }
         if (global.mnfight == 2 && es_bm != 2)
             global.es_bturns++;
         es_bm = global.mnfight;
-        // about five turns in, back at the menu: the fight stops
-        if (global.es_bturns >= 5 && global.mnfight == 0 && global.myfight == 0)
+        // three turns in, back at the menu: the fight stops
+        if (global.es_bturns >= 3 && global.mnfight == 0 && global.myfight == 0)
         {
             con = 12;
             es_t = 0;
@@ -203,6 +217,15 @@ function scr_es_scene11a_step()
                 visible = 0;
             with (obj_caterpillarchara)
                 visible = 0;
+            // the karts come back the same frame the battle's karts go away (no empty track)
+            coaster_kris.visible = 1;
+            coaster_susie.visible = 1;
+            coaster_berdly.visible = 1;
+            coaster_kris.animate = false;
+            coaster_susie.animate = false;
+            coaster_kris.character_sprite = spr_krisr_dark;
+            coaster_berdly.character_sprite = spr_berdlyb_idle_serious;
+            coaster_berdly.animate = false;
         }
     }
     // Berdly's last attack, the knight's slash, the knight
@@ -222,18 +245,18 @@ function scr_es_scene11a_step()
             c_wait(30);
             c_speaker("berdly");
             c_msgsetloc(0, "\\E8* ...heh. Heh heh./", "es_rc_c1");
-            c_msgnextloc("\\E9* Not a scratch on me./", "es_rc_c2");
             c_msgnextloc("\\EA* Queen showed me everything. The field. The ice. Sweet's stage./", "es_rc_c3");
             c_msgnextloc("\\E7* You'll never get to hurt anyone else!!/", "es_rc_c4");
             c_msgnextloc("\\E7* Take THIS!! My ultimate--/%", "es_rc_c5");
             c_talk_wait();
-            c_var_instance(coaster_berdly, "character_sprite", spr_berdlyb_tornado);
-            c_var_instance(coaster_berdly, "animate", true);
+            // he throws a tornado at the karts (Berdly stays in his car)
+            c_var_instance(id, "es_torn", 1);
             c_soundplay(snd_spearrise);
-            c_wait(35);
-            // BOOM
+            c_wait(40);
+            // BOOM: the music cuts out under Chapter 3's low cuts
+            c_mus("free_all");
             c_var_instance(id, "es_boom", 1);
-            c_wait(150);
+            c_wait(170);
             c_speaker("berdly");
             c_msgsetloc(0, "\\E8* ...wh..^1. what.../", "es_rc_c6");
             c_msgnextloc("\\E3* That wasn't..^1. them.../", "es_rc_c7");
@@ -299,6 +322,11 @@ function scr_es_scene11a_step()
         global.flag[9] = 1;
     }
     // during the fight Kris and Noelle stay in their karts: the karts show their battle sprites
+    if (con == 21)
+    {
+        coaster_kris.visible = 1;
+        coaster_susie.visible = 1;
+    }
     if (con == 21 && instance_exists(obj_battlecontroller))
     {
         scr_es_coaster_rider(coaster_kris, obj_herokris);
@@ -330,10 +358,10 @@ function scr_es_scene11a_step()
             c_msgside("bottom");
             // caught off guard: it flickers, like at the end of the Chapter 3 fight
             c_var_instance(id, "es_kflick", 1);
-            c_wait(80);
+            c_wait(140);
             // Kris cuts it down while it's like that
             c_var_instance(id, "es_kstrike", 1);
-            c_wait(110);
+            c_wait(130);
             c_var_instance(id, "es_bk", 1);
             c_wait(40);
             c_soundplay(snd_item);
@@ -459,11 +487,41 @@ function scr_es_coaster_rider(_c, _hero)
 function scr_es_scene11a_fx()
 {
     // BOOM: the screen goes black, the knight's white slash, five cuts, then SWOON
+    // Berdly's tornado: spins up at his car, then comes at the karts, growing
+    if (es_torn == 1)
+    {
+        es_torn = 2;
+        es_tt = 0;
+        var r = scr_es_berdly_rider_xy();
+        es_tornado = scr_dark_marker(r[0] - 30, r[1] - 10, spr_berdlyb_tornado);
+        es_tornado.image_speed = 0.5;
+        es_tornado.image_xscale = 1;
+        es_tornado.image_yscale = 1;
+        es_tornado.depth = coaster_berdly.depth - 5;
+        es_tx0 = es_tornado.x;
+        es_ty0 = es_tornado.y;
+        es_tx1 = coaster_kris.x + 120;
+    }
+    if (es_torn == 2 && i_ex(es_tornado))
+    {
+        es_tt++;
+        var p = min(1, es_tt / 55);
+        es_tornado.x = lerp(es_tx0, es_tx1, p * p) + (sin(es_tt * 0.6) * 4);
+        es_tornado.y = es_ty0 + (sin(es_tt * 0.25) * 6);
+        es_tornado.image_xscale = 1 + (p * 2.2);
+        es_tornado.image_yscale = es_tornado.image_xscale;
+        if ((es_tt % 10) == 0)
+            scr_es_sndx(snd_wing, 0.5, 0.6 + (p * 0.6));
+    }
     if (es_boom == 1)
     {
         es_boomt++;
         if (es_boomt == 1)
         {
+            // the knight's cut takes the tornado with it
+            es_torn = 3;
+            with (es_tornado)
+                instance_destroy();
             blackall.x = 0;
             blackall.image_alpha = 1;
             blackall.depth = 60;
@@ -474,15 +532,14 @@ function scr_es_scene11a_fx()
             es_slash.sc = 2;
             es_slash.life = 70;
             es_slash.depth = 40;
-            scr_es_snd("es_snd_knight_cut2", 1, 1);
+            scr_es_swoon_cuts();
         }
-        if (es_boomt == 3 || es_boomt == 5 || es_boomt == 6 || es_boomt == 8)
-            scr_es_snd("es_snd_knight_cut2", 0.9, 0.9 + (es_boomt * 0.04));
-        if (es_boomt == 60)
+        if (es_boomt == 80)
         {
             blackall.image_alpha = 0;
+            // his hit sprite: he never saw it coming
             coaster_berdly.animate = false;
-            coaster_berdly.character_sprite = spr_berdlyb_idle_serious;
+            coaster_berdly.character_sprite = spr_berdlyb_shocked_battle;
             // Chapter 3's swoon hit: the big shake and its sound stack
             scr_es_shake(14, 14, 1);
             scr_es_sndx(snd_impact, 1, 1);
@@ -601,33 +658,27 @@ function scr_es_scene11a_fx()
     if (es_kstrike == 2)
     {
         es_kst++;
+        // a plain Kris slash, like his FIGHT
         if (es_kst == 14)
         {
             coaster_kris.character_sprite = spr_krisb_attack;
             snd_play(snd_laz_c);
-            var sh = scr_dark_marker(kn.x + 10, kn.y + 20, spr_attack_shard);
+            var sh = scr_dark_marker(kn.x + 20, kn.y + 30, spr_attack_cut1);
             sh.image_speed = 0.334;
             sh.depth = kn.depth - 20;
             sh.image_xscale = 2.5;
             sh.image_yscale = 2.5;
             es_kshard = sh;
         }
-        if (es_kst == 22)
+        if (es_kst == 20)
         {
-            var fx = instance_create(kn.x + 60, kn.y + 80, obj_es_boomfx);
-            fx.ang = [45, -45];
-            fx.sc = 3;
-            fx.depth = kn.depth - 30;
-            scr_es_snd("es_snd_knight_cut2", 1, 0.8);
-            scr_es_snd("es_snd_knight_cut2", 1, 1);
-            scr_es_snd("es_snd_knight_cut2", 1, 1.2);
-            scr_es_sndx(snd_damage, 1, 1);
-            scr_es_shake(16, 16, 2);
+            snd_play(snd_damage);
+            scr_es_shake(6, 6, 2);
         }
-        if (es_kst == 28 && i_ex(es_kshard))
+        if (es_kst == 26 && i_ex(es_kshard))
             with (es_kshard)
                 instance_destroy();
-        if (es_kst == 38)
+        if (es_kst == 50)
         {
             // it's gone. for real this time
             es_kflick = 2;
@@ -643,7 +694,7 @@ function scr_es_scene11a_fx()
             kn.visible = 0;
             global.flag[2452] += 1;
         }
-        if (es_kst == 60)
+        if (es_kst == 72)
         {
             coaster_kris.animate = false;
             coaster_kris.character_sprite = spr_krisr_dark;
@@ -1320,4 +1371,15 @@ function scr_es_queen_death_scene()
     c_actortocaterpillar();
     c_terminatekillactors();
     con = 50;
+}
+
+// the sound right before a swoon lands: Chapter 3 stacks five knight cuts at volume 8, pitched way
+// down (0.06 to 0.24)
+function scr_es_swoon_cuts()
+{
+    scr_es_snd("es_snd_knight_cut2", 8, 0.06);
+    scr_es_snd("es_snd_knight_cut2", 8, 0.1);
+    scr_es_snd("es_snd_knight_cut2", 8, 0.12);
+    scr_es_snd("es_snd_knight_cut2", 8, 0.18);
+    scr_es_snd("es_snd_knight_cut2", 8, 0.24);
 }

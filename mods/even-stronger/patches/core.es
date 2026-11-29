@@ -11,7 +11,12 @@ if (!instance_exists(obj_es_ctrl))
 damage = round(((global.battleat[myself] * points) / 20) - (global.monsterdf[global.chartarget[myself]] * 3));
 @after
 if (scr_es_on())
+{
     damage = scr_es_fightdmg(damage);
+    // a FIGHT kill gets the same death as an X-Slash kill
+    if (damage > 0 && !instance_exists(obj_queenshield_enemy))
+        scr_es_markslashkill(global.chartarget[myself], damage);
+}
 @end
 
 @@ gml_GlobalScript_scr_spellinfo  # spell info

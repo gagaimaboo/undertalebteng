@@ -64,4 +64,6 @@ tdamage = ceil(tdamage * scr_element_damage_reduction(__element, global.char[tar
 @after
 if (scr_es_knightfight())
     tdamage = max(1, ceil(tdamage * 0.3));
+if (scr_es_on() && scr_es_blackknife())
+    tdamage = max(1, ceil(tdamage * (1 - scr_es_inthedark())));
 @end

@@ -69,35 +69,20 @@ if (con == 0 && global.interact == 0 && instance_exists(obj_mainchara))
         c_terminatekillactors();
     }
 }
-// the ice
+// the ice: it happens off-screen. Fade to black, freeze it, fade back in on the frozen puzzle.
 if (con == 2)
 {
     con = 3;
     timer = 0;
-    snd_play(snd_icespell);
-    snd_pitch(snd_play(snd_snowgrave), 1.2);
-    bursts = [];
-    for (var i = 0; i < array_length(parts); i++)
-    {
-        if (i_ex(parts[i]))
-        {
-            var p = parts[i];
-            if (!p.visible || p.sprite_index < 0 || (p.x == 0 && p.y == 0))
-                continue;
-            array_push(bursts, [p.x + (p.sprite_width / 2), p.y + (p.sprite_height / 2)]);
-        }
-    }
-    if (array_length(bursts) == 0)
-        array_push(bursts, [camerax() + 320, cameray() + 200]);
 }
 if (con == 3)
 {
     timer++;
-    if (timer == 25)
+    if (timer == 22)
     {
         global.flag[pf[0]] = 1;
         global.flag[pf[1]] = 1;
-        snd_play(snd_break2);
+        snd_play(snd_petrify);
         with (obj_forcefield)
             instance_destroy();
         with (obj_beatbullet_wall)
@@ -114,7 +99,7 @@ if (con == 3)
         if (!instance_exists(obj_es_frost))
             instance_create(0, 0, obj_es_frost);
     }
-    if (timer > 30 && !instance_exists(obj_cutscene_master))
+    if (timer > 60 && !instance_exists(obj_cutscene_master))
     {
         global.interact = 0;
         instance_destroy();

@@ -1,4 +1,4 @@
-siner += 1;
+// obj_frozennpc's look: a blue rim (fogged copies offset by 2), the part itself, and a pale additive glaze
 for (var i = 0; i < array_length(parts); i++)
 {
     if (!i_ex(parts[i]))
@@ -6,9 +6,20 @@ for (var i = 0; i < array_length(parts); i++)
     var p = parts[i];
     if (p.object_index == obj_forcefield || !p.visible || p.sprite_index < 0 || (p.x == 0 && p.y == 0))
         continue;
-    draw_set_alpha(0.28 + (sin((siner / 30) + i) * 0.05));
-    draw_set_color(merge_color(c_aqua, c_white, 0.4));
-    draw_rectangle(p.bbox_left, p.bbox_top, p.bbox_right, p.bbox_bottom, false);
-    draw_set_alpha(1);
-    draw_sprite_ext(spr_icespell_snowflake, 0, p.x + (p.sprite_width / 2), p.y + (p.sprite_height / 2), 0.5, 0.5, siner + (i * 40), c_white, 0.55);
+    var spr = p.sprite_index;
+    var ii = p.image_index;
+    var sx = p.image_xscale;
+    var sy = p.image_yscale;
+    var ang = p.image_angle;
+    var al = p.image_alpha;
+    d3d_set_fog(true, icecolor, 0, 0);
+    draw_sprite_ext(spr, ii, p.x - 2, p.y - 2, sx, sy, ang, c_blue, al * 0.8);
+    draw_sprite_ext(spr, ii, p.x + 2, p.y - 2, sx, sy, ang, c_blue, al * 0.4);
+    draw_sprite_ext(spr, ii, p.x - 2, p.y + 2, sx, sy, ang, c_blue, al * 0.4);
+    draw_sprite_ext(spr, ii, p.x + 2, p.y + 2, sx, sy, ang, c_blue, al * 0.8);
+    d3d_set_fog(false, c_white, 0, 0);
+    draw_sprite_ext(spr, ii, p.x, p.y, sx, sy, ang, p.image_blend, al);
+    draw_set_blend_mode(bm_add);
+    draw_sprite_ext(spr, ii, p.x, p.y, sx, sy, ang, icecolor, al * 0.4);
+    draw_set_blend_mode(bm_normal);
 }

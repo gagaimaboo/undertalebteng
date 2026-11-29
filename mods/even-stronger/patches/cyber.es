@@ -165,3 +165,14 @@ if (name == "susie")
 @replace
 if (name == "susie" || (scr_es_on() && name == "noelle"))
 @end
+
+@@ gml_Object_obj_controller_dw_cyber_maze_queenscreen_Draw_0  # the disguised Werewire is hidden with the other locals: hide its hat too
+@find
+hat = scr_dark_marker(room_width, room_height, spr_werewirehat);
+@after
+if (scr_es_on())
+{
+    with (hat)
+        visible = 0;
+}
+@end

@@ -61,27 +61,34 @@ it couldn't place, so send that list over.
 - **Cyber Field:**
   - The music is slowed, and it's gone once every enemy is dead.
   - Most NPCs are gone, like the hacker guy.
-  - Noelle freezes every puzzle before you can move on.
+  - Noelle freezes every puzzle before you can move on. The screen fades to black while she does it, and the puzzle comes back frozen like the frozen enemies in the overworld.
   - The arcade machine only says "WHY AREN'T YOU MOVING ON?", then shuts off like an old CRT.
   - Noelle rides the teacups too, with her own teacup sprites.
 - **Sweet Cap'n Cakes:** after a few turns of slashing, Kris snaps. Everything goes red and everyone turns into black silhouettes. A storm of slashes ends the fight on the spot. The stage is empty afterwards and the mansion's weird-route music plays.
+- **Their shop:** nobody's behind the counter, like Undertale's empty shops. Take / Steal / Read / Exit, everything is free, and the music crawls. New stock:
+  - **CDDonut** (replaces the CD Bagel): heals 110 HP.
+  - **DJMeal:** heals the whole team 50 HP.
+  - **RhythmTension:** two uses in battle, 65% TP and then 35% TP.
+  - **RampageGuitar:** weapon for Kris or Noelle, +5 ATK +2 DEF. It reminds Noelle of Dess.
+  - **FrozenDrop:** armor for Noelle only, +3 MAG +2 ATK.
+  - (The shop no longer crashes when it previews gear with Noelle in the party.)
 - **Noelle changes:** after her first kill (not counting the opening Werewires) she uses her weird-route sprites.
 - **Rollercoaster:** Kris and Noelle ride alone, and Noelle rides her own ice sleigh. Queen cancels her capture plan and brings backup instead: Berdly.
 - **Berdly's car fight:**
-  - Berdly has his weird-route sprites and the weird-route Cyber City Berdly theme.
-  - He has 9999 HP and can't be hurt.
-  - About five turns in, he winds up a tornado and says you'll never hurt anyone else. Then the screen goes black and the Roaring Knight's slash cuts him down: SWOON. A few last words, then dust.
+  - Berdly has his weird-route sprites, in the cutscene and in battle. His weird-route Cyber City theme starts when he rides in and plays through the fight.
+  - He has 9999 HP: he takes damage, but he can't be killed before the knight shows up.
+  - Three turns in, he says you'll never hurt anyone else and throws a tornado at the karts. Then the music cuts, the screen goes black under Chapter 3's low knight cuts, and the Roaring Knight's slash hits him: SWOON. A few last words, then dust.
 - **The Roaring Knight:**
   - It rolls in along the track as a ball and never says a word. Noelle talks to Kris, and you answer her through two choices.
   - Then it roars and draws its sword, with Chapter 3's own sprites and timing.
-  - The fight plays "Nuzlocke". Party damage is 20% lower and FIGHT another 3% lower, so abilities are the way to hit it. It ends at 50% HP.
-  - It flickers like at the end of the Chapter 3 fight, but there's no swoon this time: Kris cuts it down for real.
+  - The fight plays "Nuzlocke". It has 9500 HP. Party damage is 20% lower and FIGHT another 3% lower, so abilities are the way to hit it. At 50% HP it's caught off guard.
+  - It flickers like at the end of the Chapter 3 fight, but there's no swoon this time: Kris cuts it down for real with a plain slash from his kart.
 - **BlackKnife:** the knight's sword, the point of no return.
   - +20 ATK, +3 DEF, and it hits with Chapter 3's BlackShard slash.
-  - Every battle starts at 40% TP.
-  - **SlayCyber:** Kris deals 1.5x damage to Darkners.
-  - Kris's FIGHT works again.
-  - X-Slash becomes **SWOON** (5% TP): the Roaring Knight's swoon. The screen goes black, one white slash, five cuts, the big hit and a red SWOON.
+  - **InTheDark:** the party takes 5% less damage in boss and miniboss fights and 2% less everywhere else.
+  - Kris's FIGHT works again (about 180 on a good hit), and Noelle's FIGHT does its full vanilla damage from here on.
+  - X-Slash becomes **SWOON** (100% TP, about 750 damage, scales with ATK): the Roaring Knight's swoon. The screen goes black, one white slash, the low cuts, the big hit and a red SWOON.
+- **FIGHT kills:** a kill with Kris's or Noelle's FIGHT gets the same death as an X-Slash kill.
 - **Into the city:**
   - Noelle climbs out of the trash with you.
   - At the split nobody leaves.

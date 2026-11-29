@@ -16,7 +16,7 @@ function scr_es_knight_encounter()
 function scr_es_blackknife_info()
 {
     weaponnametemp = "BlackKnife";
-    weapondesctemp = "The Roaring Knight's sword. Starts#battles at 40% TP. Darkners take 1.5x.";
+    weapondesctemp = "The Roaring Knight's sword.#InTheDark: take 5% less in boss fights, 2% elsewhere.";
     wmessage2temp = "...Kris. Where'd you get that.";
     wmessage3temp = "That's... not yours, Kris...";
     wmessage4temp = "(It hums when I hold it...)";
@@ -33,7 +33,7 @@ function scr_es_blackknife_info()
     weaponchar4temp = 0;
     weaponicontemp = 1;
     weaponabilityicontemp = 7;
-    weaponabilitytemp = "SlayCyber";
+    weaponabilitytemp = "InTheDark";
     value = 0;
 }
 
@@ -44,18 +44,18 @@ function scr_es_get_blackknife()
     if (old == 23)
         exit;
     global.charweapon[1] = 23;
+    global.flag[2471] = 1;
     if (old != 0)
         scr_weaponget(old);
     scr_weaponinfo_mine();
 }
 
-// the knight's stats (its own Chapter 3 setup knows a different party): 3000 HP, so its 50% mark
-// is about as much damage as Chapter 3's 80% mark is there
+// the knight's stats (its own Chapter 3 setup knows a different party): 9500 HP, caught off guard at 50%
 function scr_es_knight_stats()
 {
     global.monstername[myself] = "Knight";
-    global.monstermaxhp[myself] = 3000;
-    global.monsterhp[myself] = 3000;
+    global.monstermaxhp[myself] = 9500;
+    global.monsterhp[myself] = 9500;
     global.monsterat[myself] = 22;
     global.monsterdf[myself] = 0;
     global.monsterexp[myself] = 0;

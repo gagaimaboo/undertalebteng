@@ -16,6 +16,9 @@ case 22:
 case 23:
     scr_es_blackknife_info();
     break;
+case 60:
+    scr_es_guitar_info();
+    break;
 @end
 
 @@ gml_Object_o_coaster_controller_Create_0  # coaster fight: Noelle rides in the second car, no third car
@@ -104,6 +107,8 @@ if (scr_es_on() && variable_instance_exists(id, "es_sleigh") && es_sleigh == 1 &
 idlesprite = spr_berdlyb_idle;
 @replace
 idlesprite = scr_es_on() ? spr_berdlyb_idle_serious : spr_berdlyb_idle;
+if (scr_es_on())
+    sprite_index = spr_berdlyb_idle_serious;
 @end
 
 @@ gml_Object_o_coaster_berdly_Step_0  # Berdly's weird-route look (his coaster)
