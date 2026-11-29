@@ -481,6 +481,39 @@ function scr_es_text(argument0)
                 msgnextloc("\\E1* I'll stay anyway./%", "es_rk_17");
             }
             return 1;
+        // after the car ride: Noelle, off the road, thinking out loud
+        case 24520:
+            global.choicemsg[0] = "Exactly";
+            global.choicemsg[1] = "Please#stop";
+            global.choicemsg[2] = " ";
+            global.choicemsg[3] = " ";
+            scr_speaker("noelle");
+            msgsetloc(0, "\\E9* I-it's almost like..^1. I'm feeling..^1. guilt..^1. for them..??/", "es_car_g1");
+            msgnextloc("\\E6* N-no..^1. I need to obey Kris..^1. right../", "es_car_g2");
+            msgnextloc("\\E3* They know what this is..^1. they're..^1. trying to get me out../", "es_car_g3");
+            msgnextloc("\\E3* ..^1. of this..^1. simulation../", "es_car_g3b");
+            msgnextloc("\\C2 ", "es_car_g4");
+            return 1;
+        case 24521:
+            scr_speaker("noelle");
+            if (global.choice == 0)
+            {
+                msgsetloc(0, "\\EB* H-huh..!!/", "es_car_g5");
+                msgnextloc("\\E9* (H-how..^1. did they..^1. how..^1. how..^1. d-did..^1. h-haahh..^1. ha..)/", "es_car_g6");
+                msgnextloc("\\E3* (Why..^1. is..^1. my heart..^1. racing..)/", "es_car_g7");
+                msgnextloc("\\E6* ...I-it's fine./", "es_car_g8");
+                msgnextloc("\\E6* It's fine^1, it's fine^1, it's.../", "es_car_g9");
+                msgnextloc("\\E9* (Don't think about it^1, Noelle^1. Don't.)/", "es_car_g10");
+                msgnextloc("\\E1* ...Let's keep going^1, Kris./%", "es_car_g11");
+            }
+            else
+            {
+                msgsetloc(0, "\\E6* ...R-right./", "es_car_g12");
+                msgnextloc("\\E9* Sorry^1, I..^1. I don't know where that came from./", "es_car_g13");
+                msgnextloc("\\E3* I'm just..^1. tired^1, I think./", "es_car_g14");
+                msgnextloc("\\E1* ...I'll stop./%", "es_car_g15");
+            }
+            return 1;
     }
     return 0;
 }

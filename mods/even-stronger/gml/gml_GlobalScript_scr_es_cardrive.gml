@@ -161,7 +161,16 @@ function scr_es_car_a_step()
         c_setxy(queencar.x + 30, queencar.y - 40);
         c_visible(1);
         c_walk("d", 5, 20);
-        c_wait(20);
+        c_wait(40);
+        // a quick moment with Noelle before going on
+        c_sel(no);
+        c_facing("r");
+        c_sel(kr);
+        c_facing("l");
+        c_wait(30);
+        c_msc(24520);
+        c_talk_wait();
+        c_wait(30);
         c_panobj(kr_actor, 15);
         c_wait(16);
         c_pannable(0);
