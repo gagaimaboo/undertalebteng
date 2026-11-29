@@ -153,3 +153,13 @@ if (scr_es_on() && scr_es_city_frozen())
 if (scr_es_on() && scr_es_city_frozen())
     exit;
 @end
+
+@@ gml_Object_obj_controller_noelleTraffic_Create_0  # the cars are frozen: Noelle has no reason to be scared crossing (vanilla's own weird-route way to turn it off)
+@prepend
+if (scr_es_on())
+{
+    safe_delete(obj_traffic_road_trigger);
+    instance_destroy();
+    exit;
+}
+@end
