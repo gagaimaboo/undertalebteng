@@ -35,6 +35,12 @@ function scr_es_test_tick()
         }
     }
     global.es_t_frame++;
+    // frame capture (trailer footage): every game frame saved, however slow that makes the game
+    if (variable_global_exists("es_cap") && global.es_cap > 0)
+    {
+        screen_save("cap_" + string_replace_all(string_format(global.es_cap, 6, 0), " ", "0") + ".png");
+        global.es_cap++;
+    }
     // live commands: lines dropped into es_live.txt run right away, while the game keeps going
     if ((global.es_t_frame mod 10) == 0 && file_exists("es_live.txt"))
     {
@@ -203,6 +209,11 @@ function scr_es_test_tick()
                     menuc[1] = real(n1);
                     onebuffer = 2;
                 }
+                break;
+            case "cap":
+                // cap 1: start saving every frame (cap_000001.png...); cap 0: stop
+                global.es_cap = (real(n1) > 0) ? 1 : 0;
+                scr_es_test_log((real(n1) > 0) ? "capstart" : "capstop");
                 break;
             case "lvup":
                 scr_es_berdly_lv();
