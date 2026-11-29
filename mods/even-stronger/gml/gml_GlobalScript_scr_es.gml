@@ -476,7 +476,8 @@ function scr_es_text(argument0)
 // Noelle after her first kill: the weird route's sad overworld sprites
 function scr_es_noelle_changed()
 {
-    return scr_es_on() && global.flag[2455] == 1;
+    // after her first kill, and always from the knight fight on (her late-game sprites have no normal-route versions)
+    return scr_es_on() && (global.flag[2455] == 1 || global.flag[2471] == 1 || scr_es_knightfight());
 }
 
 function scr_es_noelle_sad_sprites()
