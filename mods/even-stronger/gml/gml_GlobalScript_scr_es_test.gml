@@ -168,6 +168,13 @@ function scr_es_test_tick()
             case "flag":
                 global.flag[real(n1)] = real(n2);
                 break;
+            case "cuts":
+                // the pre-swoon sound stack, for listening tests
+                scr_es_swoon_cuts();
+                break;
+            case "cut1":
+                scr_es_snd("es_snd_knight_cut2", 1, 1);
+                break;
             case "spr":
                 // spr <sprite name> <frame>: shows that frame (2x) in a grid on screen
                 if (!variable_global_exists("es_sprn"))

@@ -55,10 +55,15 @@ function scr_es_snd(_name, _vol = 1, _pitch = 1)
 
 function scr_es_load_wav(_path)
 {
-    var b = buffer_load(_path);
-    if (b < 0)
+    var bl = buffer_load(_path);
+    if (bl < 0)
         return -1;
-    var size = buffer_get_size(b);
+    // buffer_load makes a grow buffer, and audio_create_buffer_sound refuses those
+    // ("unsupported buffer type"): copy it into a fixed one (kept alive for the sound)
+    var size = buffer_get_size(bl);
+    var b = buffer_create(size, buffer_fixed, 1);
+    buffer_copy(bl, 0, size, b, 0);
+    buffer_delete(bl);
     var pos = 12;
     var ch = 1;
     var rate = 44100;

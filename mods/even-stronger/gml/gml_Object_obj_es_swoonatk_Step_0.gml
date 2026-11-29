@@ -17,11 +17,20 @@ if (t == 1)
     fx.sc = 2;
     fx.life = 45;
     fx.depth = depth - 1;
-    // Chapter 3's five knight cuts, stacked and pitched way down
+    // Chapter 3's five knight cuts, stacked and pitched way down. Like Chapter 3, the music pauses
+    // for them (otherwise the rumble is buried under the battle theme) and comes back on the hit.
+    musicpaused = 0;
+    if (variable_global_exists("batmusic") && is_array(global.batmusic) && array_length(global.batmusic) > 1 && audio_is_playing(global.batmusic[1]))
+    {
+        audio_pause_sound(global.batmusic[1]);
+        musicpaused = 1;
+    }
     scr_es_swoon_cuts();
 }
 if (t == 46)
 {
+    if (variable_instance_exists(id, "musicpaused") && musicpaused == 1)
+        audio_resume_sound(global.batmusic[1]);
     // the big hit: Chapter 3's swoon shake and sound stack, SWOON instead of a number
     scr_es_shake(14, 14, 1);
     scr_es_sndx(snd_impact, 1, 1);
