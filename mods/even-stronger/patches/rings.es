@@ -32,7 +32,8 @@ if (scr_es_on())
 
 @@ gml_Object_obj_ch2_city_berdly_Create_0  # Berdly is dead: the weird route's way to the manhole opens
 @append
-if (scr_es_on() && global.flag[2456] == 1 && global.flag[915] <= 5 && global.flag[916] == 0)
+// (vanilla's own weird-route branch above already did this when flag 915 > 5 and 916 == 0)
+if (scr_es_on() && !(global.flag[915] > 5 && global.flag[916] == 0))
 {
     if (i_ex(north_collider))
     {
@@ -55,7 +56,7 @@ if (scr_es_on() && global.flag[2456] == 1 && global.flag[915] <= 5 && global.fla
 
 @@ gml_Object_obj_weirdroute_sewerEntrance_Other_10  # the manhole holds the BloodRing (and leads nowhere)
 @prepend
-if (scr_es_on() && global.flag[915] <= 5)
+if (scr_es_on())
 {
     scr_es_sewer_interact();
     exit;

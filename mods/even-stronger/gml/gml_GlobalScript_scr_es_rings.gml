@@ -95,7 +95,7 @@ function scr_es_sewer_interact()
     global.typer = 5;
     global.fc = 0;
     scr_speaker("no_name");
-    if (global.flag[2458] == 0 && global.flag[2456] == 1)
+    if (global.flag[2458] == 0)
     {
         scr_weaponget(62);
         if (noroom == 0)

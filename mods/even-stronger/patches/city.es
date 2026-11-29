@@ -233,3 +233,12 @@ if (global.flag[379] == 0 || global.plot < 78)
 @replace
 if (global.flag[379] == 0 || global.plot < 78 || scr_es_on())
 @end
+
+@@ gml_Object_obj_ch2_room_city_traffic_jam_Draw_0  # the traffic jam is frozen too
+@prepend
+if (scr_es_on() && scr_es_city_frozen())
+{
+    scr_es_trafficjam_draw();
+    exit;
+}
+@end

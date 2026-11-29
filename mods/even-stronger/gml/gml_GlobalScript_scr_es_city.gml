@@ -473,12 +473,13 @@ function scr_es_scene11a_step()
 
 // where Berdly's rider is drawn (obj_coaster draws its actor at x + offset, scale 2)
 // LV 3 (the party menu, the save file and the light world all read it), with the stats to match
-function scr_es_berdly_lv()
+function scr_es_berdly_lv(_silent = 0)
 {
     if (global.flag[2456] == 1)
         exit;
     global.flag[2456] = 1;
-    snd_play(snd_levelup);
+    if (!_silent)
+        snd_play(snd_levelup);
     global.lv = max(global.lv, 3);
     global.llv = max(global.llv, 3);
     scr_levelup();
@@ -1797,4 +1798,74 @@ function scr_es_nobody_tick()
     }
     else if (es_pressed == 3 && object_index == obj_mouseTowerTrigger)
         es_pressed = 0;
+}
+
+// the traffic jam in room_dw_city_traffic_4 (obj_ch2_room_city_traffic_jam's Draw, run in its scope):
+// the same rows of cars, frozen still, plus the room's parked cars (sprite assets) frozen the same way
+function scr_es_trafficjam_draw()
+{
+    if (!variable_instance_exists(id, "es_parked"))
+    {
+        // the parked cars are sprites on the room's layers: hide them and draw them frozen instead
+        es_parked = [];
+        var lays = layer_get_all();
+        for (var l = 0; l < array_length(lays); l++)
+        {
+            var els = layer_get_all_elements(lays[l]);
+            for (var e = 0; e < array_length(els); e++)
+            {
+                if (layer_get_element_type(els[e]) != layerelementtype_sprite)
+                    continue;
+                var sp = layer_sprite_get_sprite(els[e]);
+                if (sp != spr_traffic_car_side_wheels && sp != spr_traffic_car_idling)
+                    continue;
+                array_push(es_parked, [sp, layer_sprite_get_x(els[e]), layer_sprite_get_y(els[e]), layer_sprite_get_xscale(els[e]), layer_sprite_get_yscale(els[e])]);
+                layer_sprite_alpha(els[e], 0);
+            }
+        }
+    }
+    for (var k = 0; k < array_length(es_parked); k++)
+    {
+        var p = es_parked[k];
+        scr_es_frozen_sprite(p[0], 0, p[1], p[2], p[3], p[4]);
+    }
+    if (!vertical_dismiss)
+    {
+        for (var j = 0; j < 10; j++)
+        {
+            for (var i = 0; i < 10; i++)
+                scr_es_frozen_sprite(spr_traffic_car_idling, 0, vertical_jam_x + (i * 80), (vertical_jam_y - 20) + (j * 50), 2, 2);
+        }
+    }
+    if (!horizontal_dismiss)
+    {
+        var rows = (hor_jam_x > 3500) ? 2 : 3;
+        var cols = (hor_jam_x > 3500) ? 5 : 8;
+        var gap = (hor_jam_x > 3500) ? 60 : 50;
+        for (var j = 0; j < rows; j++)
+        {
+            for (var i = 0; i < cols; i++)
+                scr_es_frozen_sprite(spr_traffic_car_side_wheels, 0, hor_jam_x + (i * 90), (hor_jam_y - 25) + (j * gap), 2, 2);
+        }
+    }
+}
+
+// stand-in car sprites (the jams around room_dw_city_traffic_4 are markers made by obj_ch2_city_car_a):
+// each one gets a frozen double that follows it, and the marker itself goes invisible
+function scr_es_icecars_tick()
+{
+    if (!scr_es_city_frozen())
+        exit;
+    with (obj_marker)
+    {
+        if ((sprite_index == spr_traffic_car_idling || sprite_index == spr_traffic_car_side_wheels) && visible && !variable_instance_exists(id, "es_iced"))
+        {
+            es_iced = 1;
+            image_speed = 0;
+            var f = instance_create(x, y, obj_es_icecar);
+            f.target = id;
+            f.depth = depth;
+            visible = 0;
+        }
+    }
 }
