@@ -1,69 +1,74 @@
 t++;
-
 if (t == 1)
-{
     snd_pitch(snd_play(snd_scytheburst), 0.35);
-    kpos = -1;
-}
 if (t <= 24)
     red = t / 24;
-// the storm: Kris blinks to an enemy every few frames and cuts through it
-if (t > 30 && t < 150 && (t mod 6) == 0)
+
+// the swings: in order, each a real slash, faster every time
+if (cur < array_length(order) && t >= nexthit)
 {
-    var s = irandom(2);
-    var tries = 0;
-    while (global.monster[s] == 0 && tries < 3)
+    var s = order[cur];
+    hits++;
+    lastswing = t;
+    array_push(fx, [global.monsterx[s] + random_range(-14, 14), global.monstery[s] + random_range(-14, 14), 0]);
+    shk[s] = 6;
+    if (interval >= 3 || (hits mod 2) == 0)
     {
-        s = (s + 1) mod 3;
-        tries++;
+        snd_stop(snd_laz_c);
+        snd_pitch(snd_play(snd_laz_c), 1 + min(0.5, (24 - interval) / 40));
+        snd_stop(snd_damage);
+        snd_play(snd_damage);
     }
-    kpos = s;
-    var cx = global.monsterx[s];
-    var cy = global.monstery[s];
-    var a = random(180);
-    var r = 70 + random(40);
-    array_push(slashes, [cx + lengthdir_x(r, a), cy + lengthdir_y(r, a), cx - lengthdir_x(r, a), cy - lengthdir_y(r, a), 10]);
-    if ((t mod 12) == 0)
-        snd_pitch(snd_play(snd_scytheburst), 0.9 + random(0.6));
-    if ((t mod 18) == 0)
-        instance_create(0, 0, obj_shake);
-}
-// stillness
-if (t == 150)
-    kpos = -1;
-// the X: they die, and the fight ends right there
-if (t == 175)
-{
-    xslash = 1;
-    snd_play(snd_break2);
-    snd_pitch(snd_play(snd_scytheburst), 0.5);
-    instance_create(0, 0, obj_shake);
-    for (var s = 0; s < 3; s++)
+    if (hits >= 13)
     {
-        if (global.monster[s] == 1)
+        // the 13th: they come apart
+        var m = global.monsterinstance[s];
+        if (i_ex(m))
         {
-            global.monsterhp[s] = 0;
-            global.flag[51 + s] = 1;
-            global.flag[2452] += 1;
-            global.monster[s] = 0;
+            var d = instance_create(m.x, m.y, obj_deathanim);
+            d.sprite_index = variable_instance_exists(m, "hurtsprite") ? m.hurtsprite : m.sprite_index;
+            d.image_index = 0;
+            d.image_xscale = m.image_xscale;
+            d.image_yscale = m.image_yscale;
+            m.image_alpha = 0;
         }
+        global.monstergold[3] += global.monstergold[s];
+        global.monsterexp[3] += global.monsterexp[s];
+        global.monsterhp[s] = 0;
+        global.flag[51 + s] = 1;
+        global.flag[2452] += 1;
+        global.monster[s] = 0;
+        instance_create(0, 0, obj_shake);
+        cur++;
+        hits = 0;
     }
+    nexthit = t + max(1, round(interval));
+    interval = max(1, interval * 0.87);
+}
+for (var i = 0; i < 3; i++)
+    if (shk[i] > 0)
+        shk[i] -= 1;
+for (var i = array_length(fx) - 1; i >= 0; i--)
+{
+    var f = fx[i];
+    f[2] += 1;
+    fx[i] = f;
+    if (f[2] >= 10)
+        array_delete(fx, i, 1);
+}
+
+// all three gone: let the dust settle, then the win
+if (cur >= array_length(order) && endt < 0)
+    endt = t + 50;
+if (endt > 0 && t == endt)
+{
     global.flag[63] = 1;
     killed = 1;
+    scr_es_snap_rewards();
     scr_es_sweet_teardown();
 }
-for (var i = array_length(slashes) - 1; i >= 0; i--)
-{
-    var sl = slashes[i];
-    sl[4] -= 1;
-    slashes[i] = sl;
-    if (sl[4] <= 0)
-        array_delete(slashes, i, 1);
-}
-if (xslash > 0 && t > 185)
-    xslash = max(0, xslash - 0.03);
 // the red fades over the empty room
-if (t > 180)
+if (endt > 0 && t > endt)
     red = max(0, red - 0.03);
-if (t >= 215)
+if (endt > 0 && t >= endt + 40)
     instance_destroy();

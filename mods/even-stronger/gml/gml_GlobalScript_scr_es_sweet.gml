@@ -185,7 +185,15 @@ function scr_es_sweet_step()
         cutscene_master = scr_cutscene_make();
         scr_maincharacters_actors();
         c_mus("free_all");
-        c_wait(70);
+        c_wait(30);
+        // what the fight paid
+        if (variable_global_exists("es_snapmsg"))
+        {
+            c_speaker("no_name");
+            c_msgsetloc(0, global.es_snapmsg, "es_sw_win");
+            c_talk_wait();
+        }
+        c_wait(40);
         c_sel(no);
         c_facing("r");
         c_speaker("noelle");
@@ -308,4 +316,24 @@ function scr_es_sweet_teardown()
     with (obj_cyber_music_battleBullets)
         instance_destroy();
     global.es_snapped = 2;
+}
+
+// the win after the snap, as the battle would have paid it (obj_battlecontroller's victory)
+function scr_es_snap_rewards()
+{
+    global.monstergold[3] += floor(global.tension / 10) * global.chapter;
+    if (global.charweapon[1] == 8)
+        global.monstergold[3] += floor(global.monstergold[3] / 20);
+    global.monstergold[3] *= 1 + (scr_armorcheck_equipped_party(8) * 0.05);
+    global.monstergold[3] *= 1 + (scr_armorcheck_equipped_party(21) * 0.3);
+    global.monstergold[3] = floor(global.monstergold[3]);
+    global.gold += global.monstergold[3];
+    global.xp += global.monsterexp[3];
+    global.es_snapmsg = "* You won^1!&* Got " + string(global.monsterexp[3]) + " EXP and " + string(global.monstergold[3]) + " D$./%";
+    if (global.flag[63] == 1)
+    {
+        global.es_snapmsg = "* You won^1!&* Got " + string(global.monstergold[3]) + " D$^1.&* " + (scr_havechar(4) ? "Noelle" : "You") + " became stronger./%";
+        snd_volume(snd_play_pitch(snd_dtrans_lw, 2), 0.7, 0);
+        scr_levelup();
+    }
 }

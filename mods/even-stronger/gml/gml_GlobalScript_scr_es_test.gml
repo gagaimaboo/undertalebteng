@@ -168,6 +168,11 @@ function scr_es_test_tick()
             case "flag":
                 global.flag[real(n1)] = real(n2);
                 break;
+            case "snap":
+                // the Sweet Cap'n Cakes snap, in whatever battle is running
+                global.es_snapped = 1;
+                instance_create(0, 0, obj_es_snap);
+                break;
             case "cuts":
                 // the pre-swoon sound stack, for listening tests
                 scr_es_swoon_cuts();

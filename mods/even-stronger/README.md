@@ -64,7 +64,7 @@ it couldn't place, so send that list over.
   - Noelle freezes every puzzle before you can move on. The screen fades to black while she does it, and the puzzle comes back frozen like the frozen enemies in the overworld.
   - The arcade machine only says "WHY AREN'T YOU MOVING ON?", then shuts off like an old CRT.
   - Noelle rides the teacups too, with her own teacup sprites.
-- **Sweet Cap'n Cakes:** after a few turns of slashing, Kris snaps. Everything goes red and everyone turns into black silhouettes. A storm of slashes ends the fight on the spot. The stage is empty afterwards and the mansion's weird-route music plays.
+- **Sweet Cap'n Cakes:** after a few turns of slashing, Kris snaps. Everything goes red and everyone turns into black silhouettes. Kris swings where he stands, slowly at first, then faster and faster until it's a blur. Each of the trio takes 13 hits, one after another, and turns to dust. The fight pays out its EXP and D$ like a normal win. The stage is empty afterwards and the mansion's weird-route music plays.
 - **Their shop:** nobody's behind the counter, like Undertale's empty shops. Take / Steal / Read / Exit, everything is free, and the music crawls. New stock:
   - **CDDonut** (replaces the CD Bagel): heals 110 HP.
   - **DJMeal:** heals the whole team 50 HP.
