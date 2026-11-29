@@ -21,6 +21,8 @@ shk = [0, 0, 0];    // per-enemy hit shake
 endt = -1;
 global.monstergold[3] = 0;
 global.monsterexp[3] = 0;
+// the music dies with them: silence until the aftermath
+snd_free_all();
 // freeze the battle: no more turns from here on
 instance_deactivate_object(obj_battlecontroller);
 instance_deactivate_object(obj_dbulletcontroller);

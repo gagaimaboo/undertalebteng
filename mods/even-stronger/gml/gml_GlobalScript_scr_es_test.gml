@@ -183,6 +183,10 @@ function scr_es_test_tick()
                 _vp.sprite_index = asset_get_index(n1);
                 _vp.depth = -5000;
                 break;
+            case "mus":
+                // how many music streams are alive, and is the battle song playing
+                scr_es_test_log("astreams=" + string(instance_number(obj_astream)) + " batmusic=" + string(audio_is_playing(global.batmusic[1])));
+                break;
             case "lvup":
                 scr_es_berdly_lv();
                 break;
