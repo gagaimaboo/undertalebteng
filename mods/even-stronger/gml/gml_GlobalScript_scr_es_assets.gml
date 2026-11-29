@@ -119,6 +119,7 @@ function scr_es_intro_freeze()
         d.image_yscale = 1;
         // its first frame is a plain draw_self, which would sit off by the sprite's origin: hide it
         d.image_alpha = 0;
+        d.es_icy = 1;
         d.depth = depth - 1;
         es_frz = 2;
         queen_alpha = 0;

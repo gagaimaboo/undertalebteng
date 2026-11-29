@@ -47,3 +47,16 @@ draw_sprite_ext(queen_sprite, queen_sprite_index, view_wport[0] / 4, queen_y_pos
 if (scr_es_on())
     scr_es_intro_ice();
 @end
+
+@@ gml_Object_obj_deathanim_Draw_0  # a frozen thing breaks apart in ice, not red dust (set es_icy on the instance)
+@prepend
+var _es_icy = variable_instance_exists(id, "es_icy");
+if (_es_icy)
+    d3d_set_fog(true, merge_color(c_navy, c_white, 0.8), 0, 0);
+@end
+
+@@ gml_Object_obj_deathanim_Draw_0  # (fog off again)
+@append
+if (_es_icy)
+    d3d_set_fog(false, c_white, 0, 0);
+@end
