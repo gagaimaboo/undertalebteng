@@ -92,3 +92,62 @@ function scr_es_load_wav(_path)
         return -1;
     return audio_create_buffer_sound(b, (bits == 8) ? buffer_u8 : buffer_s16, rate, dpos, dlen, (ch == 2) ? audio_stereo : audio_mono);
 }
+
+// ---- the boot intro: the wireframe Queen freezes, then turns to dust ----
+// (runs in obj_intro_ch2; its Step counts timer, its Draw draws the Queen at view_wport/4, queen_y_pos)
+function scr_es_intro_freeze()
+{
+    if (timer == 130)
+    {
+        // stops mid-laugh, and the ice comes up
+        queen_animate = false;
+        queen_sprite_index = floor(queen_siner / 3);
+        es_frz = 1;
+        es_frzt = 0;
+        snd_play(snd_petrify);
+    }
+    if (variable_instance_exists(id, "es_frz") && es_frz == 1)
+        es_frzt++;
+    if (timer == 185)
+    {
+        // and it all comes apart: the same death the mod uses for its kills
+        var spr = queen_sprite;
+        var d = instance_create((view_wport[0] / 4) - sprite_get_xoffset(spr), queen_y_pos - sprite_get_yoffset(spr), obj_deathanim);
+        d.sprite_index = spr;
+        d.image_index = queen_sprite_index;
+        d.image_xscale = 1;
+        d.image_yscale = 1;
+        // its first frame is a plain draw_self, which would sit off by the sprite's origin: hide it
+        d.image_alpha = 0;
+        d.depth = depth - 1;
+        es_frz = 2;
+        queen_alpha = 0;
+    }
+    if (timer == 260)
+    {
+        con = 99;
+        room_goto(PLACE_MENU);
+    }
+}
+
+// obj_frozennpc's freeze: a pale blue silhouette rising from the bottom, offset copies and a glaze
+function scr_es_intro_ice()
+{
+    if (!variable_instance_exists(id, "es_frz") || es_frz != 1)
+        exit;
+    var spr = queen_sprite, ix = queen_sprite_index;
+    var w = sprite_get_width(spr), h = sprite_get_height(spr);
+    var x0 = (view_wport[0] / 4) - sprite_get_xoffset(spr), y0 = queen_y_pos - sprite_get_yoffset(spr);
+    var k = min(1, es_frzt / 20);
+    var t = h - (k * h);
+    var ice = merge_color(c_navy, c_white, 0.8);
+    d3d_set_fog(true, ice, 0, 0);
+    draw_sprite_part_ext(spr, ix, 0, t, w, h - t, x0 - 1, (y0 - 1) + t, 1, 1, c_blue, queen_alpha * 0.8);
+    draw_sprite_part_ext(spr, ix, 0, t, w, h - t, x0 + 1, (y0 - 1) + t, 1, 1, c_blue, queen_alpha * 0.4);
+    draw_sprite_part_ext(spr, ix, 0, t, w, h - t, x0 - 1, y0 + 1 + t, 1, 1, c_blue, queen_alpha * 0.4);
+    draw_sprite_part_ext(spr, ix, 0, t, w, h - t, x0 + 1, y0 + 1 + t, 1, 1, c_blue, queen_alpha * 0.8);
+    d3d_set_fog(false, c_white, 0, 0);
+    draw_set_blend_mode(bm_add);
+    draw_sprite_part_ext(spr, ix, 0, t, w, h - t, x0, y0 + t, 1, 1, ice, queen_alpha * 0.4);
+    draw_set_blend_mode(bm_normal);
+}
