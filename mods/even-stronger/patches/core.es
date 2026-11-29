@@ -197,3 +197,16 @@ var ch_y;
 if (global.flag[2456] == 1)
     falselv = "3";
 @end
+
+@@ gml_Object_obj_darkcontroller_Draw_0  # Noelle froze him first: LV 2 for her
+@find
+draw_text(xx + 320, yy + 105, string_hash_to_newline(char_desc));
+@before
+if (charcoord == 4 && global.flag[2456] == 1 && string_copy(char_desc, 1, 2) == "LV")
+{
+    var _lvp = 3;
+    while (_lvp <= string_length(char_desc) && string_digits(string_char_at(char_desc, _lvp)) != "")
+        _lvp++;
+    char_desc = "LV2" + string_delete(char_desc, 1, _lvp - 1);
+}
+@end

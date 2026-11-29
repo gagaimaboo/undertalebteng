@@ -80,7 +80,7 @@ it couldn't place, so send that list over.
   - Berdly has his weird-route sprites, in the cutscene and in battle. His weird-route Cyber City theme starts when he rides in and plays through the fight.
   - He has 9999 HP: he takes damage, but he can't be killed before the knight shows up.
   - Three turns in, he says you'll never hurt anyone else and throws a tornado at the karts. Then the music cuts, the screen goes black under Chapter 3's low knight cuts, and the Roaring Knight's slash hits him: SWOON. A few last words, then he dies like an Undertale monster: he's a Lightner, so no Darkner dust. His sprite is eaten from the top and drifts up as white specks, to Undertale's own vaporize sound. His kart rolls on empty.
-  - Killing a Lightner is worth more than any Darkner: "Your LOVE increased." Kris goes to LV 3 (the POWER menu, the save file and the light world all show it) with a level's worth of HP.
+  - Killing a Lightner is worth more than any Darkner: "Your LOVE increased." Kris goes to LV 3 (the POWER menu, the save file and the light world all show it) with a level's worth of HP. Noelle froze him first, so she's in on it too: LV 2.
 - **The Roaring Knight:**
   - It rolls in along the track as a ball and never says a word. Noelle talks to Kris, and you answer her through two choices.
   - Then it roars and draws its sword, with Chapter 3's own sprites and timing.
