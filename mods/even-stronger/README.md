@@ -72,7 +72,7 @@ it couldn't place, so send that list over.
   - **RampageGuitar:** weapon for Kris or Noelle, +5 ATK +2 DEF. It reminds Noelle of Dess.
   - **FrozenDrop:** armor for Noelle only, +3 MAG +2 ATK.
   - (The shop no longer crashes when it previews gear with Noelle in the party.)
-- **Noelle changes:** after her first kill (not counting the opening Werewires) she uses her weird-route sprites. From the knight fight on, she switches to new late-game sprites (her battle intro, ACT pose, and Light World walk), and she never goes back to her normal-route battle sprites.
+- **Noelle changes:** after her first kill (not counting the opening Werewires) she uses her weird-route sprites. From the knight fight on, she switches to new late-game sprites (her whole battle set and her Light World walk), and she never goes back to her normal-route battle sprites.
 - **Save point:** there's one right before the rollercoaster, in the last teacup room by the coaster's door.
 - **Rollercoaster:** Kris and Noelle ride alone, and Noelle rides her own ice sleigh. Queen cancels her capture plan and brings backup instead: Berdly.
 - **Berdly's car fight:**

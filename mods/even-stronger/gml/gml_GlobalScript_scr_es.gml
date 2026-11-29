@@ -503,12 +503,15 @@ function scr_es_noelle_art_tick()
         exit;
     if (!is_array(global.es_nart_list))
     {
-        var L = [[spr_noelle_walk_left_lw, "es_noelle_walk_left_lw"], [spr_noelle_walk_right_lw, "es_noelle_walk_right_lw"], [spr_noelleb_act, "es_noelleb_act"], [spr_noelleb_battleintro_sideb, "es_noelleb_battleintro_sideb"]];
+        // the game's own sprite name minus "spr_"; the file is even_stronger/es_<name>.png
+        var L = ["noelle_walk_down_lw", "noelle_walk_left_lw", "noelle_walk_right_lw", "noelleb_act", "noelleb_actready", "noelleb_attackready", "noelleb_battleintro_sideb", "noelleb_defend_sideb", "noelleb_float_sideb", "noelleb_hurt_sideb", "noelleb_idle", "noelleb_idle_sideb", "noelleb_pray", "noelleb_spell", "noelleb_spellready"];
         global.es_nart_list = [];
         for (var i = 0; i < array_length(L); i++)
         {
-            var t = L[i][0];
-            var path = working_directory + "even_stronger/" + L[i][1] + ".png";
+            var t = asset_get_index("spr_" + L[i]);
+            if (t < 0)
+                continue;
+            var path = working_directory + "even_stronger/es_" + L[i] + ".png";
             if (!file_exists(path))
                 continue;
             var custom = sprite_add(path, sprite_get_number(t), false, false, sprite_get_xoffset(t), sprite_get_yoffset(t));
