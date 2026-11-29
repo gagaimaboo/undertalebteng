@@ -293,6 +293,13 @@ function scr_es_addkrisacts()
     {
         if (global.monster[i] != 1 || global.monstertype[i] == 50)
             continue;
+        // nobody else gets an action: S/R/N-Actions are cleared every frame (some enemies add them mid-fight)
+        for (var q = 0; q < 6; q++)
+        {
+            global.canactsus[i][q] = 0;
+            global.canactral[i][q] = 0;
+            global.canactnoe[i][q] = 0;
+        }
         var xn = scr_es_blackknife() ? "SWOON" : "X-Slash";
         var xc = scr_es_blackknife() ? 250 : 62;
         // the knight keeps its own HoldBreath (its Chapter 3 code handles it as the second ACT)

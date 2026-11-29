@@ -161,7 +161,13 @@ if (!i_ex(battlewriter) || (global.chapter == 2 && !i_ex(battlewriter) && gigaqu
 {
 global.msg[0] = global.battlemsg[0];
 if (scr_es_on())
+{
+    // the narrator's line: no leftover speaker portrait (Noelle's face stayed up after her lines)
     global.msg[0] = scr_es_flavor();
+    global.fc = 0;
+    global.fe = 0;
+    global.battletyper = 4;
+}
 @end
 
 @@ gml_GlobalScript_scr_text  # the mod's own dialogue entries (choice follow-ups)

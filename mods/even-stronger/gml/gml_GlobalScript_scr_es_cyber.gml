@@ -73,6 +73,20 @@ function scr_es_roomstart()
             visible = 0;
         }
     }
+    // the carnival: nobody minds the stands (the cotton candy vendor is drawn into his tent's sprite)
+    if (scr_es_city_frozen())
+    {
+        var lays = layer_get_all();
+        for (var li = 0; li < array_length(lays); li++)
+        {
+            var els = layer_get_all_elements(lays[li]);
+            for (var ei = 0; ei < array_length(els); ei++)
+            {
+                if (layer_get_element_type(els[ei]) == layerelementtype_sprite && layer_sprite_get_sprite(els[ei]) == spr_carnival_tent_addison)
+                    layer_sprite_change(els[ei], spr_carnival_tent_1);
+            }
+        }
+    }
     // Cyber City: a little snow
     if (scr_es_city_frozen() && !instance_exists(obj_es_snow))
         instance_create(0, 0, obj_es_snow);

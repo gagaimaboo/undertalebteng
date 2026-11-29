@@ -130,10 +130,22 @@ if (scr_es_on() && global.plot < 95 && con != 0)
 }
 @end
 
-@@ gml_Object_obj_traffic_car_Step_0  # Cyber City: every car is frozen where it stands
+@@ gml_Object_obj_traffic_car_Step_0  # Cyber City: every car is frozen where it stands, and you can walk past them
 @prepend
 if (scr_es_on() && scr_es_city_frozen())
+{
+    // a stopped car normally drops a solid block under itself (vanilla's paused traffic); frozen
+    // ones don't, or the roads become walls
     active = 0;
+    if (madeblock == 1)
+    {
+        with (myblock)
+            instance_destroy();
+        madeblock = 0;
+    }
+    scr_depth();
+    exit;
+}
 @end
 
 @@ gml_Object_obj_traffic_car_Draw_0  # (drawn like a frozen overworld enemy)
@@ -159,6 +171,15 @@ if (scr_es_on() && scr_es_city_frozen())
 if (scr_es_on())
 {
     safe_delete(obj_traffic_road_trigger);
+    instance_destroy();
+    exit;
+}
+@end
+
+@@ gml_Object_obj_ch2_susie_ralsei_fun_Create_0  # the carnival's cotton candy stand: Susie and Ralsei aren't hanging around eating it
+@prepend
+if (scr_es_on())
+{
     instance_destroy();
     exit;
 }

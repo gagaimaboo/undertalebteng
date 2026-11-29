@@ -98,7 +98,8 @@ it couldn't place, so send that list over.
   - At the split nobody leaves.
   - In the alley where vanilla Noelle joins, Queen comes looking for Berdly, sees who's standing there, and backs away. Slowly.
 - **The city:** it plays as vanilla's own weird route. Kills count the same as freezes for its events.
-  - Every car on the roads is frozen in place, drawn like the frozen enemies in the overworld. Nothing new drives in. Noelle isn't scared crossing the roads anymore.
+  - Every car on the roads is frozen in place, drawn like the frozen enemies in the overworld. Nothing new drives in. You can walk right past them, and Noelle isn't scared crossing the roads anymore.
+  - The carnival's cotton candy stand is empty.
   - It snows under a dark blue filter, both taken from Chapter 3's snowing green room.
   - The music is slowed to a quarter of its speed.
 - **The carnival:** Susie and Ralsei finally catch up, see Kris and Noelle, and back away. They'll find the Fountain themselves. Then Queen stops running.
