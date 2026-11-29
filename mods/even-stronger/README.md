@@ -73,6 +73,7 @@ it couldn't place, so send that list over.
   - **FrozenDrop:** armor for Noelle only, +3 MAG +2 ATK.
   - (The shop no longer crashes when it previews gear with Noelle in the party.)
 - **Noelle changes:** after her first kill (not counting the opening Werewires) she uses her weird-route sprites.
+- **Save point:** there's one right before the rollercoaster, in the last teacup room by the coaster's door.
 - **Rollercoaster:** Kris and Noelle ride alone, and Noelle rides her own ice sleigh. Queen cancels her capture plan and brings backup instead: Berdly.
 - **Berdly's car fight:**
   - Berdly has his weird-route sprites, in the cutscene and in battle. His weird-route Cyber City theme starts when he rides in and plays through the fight.
@@ -84,6 +85,7 @@ it couldn't place, so send that list over.
   - The fight plays "Nuzlocke". It has 9500 HP. Party damage is 20% lower and FIGHT another 3% lower, so abilities are the way to hit it. At 50% HP it's caught off guard.
   - Every attack Chapter 3 coded for the knight but never uses (Swordslash, the old sword tunnel, the X attacks, the under-box swords, the combination attack, falling swords, diagonal bullets, the extra tracking-sword mixes and the knight lines) comes in every other turn.
   - **HoldBreath** is back as Kris's ACT, and it stacks: the first one speeds the SOUL up like in Chapter 3. The second has Kris smile and push through for even more speed. Both play Chapter 1's Red Buster / Dual Heal SOUL shine.
+  - **Rematch:** if it beats you and you come back to the coaster, there's no Queen or Berdly. The knight is already on the track with its back turned, like in Chapter 3. Its eye glints, it turns around and droops, then it reaches for Noelle's power with Chapter 3's beam. The beam freezes over like a frozen enemy and shatters, and it draws its sword.
   - It flickers like at the end of the Chapter 3 fight, but there's no swoon this time: Kris cuts it down for real with a plain slash from his kart.
 - **BlackKnife:** the knight's sword, the point of no return.
   - +20 ATK, +3 DEF, and it hits with Chapter 3's BlackShard slash.
