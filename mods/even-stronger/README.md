@@ -107,6 +107,7 @@ it couldn't place, so send that list over.
   - Every car on the roads is frozen in place, drawn like the frozen enemies in the overworld. Nothing new drives in. You can walk right past them, and Noelle isn't scared crossing the roads anymore.
   - The carnival's cotton candy stand is empty.
   - The mouse puzzles: there are no mice and nothing blocks the way. Stepping on a switch only gets "But nobody came."
+  - The third mouse room comes up already solved, the way the weird route leaves it: the puzzle and its tower are frozen solid, no platform falls, and the way out is open.
   - It snows under a dark blue filter, both taken from Chapter 3's snowing green room.
   - The music is slowed to a quarter of its speed.
 - **The carnival:** Susie and Ralsei finally catch up, see Kris and Noelle, and back away. They'll find the Fountain themselves. Then Queen stops running.

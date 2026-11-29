@@ -1688,6 +1688,9 @@ function scr_es_mice_tick()
     {
         global.flag[368] = 1;
         global.plot = max(global.plot, 77);
+        // the third room builds itself as it's created: mark it solved ahead, so it comes up the way
+        // the weird route leaves it (tower frozen, no puzzle, the path open)
+        global.flag[379] = 1;
         if (global.flag[915] >= 1 && global.flag[915] < 5)
             global.flag[915] = 5;
     }
@@ -1722,6 +1725,16 @@ function scr_es_mice_tick()
         layer_set_visible(layer_get_id("BG_Tiles_HiddenPath_Sidewalk"), true);
         with (obj_dw_city_mice3Fence)
             image_index = 1;
+        // the puzzle stays where it is, frozen solid like the weird route leaves it (obj_es_frost's look);
+        // the tower itself is gone in the solved room, so a stand-in takes its place
+        if (!instance_exists(obj_es_frost))
+        {
+            global.es_m3tower = scr_dark_marker(82, 166, spr_rotationController);
+            global.es_m3tower.image_speed = 0;
+            with (global.es_m3tower)
+                scr_depth();
+            instance_create(0, 0, obj_es_frost);
+        }
     }
 }
 

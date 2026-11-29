@@ -226,3 +226,10 @@ if (scr_es_on())
     exit;
 }
 @end
+
+@@ gml_Object_obj_masterPlatformController_Create_0  # mouse room 3: the platforms still get built in the solved room, to be frozen
+@find
+if (global.flag[379] == 0 || global.plot < 78)
+@replace
+if (global.flag[379] == 0 || global.plot < 78 || scr_es_on())
+@end

@@ -125,6 +125,25 @@ function scr_es_puzzle_parts()
         array_push(parts, id);
     with (obj_forcefield)
         array_push(parts, id);
+    // mouse room 3
+    with (obj_rotationtile_tower)
+        array_push(parts, id);
+    with (obj_holemouse_block_clockwise)
+        array_push(parts, id);
+    with (obj_holemouse_block_counterclockwise)
+        array_push(parts, id);
+    with (obj_mice3_platSwitch)
+        array_push(parts, id);
+    if (room == room_dw_city_mice3)
+    {
+        with (obj_npc_sign)
+        {
+            if (sprite_index == spr_npc_block_solved)
+                array_push(parts, id);
+        }
+    }
+    if (room == room_dw_city_mice3 && variable_global_exists("es_m3tower") && i_ex(global.es_m3tower))
+        array_push(parts, global.es_m3tower);
     if (array_length(parts) == 0)
     {
         with (obj_ch2_keyboardpuzzle_controller)
