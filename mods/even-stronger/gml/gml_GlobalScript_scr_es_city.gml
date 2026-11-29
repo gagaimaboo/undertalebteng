@@ -1633,3 +1633,114 @@ function scr_es_city_music_tick()
     if (audio_is_playing(s))
         audio_sound_pitch(s, 1 / 4);
 }
+
+// ---- the mouse puzzle rooms: no mice, no blockers, and the switches only get "But nobody came." ----
+function scr_es_mice_room()
+{
+    return room == room_dw_city_mice || room == room_dw_city_mice2 || room == room_dw_city_mice3;
+}
+
+// every frame in those rooms (obj_es_ctrl): clear the mice and anything that blocks the way
+function scr_es_mice_tick()
+{
+    if (!scr_es_mice_room())
+        exit;
+    // the puzzle counts as done, so the story moves on as if it had been solved (what each one's solve sets)
+    if (room == room_dw_city_mice)
+    {
+        global.plot = max(global.plot, 72);
+        // the second room checks this as it's created: set it ahead so it opens already solved
+        global.flag[368] = 1;
+    }
+    if (room == room_dw_city_mice2)
+    {
+        global.flag[368] = 1;
+        global.plot = max(global.plot, 77);
+        if (global.flag[915] >= 1 && global.flag[915] < 5)
+            global.flag[915] = 5;
+    }
+    if (room == room_dw_city_mice3)
+    {
+        global.flag[379] = 1;
+        global.plot = max(global.plot, 78);
+    }
+    // the generators stay (the third room's tower holds one), they just never make a mouse
+    with (obj_holemouse_generator)
+        mousecreate = 0;
+    with (obj_holemouse)
+        instance_destroy();
+    with (obj_forcefield)
+        instance_destroy();
+    with (obj_controller_city_mice3)
+    {
+        if (variable_instance_exists(id, "fakeWall") && i_ex(fakeWall))
+            with (fakeWall)
+                instance_destroy();
+        if (variable_instance_exists(id, "noExit") && i_ex(noExit))
+            with (noExit)
+                instance_destroy();
+        if (variable_instance_exists(id, "leaveBlock") && i_ex(leaveBlock))
+            with (leaveBlock)
+                instance_destroy();
+    }
+    if (room == room_dw_city_mice3)
+    {
+        // the path the solved puzzle reveals, and the fence open
+        layer_set_visible(layer_get_id("BG_Tiles_HiddenPath"), true);
+        layer_set_visible(layer_get_id("BG_Tiles_HiddenPath_Sidewalk"), true);
+        with (obj_dw_city_mice3Fence)
+            image_index = 1;
+    }
+}
+
+// a floor switch: step on it, a short pause, then "But nobody came."
+function scr_es_nobody_plate()
+{
+    if (!variable_instance_exists(id, "es_pressed"))
+    {
+        es_pressed = 0;
+        es_t = 0;
+    }
+    if (es_pressed == 0 && global.interact == 0 && place_meeting(x, y, obj_mainchara))
+    {
+        es_pressed = 1;
+        es_t = 0;
+        global.interact = 1;
+        snd_play(snd_noise);
+        image_index = 1;
+    }
+    scr_es_nobody_tick();
+    // step off and on again to try again
+    if (es_pressed == 3 && !place_meeting(x, y, obj_mainchara))
+    {
+        es_pressed = 0;
+        image_index = 0;
+    }
+}
+
+function scr_es_nobody_tick()
+{
+    if (!variable_instance_exists(id, "es_pressed"))
+    {
+        es_pressed = 0;
+        es_t = 0;
+    }
+    if (es_pressed == 1)
+    {
+        es_t++;
+        if (es_t == 45)
+        {
+            es_pressed = 2;
+            scr_speaker("no_name");
+            msgsetloc(0, "* But nobody came./%", "es_nobody_1");
+            d_make();
+        }
+    }
+    else if (es_pressed == 2 && !d_ex())
+    {
+        es_pressed = 3;
+        global.interact = 0;
+    }
+    else if (es_pressed == 3 && object_index == obj_mouseTowerTrigger)
+        es_pressed = 0;
+}

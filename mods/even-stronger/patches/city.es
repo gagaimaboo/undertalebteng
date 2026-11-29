@@ -184,3 +184,45 @@ if (scr_es_on())
     exit;
 }
 @end
+
+@@ gml_Object_obj_mouseSpawnSwitch_Step_0  # mouse puzzles: the switch does nothing; nobody came
+@prepend
+if (scr_es_on())
+{
+    scr_es_nobody_plate();
+    exit;
+}
+@end
+
+@@ gml_Object_obj_mice2Switch_Step_0  # (the second room's switch)
+@prepend
+if (scr_es_on())
+{
+    scr_es_nobody_plate();
+    exit;
+}
+@end
+
+@@ gml_Object_obj_mouseTowerTrigger_Other_10  # (the tower in the third room)
+@prepend
+if (scr_es_on())
+{
+    if (!variable_instance_exists(id, "es_pressed") || es_pressed == 0)
+    {
+        es_pressed = 1;
+        es_t = 0;
+        global.interact = 1;
+        snd_play(snd_noise);
+    }
+    exit;
+}
+@end
+
+@@ gml_Object_obj_mouseTowerTrigger_Step_0  # (its delay and message)
+@prepend
+if (scr_es_on())
+{
+    scr_es_nobody_tick();
+    exit;
+}
+@end
