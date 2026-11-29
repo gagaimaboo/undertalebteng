@@ -185,7 +185,7 @@ function scr_es_test_tick()
                 break;
             case "mus":
                 // how many music streams are alive, and is the battle song playing
-                scr_es_test_log("astreams=" + string(instance_number(obj_astream)) + " batmusic=" + string(audio_is_playing(global.batmusic[1])));
+                scr_es_test_log("astreams=" + string(instance_number(obj_astream)) + " batmusic=" + string(audio_is_playing(global.batmusic[1])) + " song=" + string(audio_is_playing(global.currentsong[1])) + " pitch=" + string(audio_sound_get_pitch(global.currentsong[1])));
                 break;
             case "weapon":
                 scr_weaponget(real(n1));

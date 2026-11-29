@@ -1655,6 +1655,12 @@ function scr_es_city_music_tick()
         exit;
     if (!variable_global_exists("currentsong") || !is_array(global.currentsong) || array_length(global.currentsong) < 2)
         exit;
+    // the battery acid scene's King track keeps its own (barely slowed) speed
+    with (obj_ch2_scene13)
+    {
+        if (variable_instance_exists(id, "es_kingmus") && es_kingmus == 1)
+            exit;
+    }
     var s = global.currentsong[1];
     if (audio_is_playing(s))
         audio_sound_pitch(s, 1 / 4);

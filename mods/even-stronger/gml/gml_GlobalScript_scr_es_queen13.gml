@@ -245,6 +245,7 @@ function scr_es_scene13()
     c_imagespeed(0);
     c_soundplay(snd_weaponpull);
     c_wait(20);
+    c_var_instance(id, "es_kingmus", 1);
     c_mus2("initloop", "GALLERY.ogg", 0);
     c_mus2("pitch", 0.9);
     c_sel(qu);
