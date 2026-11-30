@@ -215,6 +215,9 @@ function scr_es_test_tick()
                 global.es_cap = (real(n1) > 0) ? 1 : 0;
                 scr_es_test_log((real(n1) > 0) ? "capstart" : "capstop");
                 break;
+            case "left":
+                scr_es_test_log("left=" + string(scr_es_left()) + " of " + string(array_length(scr_es_area_flags())));
+                break;
             case "lvup":
                 scr_es_berdly_lv();
                 break;

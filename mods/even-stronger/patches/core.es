@@ -210,3 +210,56 @@ if (charcoord == 4 && global.flag[2456] == 1 && string_copy(char_desc, 1, 2) == 
     char_desc = "LV2" + string_delete(char_desc, 1, _lvp - 1);
 }
 @end
+
+@@ gml_Object_obj_savepoint_Other_10  # save points count the enemies left in the area, like Undertale
+@find
+myinteract = 3;
+if (nodialogue == 0)
+@before
+if (scr_es_on())
+    scr_es_savepoint_left();
+@end
+
+# the save menu prints "LV" + the chapter number (always 2 here): after Berdly, Kris is LV 3
+
+@@ gml_Object_obj_savemenu_Draw_0  # save menu LV
+@find
+draw_text((200 * d) + xx, (60 * d) + yy, string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
+@replace
+draw_text((200 * d) + xx, (60 * d) + yy, string_hash_to_newline(stringsetsubloc("LV ~1", scr_es_savelv(), "obj_savemenu_slash_Draw_0_gml_34_0")));
+@end
+
+@@ gml_Object_obj_savemenu_Draw_0 all  # save menu LV
+@find
+draw_text(camerax() + mx + 40, cameray() + 32 + yoff, string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
+@replace
+draw_text(camerax() + mx + 40, cameray() + 32 + yoff, string_hash_to_newline(stringsetsubloc("LV ~1", scr_es_savelv(), "obj_savemenu_slash_Draw_0_gml_34_0")));
+@end
+
+@@ gml_Object_obj_savemenu_Draw_0  # save menu LV
+@find
+draw_text(camerax() + mx + 40 + 24, cameray() + my + 20 + (i * mspace), string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
+@replace
+draw_text(camerax() + mx + 40 + 24, cameray() + my + 20 + (i * mspace), string_hash_to_newline(stringsetsubloc("LV ~1", scr_es_savelv(), "obj_savemenu_slash_Draw_0_gml_34_0")));
+@end
+
+@@ gml_Object_obj_savemenu_Draw_0  # save menu LV
+@find
+draw_text(camerax() + horzspace, ((15 + cameray() + 180) - 30) + currentSpace, string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
+@replace
+draw_text(camerax() + horzspace, ((15 + cameray() + 180) - 30) + currentSpace, string_hash_to_newline(stringsetsubloc("LV ~1", scr_es_savelv(), "obj_savemenu_slash_Draw_0_gml_34_0")));
+@end
+
+@@ gml_Object_obj_savemenu_Draw_0  # save menu LV
+@find
+draw_text(camerax() + horzspace, (15 + cameray() + 180) - 30, string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
+@replace
+draw_text(camerax() + horzspace, (15 + cameray() + 180) - 30, string_hash_to_newline(stringsetsubloc("LV ~1", scr_es_savelv(), "obj_savemenu_slash_Draw_0_gml_34_0")));
+@end
+
+@@ gml_Object_obj_savemenu_Draw_0  # save menu LV
+@find
+draw_text(camerax() + mx + 40, cameray() + my + 20 + (i * mspace), string_hash_to_newline(stringsetsubloc("LV ~1", global.chapter, "obj_savemenu_slash_Draw_0_gml_34_0")));
+@replace
+draw_text(camerax() + mx + 40, cameray() + my + 20 + (i * mspace), string_hash_to_newline(stringsetsubloc("LV ~1", scr_es_savelv(), "obj_savemenu_slash_Draw_0_gml_34_0")));
+@end
