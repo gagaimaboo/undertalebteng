@@ -1832,6 +1832,9 @@ function scr_es_trafficjam_draw()
         var p = es_parked[k];
         scr_es_frozen_sprite(p[0], 0, p[1], p[2], p[3], p[4]);
     }
+    // past the first ride the road is empty: no jam at all
+    if (global.plot >= 80)
+        exit;
     if (!vertical_dismiss)
     {
         for (var j = 0; j < 10; j++)
