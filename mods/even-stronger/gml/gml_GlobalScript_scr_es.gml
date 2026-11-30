@@ -515,6 +515,109 @@ function scr_es_text(argument0)
                 msgnextloc("\\E1* ...I'll stop./%", "es_car_g15");
             }
             return 1;
+        // the dark on the bridge: Kris, talking to the one holding the controls
+        case 24530:
+            global.choicemsg[0] = "It's just#a game";
+            global.choicemsg[1] = "(Say#nothing)";
+            global.choicemsg[2] = " ";
+            global.choicemsg[3] = " ";
+            scr_speaker("no_name");
+            msgsetloc(0, "...../", "es_kris_1");
+            msgnextloc("...Can you hear me?/", "es_kris_2");
+            msgnextloc("Good^1. Don't answer^1. Just listen./", "es_kris_3");
+            msgnextloc("It's me^1. Kris./", "es_kris_4");
+            msgnextloc("No^1. Not the one you've been walking around./", "es_kris_5");
+            msgnextloc("...Well^1. Yes^1. That one./", "es_kris_6");
+            msgnextloc("Every step I took today^1, you took it for me./", "es_kris_7");
+            msgnextloc("Every time I raised my hand^1. Every time I swung./", "es_kris_8");
+            msgnextloc("That was you./", "es_kris_9");
+            msgnextloc("\\C2 ", "es_kris_10");
+            return 1;
+        case 24531:
+            global.choicemsg[0] = "She's#stronger now";
+            global.choicemsg[1] = "I didn't#know";
+            global.choicemsg[2] = " ";
+            global.choicemsg[3] = " ";
+            scr_speaker("no_name");
+            if (global.choice == 0)
+            {
+            msgsetloc(0, "A game./", "es_kris_11");
+            msgnextloc("Then why does Noelle shake when you play it?/", "es_kris_12");
+            msgnextloc("Why does it hurt^1, every time you win?/", "es_kris_13");
+            }
+            else
+            {
+            msgsetloc(0, "Of course^1. You never answer./", "es_kris_14");
+            msgnextloc("You just push the buttons./", "es_kris_15");
+            }
+            msgnextloc("The Werewires^1. The Ambyu-Lances^1. Everyone in the city./", "es_kris_16");
+            msgnextloc("They had names^1. Homes^1. Some of them had families waiting./", "es_kris_17");
+            msgnextloc("You didn't even read their names./", "es_kris_18");
+            msgnextloc("...And Noelle./", "es_kris_19");
+            msgnextloc("She isn't your weapon./", "es_kris_20");
+            msgnextloc("She thinks I'm the one doing this^1. She thinks I chose it./", "es_kris_21");
+            msgnextloc("She's trying so hard to keep up with me..^1. with you./", "es_kris_22");
+            msgnextloc("Every time she freezes someone^1, a little more of her stays frozen./", "es_kris_23");
+            msgnextloc("And you're teaching her to like it./", "es_kris_24");
+            msgnextloc("\\C2 ", "es_kris_25");
+            return 1;
+        case 24532:
+            global.choicemsg[0] = "To see what#happens";
+            global.choicemsg[1] = "Because#I can";
+            global.choicemsg[2] = " ";
+            global.choicemsg[3] = " ";
+            scr_speaker("no_name");
+            if (global.choice == 0)
+            {
+            msgsetloc(0, "Stronger./", "es_kris_26");
+            msgnextloc("Is that what you call it?/", "es_kris_27");
+            msgnextloc("She was strong before you^1. She was kind./", "es_kris_28");
+            }
+            else
+            {
+            msgsetloc(0, "You knew./", "es_kris_29");
+            msgnextloc("You saw her face every time./", "es_kris_30");
+            msgnextloc("And you pressed the button again./", "es_kris_31");
+            }
+            msgnextloc("I tried to stop you^1, you know./", "es_kris_32");
+            msgnextloc("In the dark^1. When you weren't looking./", "es_kris_33");
+            msgnextloc("I'd pull the SOUL out and leave it in the cage./", "es_kris_34");
+            msgnextloc("I thought if you couldn't feel anything here^1, you'd leave./", "es_kris_35");
+            msgnextloc("But you came back^1. You always come back./", "es_kris_36");
+            msgnextloc("...Berdly was annoying^1. He was also my friend./", "es_kris_37");
+            msgnextloc("Susie didn't come to school today^1. Did you ever wonder why?/", "es_kris_38");
+            msgnextloc("Maybe some part of her knew you were coming./", "es_kris_39");
+            msgnextloc("...So tell me./", "es_kris_40");
+            msgnextloc("Why do you keep doing this?/", "es_kris_41");
+            msgnextloc("\\C2 ", "es_kris_42");
+            return 1;
+        case 24533:
+            scr_speaker("no_name");
+            if (global.choice == 0)
+            {
+            msgsetloc(0, "Then look./", "es_kris_43");
+            msgnextloc("This is what happens./", "es_kris_44");
+            msgnextloc("Nothing left^1. Nobody left^1. Just you and me^1, in the dark./", "es_kris_45");
+            }
+            else
+            {
+            msgsetloc(0, "Yeah./", "es_kris_46");
+            msgnextloc("You can./", "es_kris_47");
+            msgnextloc("That's the worst part./", "es_kris_48");
+            }
+            msgnextloc("...I can't stop you^1. I know that./", "es_kris_49");
+            msgnextloc("My hands aren't mine^1. My voice isn't mine./", "es_kris_50");
+            msgnextloc("Even this..^1. you're only letting me say it because you're curious./", "es_kris_51");
+            msgnextloc("But I want you to know./", "es_kris_52");
+            msgnextloc("Every time you do this^1, I'm here./", "es_kris_53");
+            msgnextloc("Watching./", "es_kris_54");
+            msgnextloc("Remembering./", "es_kris_55");
+            msgnextloc("....../", "es_kris_56");
+            msgnextloc("The car's stopping^1. She'll look at me and think I'm okay./", "es_kris_57");
+            msgnextloc("Don't let her find out I'm not./", "es_kris_58");
+            msgnextloc("...Go on./", "es_kris_59");
+            msgnextloc("Press the button./%", "es_kris_60");
+            return 1;
     }
     return 0;
 }

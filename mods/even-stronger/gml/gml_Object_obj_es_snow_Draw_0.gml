@@ -2,6 +2,9 @@
 // not over battles
 if (global.fighting == 1 || instance_exists(obj_battlecontroller))
     exit;
+// nothing to see in the dark
+if (variable_global_exists("es_black") && global.es_black >= 1)
+    exit;
 if (view_current == 0)
 {
     var xpos = camerax() * 0.75;

@@ -10,3 +10,4 @@ obj_es_icebeam depth=-400
 obj_es_vapor depth=-400
 obj_es_melt depth=-10
 obj_es_icecar depth=0
+obj_es_black depth=1

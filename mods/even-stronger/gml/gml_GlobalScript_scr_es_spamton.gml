@@ -257,39 +257,89 @@ function scr_es_car_b_riders()
     }
 }
 
-// Noelle talks over the bridge (instead of Queen's high beams); car_convo 99 ends the drive
+// on the bridge the screen goes black, and Kris talks. To you. (car_convo 99 ends the drive)
 function scr_es_car_b_talk()
 {
     if (car_convo == 0)
     {
         car_convo = 50;
-        es_line = 0;
-        es_wait = 20;
+        es_step = 0;
+        es_t = 0;
+        global.es_black = 0;
+        if (!instance_exists(obj_es_black))
+            instance_create(0, 0, obj_es_black);
     }
-    if (car_convo != 50 || d_ex())
+    if (car_convo != 50)
         exit;
-    es_wait--;
-    if (es_wait > 0)
-        exit;
-    var lines = [
-        ["\\E6* This bridge goes to her mansion./%", "es_cb_10"],
-        ["\\E9* She ran from you^1, Kris./%", "es_cb_11"],
-        ["\\E3* She knows what's coming./%", "es_cb_12"],
-        ["\\E6* ...Funny^1. I used to be scared of her./%", "es_cb_13"],
-        ["\\E9* Now she's the one who's scared./%", "es_cb_14"]
-    ];
-    if (es_line >= array_length(lines))
+    es_t++;
+    switch (es_step)
     {
-        car_convo = 99;
-        exit;
+        case 0:
+            // the wind fades with the light
+            if (es_t == 40)
+                mus_volume(global.currentsong[1], 0, 90);
+            if (es_t >= 40)
+                global.es_black = min(1, (es_t - 40) / 90);
+            if (es_t >= 200)
+            {
+                snd_free_all();
+                global.es_musfree = 1;
+                global.currentsong[0] = snd_init("flashback_excerpt.ogg");
+                global.currentsong[1] = mus_loop(global.currentsong[0]);
+                mus_volume(global.currentsong[1], 0, 0);
+                mus_volume(global.currentsong[1], 0.8, 120);
+                es_step = 1;
+                es_t = 0;
+            }
+            break;
+        case 1:
+            if (es_t == 150)
+            {
+                global.msc = 24530;
+                scr_text(global.msc);
+                var d = d_make();
+                d.side = 0;
+                es_step = 2;
+                es_t = 0;
+            }
+            break;
+        case 2:
+            if (!d_ex() && !instance_exists(obj_choicer_neo) && es_t > 10)
+            {
+                mus_volume(global.currentsong[1], 0, 120);
+                es_step = 3;
+                es_t = 0;
+            }
+            break;
+        case 3:
+            if (es_t >= 60)
+                global.es_black = max(0, 1 - ((es_t - 60) / 40));
+            if (es_t == 100)
+            {
+                snd_free_all();
+                global.currentsong[0] = snd_init("wind_highplace.ogg");
+                global.currentsong[1] = mus_loop(global.currentsong[0]);
+                mus_volume(global.currentsong[1], 0.9, 0);
+            }
+            if (es_t == 130)
+            {
+                with (obj_es_black)
+                    instance_destroy();
+                scr_speaker("noelle");
+                msgsetloc(0, "\\E6* ...Kris?/", "es_cb_k1");
+                msgnextloc("\\E9* You went really quiet just now./", "es_cb_k2");
+                msgnextloc("\\E3* ...Quieter than usual./%", "es_cb_k3");
+                var d2 = d_make();
+                d2.side = 1;
+                d2.zurasu = 1;
+                es_step = 4;
+            }
+            break;
+        case 4:
+            if (!d_ex())
+                car_convo = 99;
+            break;
     }
-    scr_speaker("noelle");
-    msgsetloc(0, lines[es_line][0], lines[es_line][1]);
-    var d = d_make();
-    d.side = 1;
-    d.zurasu = 1;
-    es_line++;
-    es_wait = 30;
 }
 
 // out of the car at the end of the bridge (replaces vanilla's con 30)
