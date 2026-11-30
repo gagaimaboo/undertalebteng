@@ -7,3 +7,5 @@ for (var i = 0; i < array_length(parts); i++)
     if (i_ex(parts[i]))
         parts[i].image_speed = 0;
 }
+// frozen viro rings don't turn to face Kris or fire (con -1 matches none of their states)
+scr_es_viroring_freeze();

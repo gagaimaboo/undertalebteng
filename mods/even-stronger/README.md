@@ -62,6 +62,7 @@ it couldn't place, so send that list over.
   - The music is slowed, and it's gone once every enemy is dead.
   - Most NPCs are gone, like the hacker guy.
   - Noelle freezes every puzzle before you can move on. The screen fades to black while she does it, and the puzzle comes back frozen like the frozen enemies in the overworld.
+  - In the Virovirokun ring room, the rings stay up, frozen. They don't turn to face Kris or shoot anymore.
   - The arcade machine only says "WHY AREN'T YOU MOVING ON?", then shuts off like an old CRT.
   - Noelle rides the teacups too, with her own teacup sprites.
 - **Sweet Cap'n Cakes:** once they hear everyone's "...gone", the weird route's hidden track (d) plays, and the fight itself uses Berdly's weird-route theme (their attacks still keep the beat of their own song, playing silently). After a few turns of slashing, Kris snaps. The music cuts out, everything goes red and everyone turns into black silhouettes. Kris swings where he stands, slowly at first, then faster and faster until it's a blur. Each of the trio takes 13 hits, one after another, and turns to dust. The fight pays out its EXP and D$ like a normal win. The stage is empty afterwards and the mansion's weird-route music plays.

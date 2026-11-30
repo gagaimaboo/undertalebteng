@@ -87,8 +87,8 @@ if (con == 3)
             instance_destroy();
         with (obj_beatbullet_wall)
             instance_destroy();
-        with (obj_ow_viroring)
-            instance_destroy();
+        // the rings stay, frozen where they hang (obj_es_frost draws them iced over)
+        scr_es_viroring_freeze();
         with (obj_ow_viroringTrig)
             instance_destroy();
         with (obj_ch2_keyboardpuzzle_controller)

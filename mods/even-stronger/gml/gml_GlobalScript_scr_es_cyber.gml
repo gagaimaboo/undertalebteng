@@ -151,3 +151,19 @@ function scr_es_puzzle_parts()
     }
     return parts;
 }
+
+// the viro rings, frozen: they stop dead. No turning toward Kris, no shots, and any spear
+// already in the air is gone.
+function scr_es_viroring_freeze()
+{
+    with (obj_ow_viroring)
+    {
+        con = -1;
+        active = 0;
+        timer = 0;
+        flashamt = 0;
+        image_speed = 0;
+    }
+    with (obj_virospear)
+        instance_destroy();
+}
