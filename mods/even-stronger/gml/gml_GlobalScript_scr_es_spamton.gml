@@ -306,9 +306,18 @@ function scr_es_car_b_talk()
         case 2:
             if (!d_ex() && !instance_exists(obj_choicer_neo) && es_t > 10)
             {
-                mus_volume(global.currentsong[1], 0, 120);
+                // talked back: the music doesn't fade, it just stops, and the dark holds a while longer
+                if (global.flag[2466] == 1)
+                {
+                    snd_free_all();
+                    es_t = -90;
+                }
+                else
+                {
+                    mus_volume(global.currentsong[1], 0, 120);
+                    es_t = 0;
+                }
                 es_step = 3;
-                es_t = 0;
             }
             break;
         case 3:

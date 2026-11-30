@@ -10,6 +10,7 @@
 //   2456  Berdly killed: LV 3
 //   2457-2459  the secret rings (scr_es_rings)
 //   2465  Noelle turned, after the car ride (the weird route sting)
+//   2466  'Who do you think you are.': Kris gave up fighting the player
 //
 // spells added: 40 X-Slash (Kris), 41 Slashrush (Kris), 42 FrostNova (Noelle)
 
@@ -564,7 +565,7 @@ function scr_es_text(argument0)
         case 24532:
             global.choicemsg[0] = "To see what#happens";
             global.choicemsg[1] = "Because#I can";
-            global.choicemsg[2] = " ";
+            global.choicemsg[2] = "Who do you#think you are.";
             global.choicemsg[3] = " ";
             scr_speaker("no_name");
             if (global.choice == 0)
@@ -589,34 +590,63 @@ function scr_es_text(argument0)
             msgnextloc("Maybe some part of her knew you were coming./", "es_kris_39");
             msgnextloc("...So tell me./", "es_kris_40");
             msgnextloc("Why do you keep doing this?/", "es_kris_41");
-            msgnextloc("\\C2 ", "es_kris_42");
+            msgnextloc("\\C3 ", "es_kris_42");
             return 1;
         case 24533:
             scr_speaker("no_name");
-            if (global.choice == 0)
+            if (global.choice == 2)
             {
-            msgsetloc(0, "Then look./", "es_kris_43");
-            msgnextloc("This is what happens./", "es_kris_44");
-            msgnextloc("Nothing left^1. Nobody left^1. Just you and me^1, in the dark./", "es_kris_45");
+                // the player talked back: Kris stops fighting it (flag 2466), and everything after changes
+                global.flag[2466] = 1;
+                msgsetloc(0, "...../", "es_kris_w0");
+                msgnextloc("Who do I think I am./", "es_kris_w1");
+                msgnextloc("I'm the one whose hands you're wearing./", "es_kris_w2");
+                msgnextloc("....../", "es_kris_w3");
+                msgnextloc("No^1. You're right./", "es_kris_w4");
+                msgnextloc("I'm nobody^1. That's what you want me to say^1, isn't it?/", "es_kris_w5");
+                msgnextloc("A puppet doesn't get to ask questions./", "es_kris_w6");
+                msgnextloc("....../", "es_kris_w7");
+                msgnextloc("Fine./", "es_kris_w8");
+                msgnextloc("Then I won't ask anymore./", "es_kris_w9");
+                msgnextloc("I won't hide the SOUL^1. I won't pull against you./", "es_kris_w10");
+                msgnextloc("I'll do all of it^1. Every swing^1. Every step./", "es_kris_w11");
+                msgnextloc("And when there's nobody left.../", "es_kris_w12");
+                msgnextloc("When it's just the two of us^1, and the dark.../", "es_kris_w13");
+                msgnextloc("You'll remember that you could have stopped./", "es_kris_w14");
+                msgnextloc("I couldn't./", "es_kris_w15");
+                msgnextloc("....../", "es_kris_w16");
+                msgnextloc("The car's stopping./", "es_kris_w17");
+                msgnextloc("Noelle's going to look at me./", "es_kris_w18");
+                msgnextloc("I'm going to smile at her./", "es_kris_w19");
+                msgnextloc("You're going to make me./%", "es_kris_w20");
             }
             else
             {
-            msgsetloc(0, "Yeah./", "es_kris_46");
-            msgnextloc("You can./", "es_kris_47");
-            msgnextloc("That's the worst part./", "es_kris_48");
+                if (global.choice == 0)
+                {
+                msgsetloc(0, "Then look./", "es_kris_43");
+                msgnextloc("This is what happens./", "es_kris_44");
+                msgnextloc("Nothing left^1. Nobody left^1. Just you and me^1, in the dark./", "es_kris_45");
+                }
+                else
+                {
+                msgsetloc(0, "Yeah./", "es_kris_46");
+                msgnextloc("You can./", "es_kris_47");
+                msgnextloc("That's the worst part./", "es_kris_48");
+                }
+                msgnextloc("...I can't stop you^1. I know that./", "es_kris_49");
+                msgnextloc("My hands aren't mine^1. My voice isn't mine./", "es_kris_50");
+                msgnextloc("Even this..^1. you're only letting me say it because you're curious./", "es_kris_51");
+                msgnextloc("But I want you to know./", "es_kris_52");
+                msgnextloc("Every time you do this^1, I'm here./", "es_kris_53");
+                msgnextloc("Watching./", "es_kris_54");
+                msgnextloc("Remembering./", "es_kris_55");
+                msgnextloc("....../", "es_kris_56");
+                msgnextloc("The car's stopping^1. She'll look at me and think I'm okay./", "es_kris_57");
+                msgnextloc("Don't let her find out I'm not./", "es_kris_58");
+                msgnextloc("...Go on./", "es_kris_59");
+                msgnextloc("Press the button./%", "es_kris_60");
             }
-            msgnextloc("...I can't stop you^1. I know that./", "es_kris_49");
-            msgnextloc("My hands aren't mine^1. My voice isn't mine./", "es_kris_50");
-            msgnextloc("Even this..^1. you're only letting me say it because you're curious./", "es_kris_51");
-            msgnextloc("But I want you to know./", "es_kris_52");
-            msgnextloc("Every time you do this^1, I'm here./", "es_kris_53");
-            msgnextloc("Watching./", "es_kris_54");
-            msgnextloc("Remembering./", "es_kris_55");
-            msgnextloc("....../", "es_kris_56");
-            msgnextloc("The car's stopping^1. She'll look at me and think I'm okay./", "es_kris_57");
-            msgnextloc("Don't let her find out I'm not./", "es_kris_58");
-            msgnextloc("...Go on./", "es_kris_59");
-            msgnextloc("Press the button./%", "es_kris_60");
             return 1;
     }
     return 0;
