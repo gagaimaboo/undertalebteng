@@ -13,6 +13,7 @@ scr_es_city_music_tick();
 scr_es_noelle_art_tick();
 scr_es_mice_tick();
 scr_es_icecars_tick();
+scr_es_titan_overworld_tick();
 // Berdly always dies on the rollercoaster: a save from before that was tracked gets it (and LV 3) here
 if (global.plot >= 70 && global.flag[2456] == 0)
     scr_es_berdly_lv(1);

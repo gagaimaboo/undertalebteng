@@ -23,7 +23,7 @@ so it's for your own use; it's never committed here.
 The patcher backs up the original as `chapter2_windows/data.win.even_stronger_backup`. Running it again re-patches from
 that clean backup. To uninstall run `EvenStrongerPatcher.exe --restore`.
 
-The Roaring Knight's sprites and sounds come from your own Chapter 3, so Chapter 3 has to be installed next to
+The Titan Spawns come from your own Chapter 4 the same way (Chapter 4 has to be installed too). The Roaring Knight's sprites and sounds come from your own Chapter 3, so Chapter 3 has to be installed next to
 Chapter 2 (it is in any full DELTARUNE install).
 
 If a game update moves something the mod hooks into, the patcher still finishes. It prints a warning for each hook
@@ -107,6 +107,7 @@ it couldn't place, so send that list over.
 - **Queen's car:** Queen and Berdly never show up. Her car is just parked there, empty, so Kris and Noelle take it. The road is empty: no traffic, no cars to dodge, no radio, only the wind. Noelle talks the whole way about how easy all of this feels. At the crossing they leave the car, and Noelle stops: she's feeling guilt, she thinks Kris is trying to get her out of "this simulation", and you answer her (Exactly / Please stop). Then the weird route's sting plays: from here on, she isn't holding back anymore. They go on together on foot.
 - **Spamton's alley:** he climbs out of the dumpster, sees what you've done to the city, and decides Noelle's ice is the only thing left worth selling. You say no. After the fight he still gets away, laughing, swearing he'll be a BIG SHOT. Noelle: "They always come back to us. Don't they, Kris?"
 - **Queen's car, again:** the scene cuts straight to the crossing. The road is empty, with no traffic left anywhere. Queen's car rolls up with nobody driving it, and Kris and Noelle take it over the bridge. Halfway across, everything goes black and "flashback_excerpt" starts. Kris talks. Not to Noelle: to you. They ask why you keep doing this: moving them, using Noelle, killing everyone you see. You answer three times. The last question has a third answer, "Who do you think you are.": Kris stops fighting you, promises to do everything you make them do, and the music doesn't fade out, it just stops. Then the light comes back and Noelle asks why Kris went so quiet. At the other end the car explodes. "Good. We don't need it anymore."
+- **Titan Spawns** (copied from your own Chapter 4 at patch time, like the knight from Chapter 3): they replace the city's later encounters (the big plaza past the crossings, the traffic lights and the street after the ball game) and roam there in the overworld. Their battle is Chapter 4's: its dark-shape, red-shape and centipede attacks, the darkness, **Brighten**, and **BANISH** for 160% TP (it counts as a kill). Kris keeps X-Slash and Slashrush in the ACT menu next to them. On the first car ride, they drift across the road and you run them over.
 - **The city:** it plays as vanilla's own weird route. Kills count the same as freezes for its events.
   - Every car on the roads is frozen in place, drawn like the frozen enemies in the overworld, and so is the big traffic jam by the crosswalk. Nothing new drives in. You can walk right past them, and Noelle isn't scared crossing the roads anymore.
   - The carnival's cotton candy stand is empty.

@@ -264,6 +264,7 @@ function scr_es_cardrive_step()
         obj_mainchara.y = y;
     }
     talktimer++;
+    scr_es_titan_road(talktimer);
     var line = "";
     var key = "";
     switch (talktimer)

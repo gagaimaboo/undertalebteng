@@ -42,7 +42,7 @@ static class Transplant
     static readonly Regex Ident = new(@"[A-Za-z_][A-Za-z0-9_]*", RegexOptions.Compiled);
     static readonly Regex EnumDecl = new(@"enum\s+\w+\s*\{[^}]*\}", RegexOptions.Compiled);
 
-    public static TransplantResult Run(UndertaleData d2, UndertaleData d3, string ch3Dir, string spec, List<string> warnings, GlobalDecompileContext gctx2)
+    public static TransplantResult Run(UndertaleData d2, UndertaleData d3, string ch3Dir, string spec, List<string> warnings, GlobalDecompileContext gctx2, string prefix = "es3_")
     {
         var res = new TransplantResult();
         var renames = new Dictionary<string, string>();
@@ -238,7 +238,7 @@ static class Transplant
                     try { t2 = Ch2Function(id); } catch { }
                     if (t3 != null && Norm(t2) != Norm(t3))
                     {
-                        own[id] = "es3_" + id;
+                        own[id] = prefix + id;
                         fnQueue.Enqueue(id);
                         continue;
                     }
@@ -296,7 +296,7 @@ static class Transplant
             if (block == null) { warnings.Add($"transplant: couldn't find function {fn} in {parent.Name.Content}"); return; }
             string enums = string.Join("\n", EnumDecl.Matches(src).Select(m => m.Value));
             string text = Rewrite(block + "\n\n" + enums + "\n");
-            res.Code["gml_GlobalScript_es3_" + fn] = text;
+            res.Code["gml_GlobalScript_" + prefix + fn] = text;
             res.Functions++;
             Scan(text);
         }

@@ -1,0 +1,51 @@
+# Copied from the player's own Chapter 4 at patch time (see patcher/Transplant.cs). Names only.
+# The Titan Spawn: its battle object, its three dark-shape patterns, the darkness and BANISH's light.
+object obj_titan_spawn_enemy
+object obj_darkener
+object obj_purify_event
+sprite spr_titan_spawn_idle
+sprite spr_titan_spawn_hurt
+# its pattern types, in a controller of its own
+dbc obj_es_tdbc 450 456 460
+rename obj_dbulletcontroller obj_es_tdbc
+allow obj_titan_spawn_
+allow obj_darkshape
+allow obj_redshape
+allow obj_darkener
+allow obj_purify_event
+allow obj_whiteedge
+allow obj_es_tdbc
+# the Titan itself isn't coming
+stub obj_titan_enemy
+# Chapter 2's battle, party and dialogue run the show
+keep scr_attack_override
+keep scr_attackphase
+keep scr_damage
+keep scr_damage_all
+keep scr_debug
+keep scr_defeatrun
+keep scr_enemy_object_init
+keep scr_enemyblcon
+keep scr_gameover
+keep scr_guardpeek
+keep scr_monstersetup
+keep scr_moveheart
+keep scr_speaker
+keep scr_spellmenu_setup
+keep scr_tensionheal
+keep snd_play
+keep scr_monsterdefeat
+keep scr_spareanim
+keep scr_recruit
+keep scr_wincombat
+keep scr_nextact
+keep scr_battletext_default
+keep scr_randomtarget
+keep scr_turntimer
+keep scr_bullet_inherit
+keep scr_enemy_hurt
+keep scr_healitemspell
+keep scr_oflash
+keep scr_shakeobj
+argfix scr_var 1 sprite
+argfix scr_var_delayed 1 sprite

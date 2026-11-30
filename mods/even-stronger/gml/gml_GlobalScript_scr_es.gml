@@ -309,6 +309,23 @@ function scr_es_addkrisacts()
         }
         var xn = scr_es_blackknife() ? "SWOON" : "X-Slash";
         var xc = scr_es_blackknife() ? 250 : 62;
+        // a Titan Spawn keeps Chapter 4's Brighten (slot 1) and BANISH (slot 3); its code reads them by slot
+        if (global.monstertype[i] == 109)
+        {
+            global.canact[i][2] = 1;
+            global.actname[i][2] = xn;
+            global.actdesc[i][2] = scr_es_blackknife() ? "Knight's#cut" : "Physical#damage";
+            global.actcost[i][2] = xc;
+            global.actactor[i][2] = 0;
+            global.actsimul[i][2] = 0;
+            global.canact[i][4] = 1;
+            global.actname[i][4] = "Slashrush";
+            global.actdesc[i][4] = "Mash Z!";
+            global.actcost[i][4] = 200;
+            global.actactor[i][4] = 0;
+            global.actsimul[i][4] = 0;
+            continue;
+        }
         // the knight keeps its own HoldBreath (its Chapter 3 code handles it as the second ACT)
         var hb = (i_ex(global.monsterinstance[i]) && global.monsterinstance[i].object_index == obj_knight_enemy) ? 1 : 0;
         // already in shape?

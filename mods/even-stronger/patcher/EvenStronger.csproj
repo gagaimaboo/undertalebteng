@@ -27,6 +27,7 @@
     <EmbeddedResource Include="../objects.txt" LogicalName="objects.txt" />
     <EmbeddedResource Include="../assets.txt" LogicalName="assets.txt" />
     <EmbeddedResource Include="../transplant.txt" LogicalName="transplant.txt" />
+    <EmbeddedResource Include="../transplant4.txt" LogicalName="transplant4.txt" />
     <EmbeddedResource Include="../music/*.ogg" LogicalName="music/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../art/*.png" LogicalName="art/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../art/*.txt" LogicalName="art/%(Filename)%(Extension)" />

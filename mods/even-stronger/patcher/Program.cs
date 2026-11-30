@@ -26,12 +26,13 @@ namespace EvenStronger;
 
 static class Program
 {
-    const string Version = "0.1.52";
+    const string Version = "0.1.53";
     const string BackupName = "data.win.even_stronger_backup";
     const string MarkerCode = "gml_GlobalScript_scr_es_version";
 
     static string gameRoot;        // the DELTARUNE folder (chapter3_windows lives here)
     static TransplantResult transplanted;
+    static TransplantResult transplanted4;
     static string assetsRoot;      // DELTARUNE folder to borrow Chapter 3/4 assets from (default: next to the game)
     static string modDir;          // dev override: read gml/ and patches/ from here
     static bool testBuild;
@@ -189,6 +190,9 @@ static class Program
         if (transplanted != null)
             foreach (var (from, to) in transplanted.Files)
                 File.Copy(from, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(dest)), to), true);
+        if (transplanted4 != null)
+            foreach (var (from, to) in transplanted4.Files)
+                File.Copy(from, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(dest)), to), true);
 
         ExportMusic(Path.GetDirectoryName(Path.GetFullPath(dest)));
         ExportBorrowedAssets(Path.GetDirectoryName(Path.GetFullPath(dest)));
@@ -280,6 +284,31 @@ static class Program
                     Console.WriteLine("  " + string.Join(" ", transplanted.Code.Keys.Where(k => k.StartsWith("gml_GlobalScript_es3_")).Select(k => k.Substring(21))) + "\n  " + string.Join(" ", transplanted.Objects.Keys) + "\n  stubbed: " + string.Join(" ", transplanted.Stubbed) + "\n  own copies: " + string.Join(" ", transplanted.Owned) + "\n  numbers -> names:\n    " + string.Join("\n    ", transplanted.NumFixes.Distinct()));
             }
         }
+        // 0b. the same from the player's own Chapter 4 (the Titan Spawns)
+        string spec4 = ModText("transplant4.txt");
+        if (spec4.Trim().Length > 0)
+        {
+            string ch4Dir = Path.Combine(gameRoot ?? ".", "chapter4_windows");
+            string p4 = Path.Combine(ch4Dir, "data.win");
+            if (!File.Exists(p4)) warnings.Add("Chapter 4 isn't installed next to Chapter 2, so the Titan Spawns couldn't be copied");
+            else
+            {
+                Console.WriteLine("Reading Chapter 4 to copy the Titan Spawns...");
+                var d4 = Load(p4);
+                transplanted4 = Transplant.Run(data, d4, ch4Dir, spec4, warnings, gctx, "es4_");
+                foreach (var kv in transplanted4.Code)
+                    edited[kv.Key] = kv.Value.Split('\n').ToList();
+                string dumpDir = Environment.GetEnvironmentVariable("ES_TRANSPLANT_DUMP");
+                if (!string.IsNullOrEmpty(dumpDir))
+                {
+                    Directory.CreateDirectory(dumpDir);
+                    foreach (var kv in transplanted4.Code) File.WriteAllText(Path.Combine(dumpDir, kv.Key + ".gml"), kv.Value);
+                }
+                Console.WriteLine($"  copied {transplanted4.Objects.Count} objects, {transplanted4.Functions} functions, {transplanted4.Sprites} sprites, {transplanted4.Sounds} sounds");
+                if (testBuild)
+                    Console.WriteLine("  " + string.Join(" ", transplanted4.Objects.Keys) + "\n  stubbed: " + string.Join(" ", transplanted4.Stubbed) + "\n  own copies: " + string.Join(" ", transplanted4.Owned));
+            }
+        }
         int ok = 0;
         foreach (var p in patches)
         {
@@ -316,6 +345,7 @@ static class Program
         Console.WriteLine($"Compiling {newCount} new code files and {edited.Count} edited ones...");
         group.Import(true);
         if (transplanted != null) Transplant.FinishObjects(data, transplanted, warnings);
+        if (transplanted4 != null) Transplant.FinishObjects(data, transplanted4, warnings);
 
         foreach (var (obj, props) in objProps)
         {
