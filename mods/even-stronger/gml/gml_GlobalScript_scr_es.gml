@@ -451,6 +451,50 @@ function scr_es_text(argument0)
             }
             return 1;
         // the Roaring Knight, standing on the track. It never answers.
+        // the free editable CYBERPEDIA: no Ralsei to write in it. Queen got there first.
+        case 1236:
+        case 1242:
+            global.choicemsg[0] = "WANTED:#Kris";
+            global.choicemsg[1] = "MISSING:#Noelle";
+            global.choicemsg[2] = "Close it";
+            global.choicemsg[3] = " ";
+            scr_speaker("no_name");
+            msgsetloc(0, "* (It's a free editable CYBERPEDIA.)/", "es_cp_1");
+            msgnextloc("* (Every article was rewritten an hour ago.)/", "es_cp_2");
+            msgnextloc("* (All by the same user: QUEEN.)/", "es_cp_2b");
+            msgnextloc("* (Two pages are pinned to the top.)/", "es_cp_3");
+            msgnextloc("\\C3 ", "es_cp_4");
+            return 1;
+        case 1237:
+        case 1243:
+            global.flag[463] = 1;
+            scr_speaker("no_name");
+            if (global.choice == 0)
+            {
+                msgsetloc(0, "* [PUBLIC SAFETY NOTICE]&* Human KRIS Is Armed And Extremely Rude/", "es_cp_10");
+                msgnextloc("* Do Not Fear Their Sword^1. You Were Warned^1. You Can Dodge Every Swing/", "es_cp_11");
+                msgnextloc("* Fear Their SKILLS^1. X-SLASH^1. SLASHRUSH^1. Those Always Connect/", "es_cp_12");
+                msgnextloc("* Each Citizen They Delete Makes Them Stronger^1. Their LV Is Too High/", "es_cp_13");
+                msgnextloc("* (Someone added a line at the bottom in smaller text.)/", "es_cp_14");
+                msgnextloc("* ('SAVE POINTS KNOW HOW MANY OF US ARE LEFT.')/%", "es_cp_15");
+            }
+            else if (global.choice == 1)
+            {
+                msgsetloc(0, "* [MISSING PERSON]&* Noelle Holiday^1. Antlers^1. Polite^1. Will Freeze You/", "es_cp_20");
+                msgnextloc("* Her ICE Works On Anyone^1. ICESHOCK^1. FROSTNOVA^1. If You See A Snowflake^1, Run/", "es_cp_21");
+                msgnextloc("* Rumor: Two Rings That Change Her Magic Are Still In This City/", "es_cp_22");
+                msgnextloc("* One Is Sold In A Shop That Should Not Still Be Open/", "es_cp_23");
+                msgnextloc("* One Is Caught Where The Ladder Stops/", "es_cp_24");
+                msgnextloc("* If You Find Them^1, Please Do Not Give Them To Her/", "es_cp_25");
+                msgnextloc("* (The last edit is a single line.)/", "es_cp_26");
+                msgnextloc("* ('Noelle If You Read This Please Come Home')/%", "es_cp_27");
+            }
+            else
+            {
+                msgsetloc(0, "* (You closed it.)/", "es_cp_30");
+                msgnextloc("* (Behind you^1, the page refreshed.)/%", "es_cp_31");
+            }
+            return 1;
         case 24510:
             global.choicemsg[0] = "I know it";
             global.choicemsg[1] = "(Say#nothing)";

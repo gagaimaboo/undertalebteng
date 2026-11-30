@@ -64,7 +64,7 @@ it couldn't place, so send that list over.
   - Noelle freezes every puzzle before you can move on. The screen fades to black while she does it, and the puzzle comes back frozen like the frozen enemies in the overworld.
   - The arcade machine only says "WHY AREN'T YOU MOVING ON?", then shuts off like an old CRT.
   - Noelle rides the teacups too, with her own teacup sprites.
-- **Sweet Cap'n Cakes:** after a few turns of slashing, Kris snaps. The music cuts out, everything goes red and everyone turns into black silhouettes. Kris swings where he stands, slowly at first, then faster and faster until it's a blur. Each of the trio takes 13 hits, one after another, and turns to dust. The fight pays out its EXP and D$ like a normal win. The stage is empty afterwards and the mansion's weird-route music plays.
+- **Sweet Cap'n Cakes:** once they hear everyone's "...gone", the weird route's hidden track (d) plays, and the fight itself uses Berdly's weird-route theme (their attacks still keep the beat of their own song, playing silently). After a few turns of slashing, Kris snaps. The music cuts out, everything goes red and everyone turns into black silhouettes. Kris swings where he stands, slowly at first, then faster and faster until it's a blur. Each of the trio takes 13 hits, one after another, and turns to dust. The fight pays out its EXP and D$ like a normal win. The stage is empty afterwards and the mansion's weird-route music plays.
 - **Their shop:** nobody's behind the counter, like Undertale's empty shops. Take / Steal / Read / Exit, everything is free, and the music crawls. New stock:
   - **CDDonut** (replaces the CD Bagel): heals 110 HP.
   - **DJMeal:** heals the whole team 50 HP.
@@ -74,11 +74,12 @@ it couldn't place, so send that list over.
   - (The shop no longer crashes when it previews gear with Noelle in the party.)
 - **Noelle changes:** after her first kill (not counting the opening Werewires) she uses her weird-route sprites. From the knight fight on, she switches to new late-game sprites (her whole battle set and her Light World walk), and she never goes back to her normal-route battle sprites.
 - **Boot intro:** the wireframe Queen on the title screen freezes over mid-laugh and shatters into ice instead of exploding.
+- **The CYBERPEDIA:** no Ralsei to write in it. Queen rewrote every article: a WANTED page on Kris (how their fights really work) and a MISSING page on Noelle (with hints toward her two secret rings).
 - **Save points count what's left**, like Undertale's genocide route: "* 22 left." for the regular enemies still alive in that area (Cyber Field, the city, the mansion; story and boss fights don't count). Once the area is empty: "* Determination."
 - **Save point:** there's one right before the rollercoaster, in the last teacup room by the coaster's door.
 - **Rollercoaster:** Kris and Noelle ride alone, and Noelle rides her own ice sleigh. Queen cancels her capture plan and brings backup instead: Berdly.
 - **Berdly's car fight:**
-  - Berdly has his weird-route sprites, in the cutscene and in battle. His weird-route Cyber City theme starts when he rides in and plays through the fight.
+  - Berdly has his weird-route sprites, in the cutscene and in battle. He rides in to the weird route's hidden track (d), and his weird-route theme starts when the fight does.
   - He has 9999 HP: he takes damage, but he can't be killed before the knight shows up.
   - Three turns in, he says you'll never hurt anyone else and throws a tornado at the karts. Then the music cuts, the screen goes black under Chapter 3's low knight cuts, and the Roaring Knight's slash hits him: SWOON. A few last words, then he dies like an Undertale monster: he's a Lightner, so no Darkner dust. His sprite is eaten from the top and drifts up as white specks, to Undertale's own vaporize sound. His kart rolls on empty.
   - Killing a Lightner is worth more than any Darkner: "Your LOVE increased." Kris goes to LV 3 (the POWER menu, the save menu, the save file and the light world all show it) with a level's worth of HP. Noelle froze him first, so she's in on it too: LV 2.

@@ -156,9 +156,9 @@ function scr_es_scene11a_step()
         c_msgnextloc("\\E1* So I Brought Something Better/", "es_rc_b1");
         c_msgnextloc("\\ED* Backup/%", "es_rc_b2");
         c_talk_wait();
-        // Berdly rides in, weird-route serious, and his weird-route Cyber City theme starts
+        // Berdly rides in, weird-route serious, to the weird route's hidden track (his theme waits for the fight)
         c_mus("free_all");
-        c_mus2("initloop", "berdly_battle_heartbeat_true.ogg", 0);
+        c_mus2("initloop", "d.ogg", 0);
         c_var_instance(coaster_berdly, "character_sprite", spr_berdlyb_idle_serious);
         c_var_instance(coaster_berdly, "character_offset_x", -52);
         c_var_lerp_instance(coaster_berdly, "x", 1890, 1490, 15);
@@ -188,12 +188,16 @@ function scr_es_scene11a_step()
         c_talk_wait();
         c_var_instance(id, "con", 10);
     }
-    // Berdly's car fight. flag 9 = 2: the battle leaves the music alone, so his theme (started in
-    // the cutscene) keeps playing
+    // Berdly's car fight. flag 9 = 2: the battle leaves the music alone, so his theme (started here)
+    // keeps playing
     if (con == 10 && !instance_exists(obj_cutscene_master))
     {
         con = 11;
         global.flag[9] = 2;
+        // now his weird-route theme
+        snd_free_all();
+        global.currentsong[0] = snd_init("berdly_battle_heartbeat_true.ogg");
+        global.currentsong[1] = mus_loop(global.currentsong[0]);
         global.es_bturns = 0;
         es_bhp = 0;
         es_bm = 0;

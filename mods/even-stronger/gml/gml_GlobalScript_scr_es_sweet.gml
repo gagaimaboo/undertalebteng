@@ -3,6 +3,11 @@
 
 function scr_es_sweet_step()
 {
+    if (instance_exists(obj_sweet_enemy))
+    {
+        audio_sound_gain(cyber_battle_backing, 0, 0);
+        audio_sound_gain(cyber_battle_backing_solo, 0, 0);
+    }
     // Sweet slides in (as in the original)
     if (obj_mainchara.x > (x - 80) && con == -1)
     {
@@ -120,6 +125,9 @@ function scr_es_sweet_step()
         c_msgside("bottom");
         scr_miniface_init_sweet();
         c_speaker("no_name");
+        // the weird route's hidden track (vanilla plays it before Berdly's last stand)
+        c_mus("free_all");
+        c_mus2("initloop", "d.ogg", 0);
         c_msgsetloc(0, "\\m1\t\t*...gone?/%", "es_sw_8");
         c_talk_wait();
         c_msgsetloc(0, "\\m1\t\t*Alright^1. Fine^1. FINE!/", "es_sw_9");
@@ -128,6 +136,9 @@ function scr_es_sweet_step()
         c_talk_wait();
         c_msgsetloc(0, "\\m2\t\t*...OK./%", "es_sw_12");
         c_talk_wait();
+        c_mus2("volume", 0, 20);
+        c_wait(20);
+        c_mus("free_all");
         c_var_instance(id, "con", 23);
     }
     // the fight
@@ -156,7 +167,11 @@ function scr_es_sweet_step()
         }
         global.flag[9] = 2;
         global.batmusic[0] = -1;
-        snd_init("spamton_neo_mix_ex_wip.ogg");
+        // Berdly's weird-route theme instead of the trio's own song (that one keeps running, silent,
+        // because their attacks are timed to its beat)
+        snd_free_all();
+        global.currentsong[0] = snd_init("berdly_battle_heartbeat_true.ogg");
+        global.currentsong[1] = mus_loop(global.currentsong[0]);
         scr_battle(62, 1, sweet_marker, kk_marker, hg_marker);
         with (kk_marker_fake)
         {
