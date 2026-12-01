@@ -234,9 +234,9 @@ function scr_sr_atk_setup()
         case 10:
             // red soul. Busters circle in (the carousel turns the other way each time), and Susie
             // throws busters onto the box that burst into an X
-            dur = 480;
-            boxsx = 2.2;
-            boxsy = 2.2;
+            dur = 520;
+            boxsx = 2.4;
+            boxsy = 2.4;
             scr_sr_soul(0);
             break;
         case 11:
@@ -430,33 +430,59 @@ function scr_sr_atk_tick()
                 scr_sr_gbehind(13, 16, 0);
             break;
         case 10:
-            var w10 = [20, 120, 220, 320];
-            for (var q10 = 0; q10 < 4; q10++)
+            // a carousel of rude busters round the box (three rows): solid when they swing across the front,
+            // grey and harmless when they go round the back. Each wave turns the other way; then the rows turn
+            // against each other. Between waves Susie throws busters onto the box that burst into an X.
+            var waves10 = [[12, 1, 0], [180, -1, 1], [345, 1, 2]];
+            for (var q10 = 0; q10 < 3; q10++)
             {
-                if (t == w10[q10])
+                if (t == waves10[q10][0])
                 {
-                    for (var i10 = 0; i10 < 8; i10++)
+                    var dir10 = waves10[q10][1], kindw = waves10[q10][2];
+                    var rows10 = [-46, 0, 46];
+                    for (var ri = 0; ri < 3; ri++)
                     {
-                        var o = scr_sr_bnew("orbit", 0, 0);
-                        o.cx = obj_growtangle.x;
-                        o.cy = obj_growtangle.y;
-                        o.r = 130;
-                        o.a = (i10 * 45) + (q10 * 22.5);
-                        o.w = scr_sr_spd(2.2) * (((q10 mod 2) == 0) ? 1 : -1);
-                        o.dr = -scr_sr_spd(0.95);
-                        o.maxlife = 200;
+                        var rdir = dir10;
+                        if (kindw == 2 && ri == 1)
+                            rdir = -dir10;
+                        var sp10 = scr_sr_spd((kindw == 2) ? 1.25 : 1.0);
+                        for (var j10 = 0; j10 < 4; j10++)
+                        {
+                            var cb = scr_sr_bnew("carousel", obj_growtangle.x, obj_growtangle.y + rows10[ri]);
+                            cb.cx = obj_growtangle.x;
+                            cb.cy = obj_growtangle.y + rows10[ri];
+                            cb.r = (scr_sr_box_r() - scr_sr_box_l()) * 0.62;
+                            cb.w = sp10 * rdir;
+                            // four to a row, evenly round the loop; on the second wave each row is a quarter-step
+                            // behind the one above it, so the gaps run diagonally
+                            cb.siner = (j10 * 31.4) + ((kindw == 1) ? (ri * 8) : 0) + 15.7;
+                            cb.seed = 0;
+                            cb.maxlife = 150;
+                        }
                     }
                     snd_play(snd_rudebuster_swing);
+                    snd_play_pitch(snd_bell, 0.6);
                     scr_sr_pose(obj_sr_susie_enemy, 2, 30);
                 }
             }
-            if (t == 75 || t == 175 || t == 270 || t == 365)
+            if (t == 95 || t == 140 || t == 262 || t == 305 || t == 420)
                 scr_sr_throw(clamp(obj_heart.x + 10 + irandom_range(-30, 30), scr_sr_box_l() + 20, scr_sr_box_r() - 20), clamp(obj_heart.y + 10 + irandom_range(-30, 30), scr_sr_box_t() + 20, scr_sr_box_b() - 20), "x", 1);
             break;
         case 11:
             // bigger bursts, and busters thrown into the corners that split into three (squeeze between them)
+            // three big busters at once, thrown fast: left, middle and right of the box, high and low alternating,
+            // so the X's cross over each other but there's always room between them
             if (t == 30 || t == 125 || t == 215 || t == 300 || t == 385)
-                scr_sr_throw(clamp(obj_heart.x + 10 + irandom_range(-25, 25), scr_sr_box_l() + 24, scr_sr_box_r() - 24), clamp(obj_heart.y + 10 + irandom_range(-25, 25), scr_sr_box_t() + 24, scr_sr_box_b() - 24), "x", 1.5);
+            {
+                var bl11 = scr_sr_box_l(), bw11 = scr_sr_box_r() - scr_sr_box_l();
+                var bt11 = scr_sr_box_t(), bh11 = scr_sr_box_b() - scr_sr_box_t();
+                var hi11 = irandom(1);
+                for (var k11 = 0; k11 < 3; k11++)
+                {
+                    var up11 = ((k11 + hi11) mod 2) == 0;
+                    scr_sr_throw(bl11 + (bw11 * (0.18 + (k11 * 0.32))), bt11 + (bh11 * (up11 ? 0.28 : 0.72)) + irandom_range(-8, 8), "x", 2.1, 20);
+                }
+            }
             if (t == 80 || t == 170 || t == 255 || t == 340)
             {
                 var cnr = irandom(3);

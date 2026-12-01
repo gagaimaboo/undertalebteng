@@ -66,6 +66,11 @@ function scr_sr_gshot(_dir, _spd, _frames, _kind)
         s.sr_fliplen = 120 + (_spd * 4);
         s.sr_flipsign = choose(-1, 1);
     }
+    if (_kind == 2 || _kind == 3 || _kind == 4)
+    {
+        s.fakespeed = _spd * 1.35;
+        s.len = s.fakespeed * _frames;
+    }
     if (_kind == 2 || _kind == 3)
     {
         s.bouncespear = 2;
@@ -90,6 +95,19 @@ function scr_sr_spear_step()
     sr_spin += 1;
     if (!i_ex(obj_spearblocker))
         return;
+    // the original Rude Buster's trail: an afterimage every frame that thins out over ~17 frames
+    if (sr_kind >= 2 && x > -1000 && variable_instance_exists(id, "sr_drawang"))
+    {
+        var af = scr_sr_bnew("aft", x, y);
+        af.sprite_index = sr_drawspr;
+        af.image_index = 4;
+        af.image_xscale = 0.95;
+        af.image_yscale = 1.3 * 0.9;
+        af.ys0 = af.image_yscale;
+        af.image_angle = sr_drawang;
+        af.image_alpha = 0.8;
+        af.active = 0;
+    }
     // circling busters: they spin around the shield, then dive in from wherever they are
     if (variable_instance_exists(id, "sr_orbit") && sr_orbit > 0)
     {
@@ -175,7 +193,9 @@ function scr_sr_spear_draw()
             spr = spr_rudebuster_beam_red;
         var ang = (bouncespearcon == 2) ? (point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10)) : image_angle;
         // the beam sprite points right: point it where it's flying (at the soul)
-        draw_sprite_ext(spr, (sr_spin / 2) mod 7, x, y, 0.8, 0.8, ang, c_white, image_alpha);
+        draw_sprite_ext(spr, (sr_spin / 2) mod 7, x, y, 0.95, 1.3, ang, c_white, image_alpha);
+        sr_drawang = ang;
+        sr_drawspr = spr;
     }
     if (sr_flash > 0)
     {

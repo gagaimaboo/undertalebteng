@@ -21,6 +21,7 @@ function scr_sr_bnew(_kind, _x, _y)
     b.damage = global.monsterat[(global.sr_phase == 1) ? 1 : 0] * 5;
     switch (_kind)
     {
+        case "carousel":
         case "orbit":
         case "line":
         case "bouncer":
@@ -41,6 +42,12 @@ function scr_sr_bnew(_kind, _x, _y)
             b.image_xscale = 0.8;
             b.image_yscale = 0.8;
             break;
+        case "trail":
+            b.sprite_index = spr_rudebuster_beam;
+            b.image_xscale = 0.8;
+            b.image_yscale = 0.8;
+            break;
+        case "wisp":
         case "dark":
         case "ring":
             b.sprite_index = spr_roaring_fire2;
@@ -74,6 +81,89 @@ function scr_sr_b_step()
     life++;
     switch (kind)
     {
+        case "aft":
+            // obj_rudebuster_bolt's afterimages: 0.1 thinner a frame (at its scale of 2), animating at half speed
+            active = 0;
+            image_index += 0.5;
+            image_yscale -= ys0 / 17;
+            image_alpha -= 0.035;
+            if (image_yscale <= (ys0 * 0.06) || image_alpha <= 0)
+                instance_destroy();
+            break;
+        case "trail":
+            // an afterimage of Susie's buster: hurts while it's bright, fades out
+            image_alpha = 1 - (life / maxlife);
+            active = life < (maxlife - 6);
+            image_angle = dir;
+            if (life >= maxlife)
+                instance_destroy();
+            break;
+        case "wisp":
+            // Ralsei's fire out of the slam: it flies up with the burst, stops dead at the top and hangs there,
+            // flickering, then one by one each turns on the soul and swoops at it, curving as it comes
+            image_xscale = 0.36;
+            image_yscale = 0.36;
+            if (phase == 0)
+            {
+                active = false;
+                if (vspeed >= 0 || life > 40)
+                {
+                    phase = 1;
+                    speed = 0;
+                    gravity = 0;
+                    hold = 14 + (order * 7);
+                    hx0 = x;
+                    hy0 = y;
+                }
+            }
+            else if (phase == 1)
+            {
+                active = false;
+                hold--;
+                x = hx0 + (sin((life + order) / 3) * 2);
+                y = hy0 + (cos(life / 5) * 3);
+                if (hold <= 0 && i_ex(obj_heart))
+                {
+                    phase = 2;
+                    dir = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10) + (((order mod 2) == 0) ? 40 : -40);
+                    spd = 1;
+                    snd_play_pitch(snd_spellcast, 1.4);
+                }
+            }
+            else
+            {
+                active = true;
+                spd = min(spd + 0.45, scr_sr_spd(7.5));
+                if (i_ex(obj_heart) && life < (maxlife - 20))
+                {
+                    var want2 = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10);
+                    dir += clamp(angle_difference(want2, dir), -4, 4);
+                }
+                x += lengthdir_x(spd, dir);
+                y += lengthdir_y(spd, dir);
+                if (life > 200 || y > (cameray() + 500) || x < (camerax() - 60) || x > (camerax() + 700))
+                    instance_destroy();
+            }
+            break;
+        case "carousel":
+            // a rude buster riding round a carousel around the box: it swings across the front (solid, over the
+            // box), turns at the edge (squashing as it comes round), and passes back behind it (grey, harmless)
+            siner += w;
+            var th = siner / 20;
+            x = cx - (sin(th) * r);
+            y = cy + (sin((life + seed) / 12) * 6);
+            front = (cos(th) * sign(w)) < 0;
+            var turn2 = (sin(th) - sin((siner - w) / 20)) * 50;
+            cxs = clamp(turn2, -1, 1);
+            image_alpha = min(1, life / 20);
+            if (life > maxlife)
+                image_alpha = max(0, 1 - ((life - maxlife) / 15));
+            active = front && image_alpha >= 1;
+            depth = front ? -22 : 5;
+            image_xscale = 0.55 * cxs;
+            if (life > (maxlife + 15))
+                instance_destroy();
+            break;
         case "orbit":
             a += w;
             r += dr;
@@ -309,6 +399,26 @@ function scr_sr_b_draw()
     image_alpha *= outfade;
     switch (kind)
     {
+        case "aft":
+            draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, c_white, image_alpha);
+            break;
+        case "trail":
+            draw_set_blend_mode(bm_add);
+            draw_sprite_ext(spr_rudebuster_beam, 0, x, y, image_xscale, image_yscale, dir, make_color_rgb(235, 60, 200), image_alpha * 0.8);
+            draw_set_blend_mode(bm_normal);
+            break;
+        case "wisp":
+            if (phase == 1 && (hold mod 4) < 2)
+            {
+                d3d_set_fog(true, c_white, 0, 0);
+                draw_sprite_ext(spr_roaring_fire2, img, x, y, image_xscale * 1.15, image_yscale * 1.15, 0, c_white, 0.5);
+                d3d_set_fog(false, c_black, 0, 0);
+            }
+            draw_sprite_ext(spr_roaring_fire2, img, x, y, image_xscale, image_yscale, 0, c_white, 1);
+            break;
+        case "carousel":
+            draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, 0.55 * cxs, 0.55, 0, front ? c_white : c_gray, image_alpha * (front ? 1 : 0.55));
+            break;
         case "orbit":
         case "line":
             draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, image_xscale, image_yscale, image_angle, c_white, image_alpha);
@@ -391,9 +501,10 @@ function scr_sr_burst(_sub, _x, _y, _sc)
             for (var j = 0; j < 3; j++)
             {
                 var s = scr_sr_bnew("spark", _x, _y);
+                var fast = (_sc >= 2) ? 1.45 : 1;
                 s.dir = 45 + (i * 90);
-                s.spd = 1 + (j * 1.1);
-                s.acc = 0.08;
+                s.spd = (1 + (j * 1.1)) * fast;
+                s.acc = 0.08 * fast;
                 s.maxlife = 50;
                 s.image_xscale = 0.8 * _sc;
                 s.image_yscale = 0.8 * _sc;
@@ -418,14 +529,14 @@ function scr_sr_burst(_sub, _x, _y, _sc)
 }
 
 // Susie throws a buster onto the box
-function scr_sr_throw(_tx, _ty, _sub, _sc)
+function scr_sr_throw(_tx, _ty, _sub, _sc, _tt = 30)
 {
     var b = scr_sr_bnew("throw", camerax() + 470, cameray() + 90);
     b.x0 = b.x;
     b.y0 = b.y;
     b.tx = _tx;
     b.ty = _ty;
-    b.tt = scr_sr_wait(30);
+    b.tt = scr_sr_wait(_tt);
     b.h = 60;
     b.sub = _sub;
     b.sc = _sc;
@@ -455,4 +566,33 @@ function scr_sr_ring(_cx, _cy, _n, _gapat, _gapsize, _r0, _dr, _w, _cvx, _cvy)
         f.x = _cx + lengthdir_x(_r0, a);
         f.y = _cy + lengthdir_y(_r0, a);
     }
+}
+
+// attack 12, in the shell's scope: every 4 frames a rude buster afterimage drops behind it (Gerson's timing for
+// his stars). Returns false so the shell's own star block never runs.
+function scr_sr_pintrail()
+{
+    if ((timer % 4) == 0 && !top_timer && speed > 0)
+    {
+        var tr = scr_sr_bnew("trail", x, y);
+        tr.dir = direction;
+        tr.maxlife = 22;
+        tr.damage = global.monsterat[0] * 4;
+        tr.target = target;
+    }
+    return false;
+}
+
+// attack 12's slam: where Gerson's stars burst out, some of Ralsei's dark fire does instead (every 4th star).
+// The shell sets the launch (up and outward, gravity down) on whatever this returns.
+function scr_sr_slamfire(_x, _y)
+{
+    if (!variable_global_exists("sr_slamn"))
+        global.sr_slamn = 0;
+    global.sr_slamn++;
+    if ((global.sr_slamn mod 4) != 0)
+        return noone;
+    var w = scr_sr_bnew("wisp", _x, _y);
+    w.order = floor(global.sr_slamn / 4);
+    return w;
 }
