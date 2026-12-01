@@ -1,5 +1,5 @@
 name=Susie & Ralsei - Even Stronger fight test
-version=0.2.4
+version=0.2.5
 backup=data.win.sr_fight_backup
 saves=DELTARUNE_SR_FIGHT
 done=Done. Start Chapter 2: it boots straight into the fight menu.

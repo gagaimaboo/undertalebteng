@@ -272,10 +272,14 @@ function scr_sr_soul(_mode)
         instance_destroy();
     with (obj_spearshot)
         instance_destroy();
-    with (obj_sr_purple)
+    with (obj_purplecontrols)
         instance_destroy();
     if (!i_ex(obj_heart))
         exit;
+    // leaving purple: Chapter 5's controller hides the heart and takes its movement; give both back
+    obj_heart.canmove = 1;
+    obj_heart.visible = 1;
+    obj_heart.sprite_index = spr_heart;
     if (_mode == 0)
     {
         obj_heart.color = c_red;
@@ -283,10 +287,21 @@ function scr_sr_soul(_mode)
     }
     if (_mode == 1)
         instance_create(obj_heart.x, obj_heart.y, obj_spearblocker);
-    if (_mode == 2 || _mode == 3)
+    // purple: Chapter 5's own purple soul. 2 = the strings (mode 1), 3 = the grid of Pink's fight (mode 2)
+    if ((_mode == 2 || _mode == 3) && i_ex(obj_growtangle))
     {
-        var p = instance_create(0, 0, obj_sr_purple);
-        p.grid = (_mode == 3);
+        var pc = instance_create_depth(obj_growtangle.x, obj_growtangle.y, 4, obj_purplecontrols);
+        if (_mode == 2)
+        {
+            pc.mode = 1;
+            pc.lane_y = 1;
+        }
+        else
+        {
+            pc.mode = 2;
+            pc.lane_x = 1;
+            pc.lane_y = 2;
+        }
     }
     if (prev != _mode)
     {

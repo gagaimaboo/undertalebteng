@@ -87,8 +87,13 @@ Ralsei can be killed and the ending cutscene plays (my own take).
   redrawn as Kris's sword (art/sr_kris_sword.png). Yellow axes swing round the sword (16 frames) and
   come in from behind. Rude busters = Gerson's shells (hp 2, swing back after a block) with a 20-frame
   swing instead of 34. Red busters: 2 blocks, the first one turns them into a rude buster.
-- Purple soul: my own rebuild (three strings; the 4x4 grid for attack 13), drawn and moved like
-  Chapter 5's, not Chapter 5's obj_purplecontrols itself. Burnt: HP drains 1 every 4 frames after a hit.
+- Purple soul: Chapter 5's own obj_purplecontrols (transplant5.txt): mode 1 = the strings (attacks 1, 2,
+  14), mode 2 = the grid of Pink's fight (attack 13). Burnt: HP drains 1 every 4 frames after a hit.
+- Attack 13: own code, played like Pink's bombs: Ralsei lobs fire onto grid points, the landing point and its
+  row and column flash while it flies, then it bursts along both. Attack 14: real note sprites (Ch2's beamed
+  eighths, Ch5's eighth), faster, in a wider box.
+- Attack 10: Susie's ring (own take on Jevil's spade ring). Attack 12: Gerson's real shell pinball.
+  Attack 15: Chapter 4's real Titan Spawn bullets and soul light.
 - Fire: the Roaring Knight's dark fire (Ch3 spr_roaring_fire2) and ground fire (spr_rk_split_flame) for
   Ralsei; Ch4's incense fireball for the fire trail and the grid fires; Ch4 Titan Spawn sprite.
 - Gates: Susie at 0 HP is down (HP stays 1), her finale (12) comes next, then the cutscene. Ralsei is

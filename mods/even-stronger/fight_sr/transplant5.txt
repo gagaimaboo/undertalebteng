@@ -1,0 +1,43 @@
+# Copied from the player's own Chapter 5 at patch time (see ../patcher/Transplant.cs). Names only.
+# The purple soul (lanes, and the grid of Pink's fight)
+object obj_purplecontrols
+allow obj_purplecontrols
+allow obj_purplebg
+allow obj_fx_purpleripple
+allow obj_pinkdust
+allow obj_pinktrail
+allow obj_es_stub
+sprite spr_purpleheart
+sprite spr_blue_note
+# Chapter 2's battle, party and dialogue run the show
+keep scr_attack_override
+keep scr_attackphase
+keep scr_damage
+keep scr_damage_all
+keep scr_debug
+keep scr_defeatrun
+keep scr_enemy_object_init
+keep scr_enemyblcon
+keep scr_gameover
+keep scr_guardpeek
+keep scr_monstersetup
+keep scr_moveheart
+keep scr_speaker
+keep scr_spellmenu_setup
+keep scr_tensionheal
+keep snd_play
+keep scr_monsterdefeat
+keep scr_spareanim
+keep scr_recruit
+keep scr_wincombat
+keep scr_nextact
+keep scr_battletext_default
+keep scr_randomtarget
+keep scr_turntimer
+keep scr_bullet_inherit
+keep scr_enemy_hurt
+keep scr_healitemspell
+keep scr_oflash
+keep scr_shakeobj
+keep scr_heartcolor
+keep scr_bullet_init

@@ -1,7 +1,7 @@
 // the soul's color: Chapter 2's heart sprite is red, so it's hidden and redrawn here in green or purple
 if (!i_ex(obj_heart))
     exit;
-if (global.sr_soul != 0)
+if (global.sr_soul == 1)
 {
     var c = (global.sr_soul == 1) ? make_color_rgb(0, 192, 0) : make_color_rgb(213, 53, 217);
     d3d_set_fog(true, c, 0, 0);

@@ -56,9 +56,10 @@ function scr_sr_bnew(_kind, _x, _y)
             b.image_yscale = 0.32;
             break;
         case "note":
-            b.sprite_index = spr_note;
-            b.image_xscale = 1.4;
-            b.image_yscale = 1.4;
+            // a real music note: Chapter 2's beamed eighths, or Chapter 5's single eighth
+            b.sprite_index = choose(spr_musical_notes, spr_blue_note);
+            b.image_xscale = 1;
+            b.image_yscale = 1;
             break;
         case "pellet":
             b.sprite_index = spr_toriel_flame;
@@ -380,31 +381,49 @@ function scr_sr_b_step()
             }
             break;
         case "gridfire":
-            // a fuse, then it bursts along its row and column of the grid
-            image_alpha = (life < fuse) ? (0.4 + (0.3 * sin(life / 2))) : 1;
+            // lobbed from Ralsei onto a point of the grid; lands, flickers for its fuse, then bursts along its
+            // row and column
             active = 0;
-            if (life == fuse)
+            if (life <= tt)
+            {
+                var kk = life / tt;
+                x = lerp(x0, tx, kk);
+                y = lerp(y0, ty, kk) - (sin(kk * pi) * 90);
+                image_angle += 12;
+                if (life == tt)
+                {
+                    snd_play(snd_bump);
+                    x = tx;
+                    y = ty;
+                }
+            }
+            else if (life == (tt + fuse))
             {
                 snd_play(snd_explosion_mmx);
-                var l2 = scr_sr_box_l(), r2 = scr_sr_box_r(), t2 = scr_sr_box_t(), b2 = scr_sr_box_b();
-                var step = (r2 - l2) / 4;
                 for (var i = 0; i < 4; i++)
                 {
                     var s3 = scr_sr_bnew("spark", x, y);
                     s3.dir = i * 90;
-                    s3.spd = 1.5;
-                    s3.acc = 0.35;
+                    s3.spd = 3;
+                    s3.acc = 0.55;
                     s3.maxlife = 40;
                     s3.burn = 1;
                     s3.clip = 1;
                     s3.image_xscale = 1.4;
                     s3.image_yscale = 1.4;
+                    var s5 = scr_sr_bnew("spark", x, y);
+                    s5.dir = i * 90;
+                    s5.spd = 1.6;
+                    s5.acc = 0.45;
+                    s5.maxlife = 40;
+                    s5.burn = 1;
+                    s5.clip = 1;
                     if (big)
                     {
                         var s4 = scr_sr_bnew("spark", x, y);
                         s4.dir = 45 + (i * 90);
-                        s4.spd = 1.2;
-                        s4.acc = 0.25;
+                        s4.spd = 2;
+                        s4.acc = 0.35;
                         s4.maxlife = 36;
                         s4.burn = 1;
                         s4.clip = 1;
@@ -499,12 +518,12 @@ function scr_sr_b_draw()
             draw_sprite_ext(spr_roaring_fire2, img, x, y, image_xscale, image_yscale, 0, c_white, image_alpha);
             break;
         case "note":
-            draw_sprite_ext(spr_note, 0, x, y, image_xscale, image_yscale, 0, trail ? c_yellow : c_white, 1);
+            draw_sprite_ext(sprite_index, 0, x, y, image_xscale, image_yscale, sin(life / 6) * 12, trail ? c_yellow : c_white, 1);
             // the warning: a ghost of the note on the lane it's about to jump to
             if (jumpat > 0 && jumped == 0 && (x - jumpat) < (spd * 22))
             {
                 var al = 0.25 + (0.25 * sin(life / 2));
-                draw_sprite_ext(spr_note, 0, x, scr_sr_laney(tolane), image_xscale, image_yscale, 0, c_white, al);
+                draw_sprite_ext(sprite_index, 0, x, scr_sr_laney(tolane), image_xscale, image_yscale, 0, c_white, al);
                 draw_set_alpha(al);
                 draw_line_width(x, y, x, scr_sr_laney(tolane), 2);
                 draw_set_alpha(1);
@@ -528,7 +547,27 @@ function scr_sr_b_draw()
             }
             break;
         case "gridfire":
-            draw_sprite_ext(spr_incense_fire_bullet, img, x, y, image_xscale, image_yscale, 0, c_white, image_alpha);
+            if (i_ex(obj_growtangle))
+            {
+                var fl = ((life mod 6) < 3);
+                var wl = scr_sr_box_l(), wr = scr_sr_box_r(), wt = scr_sr_box_t(), wb = scr_sr_box_b();
+                draw_set_alpha(0.18 + (0.22 * (life / (tt + fuse))));
+                draw_set_color(fl ? make_color_rgb(255, 187, 0) : make_color_rgb(136, 0, 0));
+                draw_rectangle(wl, ty - 6, wr, ty + 6, false);
+                draw_rectangle(tx - 6, wt, tx + 6, wb, false);
+                if (big)
+                {
+                    draw_line_width(tx - 120, ty - 120, tx + 120, ty + 120, 6);
+                    draw_line_width(tx - 120, ty + 120, tx + 120, ty - 120, 6);
+                }
+                draw_set_alpha(1);
+                var rr = 14 * min(1, life / tt);
+                draw_circle(tx, ty, rr, true);
+                draw_circle(tx, ty, rr - 1, true);
+                draw_set_color(c_white);
+            }
+            var fs = (life > tt) ? (1 + (0.15 * sin(life))) : 1;
+            draw_sprite_ext(spr_incense_fire_bullet, img, x, y, 1.2 * fs, 1.2 * fs, 0, c_white, 1);
             break;
         case "wall":
             break;

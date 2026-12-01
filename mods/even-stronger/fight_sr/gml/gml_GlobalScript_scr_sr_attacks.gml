@@ -11,11 +11,13 @@ function scr_sr_pose(_who, _pose, _time)
     }
 }
 
-// the lane (0-2) a purple axe rides
+// the lane (0-2) a purple axe or note rides: Chapter 5's strings are 56 apart round the middle of the box
 function scr_sr_laney(_lane)
 {
-    var tt = scr_sr_box_t(), b = scr_sr_box_b();
-    return tt + (((b - tt) * (_lane + 1)) / 4);
+    var cy = (i_ex(obj_growtangle)) ? obj_growtangle.y : (cameray() + 170);
+    with (obj_purplecontrols)
+        cy = y;
+    return cy + ((_lane - 1) * 56);
 }
 
 // one axe down each listed lane
@@ -253,13 +255,15 @@ function scr_sr_atk_setup()
             break;
         case 13:
             // Ralsei: the pink fight's grid. Fires on the points, then they burst along their row and column
-            dur = 500;
+            dur = 520;
             scr_sr_soul(3);
             scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
             break;
         case 14:
             // Ralsei sings: notes ride the strings, warn before they jump, the yellow ones leave TP behind
-            dur = 540;
+            dur = 520;
+            boxsx = 3.4;
+            boxsy = 2.2;
             scr_sr_soul(2);
             scr_sr_pose(obj_sr_ralsei_enemy, 5, 500);
             break;
@@ -518,46 +522,59 @@ function scr_sr_atk_tick()
             }
             break;
         case 13:
-            // waves of fires on grid points: never two in one row or column, so there's always a safe point
-            var waves13 = [[30, 1], [95, 2], [160, 2], [220, 3], [280, 2], [335, 3], [390, 3]];
-            for (var q13 = 0; q13 < array_length(waves13); q13++)
+            // Ralsei lobs fire onto the grid like Pink's bombs: while it's in the air, the point it'll land on and
+            // the whole row and column it'll burn flash. It lands, flickers, and the fire shoots along both lines.
+            // Each one lands a step or two from the last one, and they come faster and faster.
+            if (t >= 20 && t <= (dur - 80))
             {
-                if (t == waves13[q13][0])
+                btimer13++;
+                if (btimer13 >= gap13)
                 {
-                    var n13 = waves13[q13][1];
-                    var cols = [0, 1, 2, 3], rows = [0, 1, 2, 3];
-                    for (var sh = 3; sh > 0; sh--)
+                    btimer13 = 0;
+                    var pcx = obj_growtangle.x, pcy = obj_growtangle.y;
+                    with (obj_purplecontrols)
                     {
-                        var j1 = irandom(sh), tmp = cols[sh];
-                        cols[sh] = cols[j1];
-                        cols[j1] = tmp;
-                        j1 = irandom(sh);
-                        tmp = rows[sh];
-                        rows[sh] = rows[j1];
-                        rows[j1] = tmp;
+                        pcx = x;
+                        pcy = y;
                     }
-                    var l13 = scr_sr_box_l(), r13 = scr_sr_box_r(), t13 = scr_sr_box_t(), b13 = scr_sr_box_b();
-                    for (var i13 = 0; i13 < n13; i13++)
+                    var gf = scr_sr_bnew("gridfire", obj_sr_ralsei_enemy.x + 20, obj_sr_ralsei_enemy.y + 30);
+                    gf.x0 = gf.x;
+                    gf.y0 = gf.y;
+                    gf.tx = pcx + ((gx13 - 1.5) * 40);
+                    gf.ty = pcy + ((gy13 - 1.5) * 40);
+                    gf.tt = scr_sr_wait(26);
+                    gf.fuse = scr_sr_wait(14);
+                    gf.big = (ph13 >= 9 && (ph13 mod 3) == 0);
+                    scr_sr_pose(obj_sr_ralsei_enemy, 1, 20);
+                    snd_play(snd_whip_throw_only);
+                    var ox = gx13, oy = gy13;
+                    repeat (10)
                     {
-                        var gf = scr_sr_bnew("gridfire", l13 + (((r13 - l13) * (cols[i13] + 0.5)) / 4), t13 + (((b13 - t13) * (rows[i13] + 0.5)) / 4));
-                        gf.fuse = scr_sr_wait((q13 < 3) ? 44 : 34);
-                        gf.big = (q13 == 4);
+                        gx13 = (ox + choose(-2, -1, 1, 2) + 4) mod 4;
+                        gy13 = (oy + irandom_range(-1, 1) + 4) mod 4;
+                        if (irandom(1) == 0)
+                        {
+                            gx13 = (ox + irandom_range(-1, 1) + 4) mod 4;
+                            gy13 = (oy + choose(-2, -1, 1, 2) + 4) mod 4;
+                        }
+                        if (gx13 != ox || gy13 != oy)
+                            break;
                     }
-                    scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
-                    snd_play(snd_spellcast);
+                    ph13++;
+                    gap13 = max(scr_sr_wait(10), gap13 - 4);
                 }
             }
             break;
         case 14:
             // notes: one at a time at first, then two; a jumping note never lands on another note's string
-            if (t >= 20 && t <= 430 && ((t - 20) mod scr_sr_wait(30)) == 0)
+            if (t >= 20 && t <= 440 && ((t - 20) mod scr_sr_wait(22)) == 0)
             {
                 var two = (t > 200) && (irandom(2) > 0);
                 var la = irandom(2), lb = (la + 1 + irandom(1)) mod 3;
                 var nb = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(la));
                 nb.lane = la;
                 nb.ly = nb.y;
-                nb.spd = scr_sr_spd(3.1);
+                nb.spd = scr_sr_spd(4.6);
                 nb.trail = (irandom(3) == 0);
                 if (irandom(1) == 0)
                 {
