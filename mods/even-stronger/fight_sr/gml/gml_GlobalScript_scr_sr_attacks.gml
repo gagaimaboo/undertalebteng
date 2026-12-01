@@ -264,7 +264,6 @@ function scr_sr_atk_setup()
             dur = 500;
             boxsx = 3.4;
             boxsy = 2.2;
-            global.sr_singi = 0;
             // the box is wide from the start (the purple soul reads its size when it's made)
             with (obj_growtangle)
             {
@@ -576,28 +575,36 @@ function scr_sr_atk_tick()
             }
             break;
         case 14:
-            // notes: one at a time at first, then two; a jumping note never lands on another note's string
-            if (t >= 20 && t <= 440 && ((t - 20) mod scr_sr_wait(22)) == 0)
+            // Ralsei sings THE WORLD REVOLVING: every note of the song is sung on its beat, and every note of
+            // the lead flies at you down a string (one of them jumps to another string, warned first)
+            var song = scr_sr_songnotes();
+            for (var si = 0; si < array_length(song); si++)
             {
-                var two = (t > 200) && (irandom(2) > 0);
-                var la = irandom(2), lb = (la + 1 + irandom(1)) mod 3;
-                var nb = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(la));
-                nb.lane = la;
-                nb.ly = nb.y;
-                nb.spd = scr_sr_spd(6.4);
-                scr_sr_sing();
-                nb.trail = (irandom(3) == 0);
-                if (irandom(1) == 0)
+                if ((t - 20) == song[si][0])
                 {
-                    nb.jumpat = scr_sr_box_l() + 30 + irandom(scr_sr_box_r() - scr_sr_box_l() - 60);
-                    nb.tolane = two ? (3 - la - lb) : ((la + 1 + irandom(1)) mod 3);
-                }
-                if (two)
-                {
-                    var nb2 = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(lb));
-                    nb2.lane = lb;
-                    nb2.ly = nb2.y;
-                    nb2.spd = nb.spd;
+                    scr_sr_sing(song[si][1]);
+                    if (song[si][2] == 1)
+                    {
+                        var two = (song[si][0] > 220) && (irandom(2) == 0);
+                        var la = irandom(2), lb = (la + 1 + irandom(1)) mod 3;
+                        var nb = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(la));
+                        nb.lane = la;
+                        nb.ly = nb.y;
+                        nb.spd = scr_sr_spd(6.4);
+                        nb.trail = (irandom(3) == 0);
+                        if (irandom(1) == 0)
+                        {
+                            nb.jumpat = scr_sr_box_l() + 30 + irandom(scr_sr_box_r() - scr_sr_box_l() - 60);
+                            nb.tolane = two ? (3 - la - lb) : ((la + 1 + irandom(1)) mod 3);
+                        }
+                        if (two)
+                        {
+                            var nb2 = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(lb));
+                            nb2.lane = lb;
+                            nb2.ly = nb2.y;
+                            nb2.spd = nb.spd;
+                        }
+                    }
                 }
             }
             break;

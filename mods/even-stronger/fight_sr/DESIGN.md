@@ -91,7 +91,8 @@ Ralsei can be killed and the ending cutscene plays (my own take).
   14), mode 2 = the grid of Pink's fight (attack 13). Burnt: HP drains 1 every 4 frames after a hit.
 - Attack 13: own code, played like Pink's bombs: Ralsei lobs fire onto grid points, the landing point and its
   row and column flash while it flies, then it bursts along both. Attack 14: real note sprites (Ch2's beamed
-  eighths, Ch5's eighth), faster, in a wider box.
+  eighths, Ch5's eighth), faster, in a wider box. Ralsei sings THE WORLD REVOLVING (from the user's MIDI,
+  190 BPM): the intro hook is sung only, every lead note is sung and flies at you on its beat.
 - Attack 10: Susie's ring (own take on Jevil's spade ring). Attack 12: Gerson's real shell pinball.
   Attack 15: Chapter 4's real Titan Spawn bullets and soul light.
 - Fire: the Roaring Knight's dark fire (Ch3 spr_roaring_fire2) and ground fire (spr_rk_split_flame) for

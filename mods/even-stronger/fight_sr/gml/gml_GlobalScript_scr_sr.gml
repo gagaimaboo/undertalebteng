@@ -455,16 +455,19 @@ function scr_sr_purplexmax()
     return max(63, (obj_growtangle.sprite_width / 2) - 12);
 }
 
-// Ralsei's song (attack 14): every note he sends out is the next note of his lullaby, sung in his own voice
-// over a music box
-function scr_sr_sing()
+// Ralsei's song (attack 14): THE WORLD REVOLVING, note for note (from the MIDI by ShinkoNet, at 190 BPM):
+// the intro hook, then the lead. [frame, midi note, 1 = a lead note that also flies at you as a bullet]
+function scr_sr_songnotes()
 {
-    var mel = [0, 4, 7, 12, 11, 7, 4, 2, 0, 4, 7, 9, 7, 4, 2, 0, 5, 9, 12, 14, 12, 9, 7, 4];
-    if (!variable_global_exists("sr_singi"))
-        global.sr_singi = 0;
-    var semi = mel[global.sr_singi mod array_length(mel)];
-    global.sr_singi++;
-    var p = power(2, semi / 12);
+    return [[5, 87, 0], [9, 86, 0], [14, 87, 0], [19, 86, 0], [24, 87, 0], [33, 87, 0], [43, 87, 0], [47, 86, 0], [52, 87, 0], [57, 86, 0], [62, 87, 0], [76, 71, 1], [90, 64, 1], [104, 67, 1], [114, 78, 1], [123, 76, 1], [133, 71, 1], [142, 73, 1], [152, 75, 1], [227, 71, 1], [242, 64, 1], [256, 68, 1], [265, 75, 1], [279, 76, 1], [282, 75, 1], [284, 73, 1], [379, 71, 1], [393, 64, 1], [407, 67, 1], [417, 78, 1], [426, 76, 1], [436, 71, 1], [445, 73, 1], [455, 75, 1]];
+}
+
+// sings one note in Ralsei's own voice over a music box
+function scr_sr_sing(_midi)
+{
+    while (_midi > 80)
+        _midi -= 12;
+    var p = power(2, (_midi - 71) / 12);
     snd_play_pitch(snd_sparkle_glock, 0.8 * p);
     snd_play_pitch(snd_txtral, 0.9 * p);
 }
