@@ -15,6 +15,8 @@
     <!-- UTMT ships its GameSpecificData as loose content; the patcher embeds those files instead -->
     <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
     <UTMT Condition="'$(UTMT)' == ''">$(MSBuildThisFileDirectory)../.utmt</UTMT>
+    <!-- which mod folder goes inside the exe: .. = Even Stronger, ../fight_sr = the Susie & Ralsei fight test -->
+    <ModRoot Condition="'$(ModRoot)' == ''">..</ModRoot>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(UTMT)/UndertaleModLib/UndertaleModLib.csproj" />
@@ -22,15 +24,18 @@
   </ItemGroup>
   <ItemGroup>
     <!-- the mod itself ships inside the exe -->
-    <EmbeddedResource Include="../gml/**/*.gml" LogicalName="gml/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../patches/**/*.es" LogicalName="patches/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../objects.txt" LogicalName="objects.txt" />
-    <EmbeddedResource Include="../assets.txt" LogicalName="assets.txt" />
-    <EmbeddedResource Include="../transplant.txt" LogicalName="transplant.txt" />
-    <EmbeddedResource Include="../transplant4.txt" LogicalName="transplant4.txt" />
-    <EmbeddedResource Include="../music/*.ogg" LogicalName="music/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../art/*.png" LogicalName="art/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../art/*.txt" LogicalName="art/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ModRoot)/gml/**/*.gml" LogicalName="gml/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ModRoot)/patches/**/*.es" LogicalName="patches/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ModRoot)/objects.txt" LogicalName="objects.txt" />
+    <EmbeddedResource Include="$(ModRoot)/assets.txt" LogicalName="assets.txt" Condition="Exists('$(ModRoot)/assets.txt')" />
+    <EmbeddedResource Include="$(ModRoot)/modinfo.txt" LogicalName="modinfo.txt" Condition="Exists('$(ModRoot)/modinfo.txt')" />
+    <EmbeddedResource Include="$(ModRoot)/transplant1.txt" LogicalName="transplant1.txt" Condition="Exists('$(ModRoot)/transplant1.txt')" />
+    <EmbeddedResource Include="$(ModRoot)/transplant.txt" LogicalName="transplant.txt" Condition="Exists('$(ModRoot)/transplant.txt')" />
+    <EmbeddedResource Include="$(ModRoot)/transplant4.txt" LogicalName="transplant4.txt" Condition="Exists('$(ModRoot)/transplant4.txt')" />
+    <EmbeddedResource Include="$(ModRoot)/transplant5.txt" LogicalName="transplant5.txt" Condition="Exists('$(ModRoot)/transplant5.txt')" />
+    <EmbeddedResource Include="$(ModRoot)/music/*.ogg" LogicalName="music/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ModRoot)/art/*.png" LogicalName="art/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(ModRoot)/art/*.txt" LogicalName="art/%(Filename)%(Extension)" />
     <!-- UTMT's per-game decompiler definitions, unpacked to a temp folder at run time -->
     <EmbeddedResource Include="$(UTMT)/UndertaleModLib/GameSpecificData/**/*.json" LogicalName="gsd/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

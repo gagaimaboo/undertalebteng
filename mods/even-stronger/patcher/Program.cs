@@ -26,13 +26,17 @@ namespace EvenStronger;
 
 static class Program
 {
-    const string Version = "0.1.55";
-    const string BackupName = "data.win.even_stronger_backup";
+    const string EsVersion = "0.1.55";
     const string MarkerCode = "gml_GlobalScript_scr_es_version";
+    // modinfo.txt (key=value) lets the same patcher build another mod (the fight test); defaults = Even Stronger
+    static string Version = EsVersion;
+    static string ModName = "DT Chapter 2: Even Stronger";
+    static string BackupName = "data.win.even_stronger_backup";
+    static string SaveName = "DELTARUNE_EVEN_STRONGER";
+    static string DoneText = "Done. Start Chapter 2 on a NEW file to play Even Stronger.";
 
     static string gameRoot;        // the DELTARUNE folder (chapter3_windows lives here)
-    static TransplantResult transplanted;
-    static TransplantResult transplanted4;
+    static readonly List<TransplantResult> transplants = new();
     static string assetsRoot;      // DELTARUNE folder to borrow Chapter 3/4 assets from (default: next to the game)
     static string modDir;          // dev override: read gml/ and patches/ from here
     static bool testBuild;
@@ -42,7 +46,10 @@ static class Program
     static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
-        Console.WriteLine($"DT Chapter 2: Even Stronger  -  patcher v{Version}");
+        for (int i = 0; i + 1 < args.Length; i++)
+            if (args[i] == "--mod") modDir = args[i + 1];
+        LoadModInfo();
+        Console.WriteLine($"{ModName}  -  patcher v{Version}");
         Console.WriteLine();
         string target = null, outFile = null;
         bool restore = false, pause = args.Length == 0;
@@ -101,6 +108,25 @@ static class Program
     {
         using var fs = File.OpenRead(path);
         return UndertaleIO.Read(fs, (w, b) => { }, m => { });
+    }
+
+    static void LoadModInfo()
+    {
+        foreach (var raw in ModText("modinfo.txt").Split('\n'))
+        {
+            var line = raw.Trim();
+            int i = line.IndexOf('=');
+            if (line.StartsWith("#") || i <= 0) continue;
+            string k = line[..i].Trim(), v = line[(i + 1)..].Trim();
+            switch (k)
+            {
+                case "name": ModName = v; break;
+                case "version": Version = v; break;
+                case "backup": BackupName = v; break;
+                case "saves": SaveName = v; break;
+                case "done": DoneText = v; break;
+            }
+        }
     }
 
     static void UnpackGameSpecificData()
@@ -177,8 +203,8 @@ static class Program
         if (ownSaves)
         {
             // GameMaker keeps saves in %LOCALAPPDATA%\<game name>
-            data.GeneralInfo.Name = data.Strings.MakeString("DELTARUNE_EVEN_STRONGER");
-            Console.WriteLine("Saves go to %LOCALAPPDATA%\\DELTARUNE_EVEN_STRONGER");
+            data.GeneralInfo.Name = data.Strings.MakeString(SaveName);
+            Console.WriteLine("Saves go to %LOCALAPPDATA%\\" + SaveName);
         }
 
         string dest = outFile ?? dataPath;
@@ -187,11 +213,8 @@ static class Program
         using (var fs = new FileStream(tmp, FileMode.Create))
             UndertaleIO.Write(fs, data);
         File.Move(tmp, dest, true);
-        if (transplanted != null)
-            foreach (var (from, to) in transplanted.Files)
-                File.Copy(from, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(dest)), to), true);
-        if (transplanted4 != null)
-            foreach (var (from, to) in transplanted4.Files)
+        foreach (var t in transplants)
+            foreach (var (from, to) in t.Files)
                 File.Copy(from, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(dest)), to), true);
 
         ExportMusic(Path.GetDirectoryName(Path.GetFullPath(dest)));
@@ -205,7 +228,7 @@ static class Program
             Console.WriteLine("Warnings mean this game version moved something the mod hooks into;");
             Console.WriteLine("the rest of the mod still works, but send me that list.");
         }
-        else Console.WriteLine("Done. Start Chapter 2 on a NEW file to play Even Stronger.");
+        else Console.WriteLine(DoneText);
         Console.WriteLine("To undo: run with --restore");
         return 0;
     }
@@ -257,57 +280,33 @@ static class Program
             patches.AddRange(Patch.Parse(name, text));
         }
         var edited = new Dictionary<string, List<string>>();
-        // 0. code, sprites and sounds copied from the player's own Chapter 3 (the Roaring Knight's fight)
-        string spec = ModText("transplant.txt");
-        if (spec.Trim().Length > 0)
+        // 0. code, sprites and sounds copied from the player's own other chapters:
+        //    transplant.txt = Chapter 3 (the Roaring Knight), transplant4.txt = Chapter 4 (Titan Spawns, Gerson),
+        //    transplant5.txt = Chapter 5, transplant1.txt = Chapter 1
+        foreach (var (file, chap, prefix) in new[] { ("transplant1.txt", 1, "es1_"), ("transplant.txt", 3, "es3_"), ("transplant4.txt", 4, "es4_"), ("transplant5.txt", 5, "es5_") })
         {
-            string ch3Dir = Path.Combine(gameRoot ?? ".", "chapter3_windows");
-            string p3 = Path.Combine(ch3Dir, "data.win");
-            if (!File.Exists(p3)) warnings.Add("Chapter 3 isn't installed next to Chapter 2, so the Roaring Knight's fight couldn't be copied");
-            else
-            {
-                Console.WriteLine("Reading Chapter 3 to copy the Roaring Knight's fight...");
-                var d3 = Load(p3);
-                transplanted = Transplant.Run(data, d3, ch3Dir, spec, warnings, gctx);
-                var skip = (Environment.GetEnvironmentVariable("ES_SKIP") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
-                foreach (var kv in transplanted.Code)
-                    if (!skip.Contains(kv.Key))
-                        edited[kv.Key] = kv.Value.Split('\n').ToList();
-                string dumpDir = Environment.GetEnvironmentVariable("ES_TRANSPLANT_DUMP");
-                if (!string.IsNullOrEmpty(dumpDir))
-                {
-                    Directory.CreateDirectory(dumpDir);
-                    foreach (var kv in transplanted.Code) File.WriteAllText(Path.Combine(dumpDir, kv.Key + ".gml"), kv.Value);
-                }
-                Console.WriteLine($"  copied {transplanted.Objects.Count} objects, {transplanted.Functions} functions, {transplanted.Sprites} sprites, {transplanted.Sounds} sounds");
-                if (testBuild)
-                    Console.WriteLine("  " + string.Join(" ", transplanted.Code.Keys.Where(k => k.StartsWith("gml_GlobalScript_es3_")).Select(k => k.Substring(21))) + "\n  " + string.Join(" ", transplanted.Objects.Keys) + "\n  stubbed: " + string.Join(" ", transplanted.Stubbed) + "\n  own copies: " + string.Join(" ", transplanted.Owned) + "\n  numbers -> names:\n    " + string.Join("\n    ", transplanted.NumFixes.Distinct()));
-            }
-        }
-        // 0b. the same from the player's own Chapter 4 (the Titan Spawns)
-        string spec4 = ModText("transplant4.txt");
-        if (spec4.Trim().Length > 0)
-        {
-            string ch4Dir = Path.Combine(gameRoot ?? ".", "chapter4_windows");
-            string p4 = Path.Combine(ch4Dir, "data.win");
-            if (!File.Exists(p4)) warnings.Add("Chapter 4 isn't installed next to Chapter 2, so the Titan Spawns couldn't be copied");
-            else
-            {
-                Console.WriteLine("Reading Chapter 4 to copy the Titan Spawns...");
-                var d4 = Load(p4);
-                transplanted4 = Transplant.Run(data, d4, ch4Dir, spec4, warnings, gctx, "es4_");
-                foreach (var kv in transplanted4.Code)
+            string tspec = ModText(file);
+            if (tspec.Trim().Length == 0) continue;
+            string cDir = Path.Combine(gameRoot ?? ".", $"chapter{chap}_windows");
+            string cPath = Path.Combine(cDir, "data.win");
+            if (!File.Exists(cPath)) { warnings.Add($"Chapter {chap} isn't installed next to Chapter 2, so the parts borrowed from it couldn't be copied"); continue; }
+            Console.WriteLine($"Reading Chapter {chap} to copy what the mod borrows from it...");
+            var dc = Load(cPath);
+            var tr = Transplant.Run(data, dc, cDir, tspec, warnings, gctx, prefix);
+            transplants.Add(tr);
+            var skip = (Environment.GetEnvironmentVariable("ES_SKIP") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var kv in tr.Code)
+                if (!skip.Contains(kv.Key))
                     edited[kv.Key] = kv.Value.Split('\n').ToList();
-                string dumpDir = Environment.GetEnvironmentVariable("ES_TRANSPLANT_DUMP");
-                if (!string.IsNullOrEmpty(dumpDir))
-                {
-                    Directory.CreateDirectory(dumpDir);
-                    foreach (var kv in transplanted4.Code) File.WriteAllText(Path.Combine(dumpDir, kv.Key + ".gml"), kv.Value);
-                }
-                Console.WriteLine($"  copied {transplanted4.Objects.Count} objects, {transplanted4.Functions} functions, {transplanted4.Sprites} sprites, {transplanted4.Sounds} sounds");
-                if (testBuild)
-                    Console.WriteLine("  " + string.Join(" ", transplanted4.Objects.Keys) + "\n  stubbed: " + string.Join(" ", transplanted4.Stubbed) + "\n  own copies: " + string.Join(" ", transplanted4.Owned));
+            string dumpDir = Environment.GetEnvironmentVariable("ES_TRANSPLANT_DUMP");
+            if (!string.IsNullOrEmpty(dumpDir))
+            {
+                Directory.CreateDirectory(dumpDir);
+                foreach (var kv in tr.Code) File.WriteAllText(Path.Combine(dumpDir, kv.Key + ".gml"), kv.Value);
             }
+            Console.WriteLine($"  copied {tr.Objects.Count} objects, {tr.Functions} functions, {tr.Sprites} sprites, {tr.Sounds} sounds");
+            if (testBuild)
+                Console.WriteLine("  " + string.Join(" ", tr.Code.Keys.Where(k => k.StartsWith("gml_GlobalScript_" + prefix)).Select(k => k.Substring(17))) + "\n  " + string.Join(" ", tr.Objects.Keys) + "\n  stubbed: " + string.Join(" ", tr.Stubbed) + "\n  own copies: " + string.Join(" ", tr.Owned) + "\n  numbers -> names:\n    " + string.Join("\n    ", tr.NumFixes.Distinct()));
         }
         int ok = 0;
         foreach (var p in patches)
@@ -344,8 +343,7 @@ static class Program
             group.QueueReplace(kv.Key, string.Join("\n", kv.Value));
         Console.WriteLine($"Compiling {newCount} new code files and {edited.Count} edited ones...");
         group.Import(true);
-        if (transplanted != null) Transplant.FinishObjects(data, transplanted, warnings);
-        if (transplanted4 != null) Transplant.FinishObjects(data, transplanted4, warnings);
+        foreach (var t in transplants) Transplant.FinishObjects(data, t, warnings);
 
         foreach (var (obj, props) in objProps)
         {
@@ -417,7 +415,7 @@ static class Program
                 n++;
             }
         }
-        if (n > 0) Console.WriteLine($"Music: {n} track(s) -> {outDir}  (Nuzlocke by wd gaster + audacitation)");
+        if (n > 0) Console.WriteLine($"Music and art: {n} file(s) -> {outDir}");
     }
 
     // ---------- borrowed assets from Chapters 3 and 4 ----------

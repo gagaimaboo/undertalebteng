@@ -1,0 +1,15 @@
+# name [persistent] [depth=N] [visible=0] [parent=obj]
+obj_es_stub
+obj_sr_menu depth=-1000
+obj_sr_susie_enemy parent=obj_monsterparent
+obj_sr_ralsei_enemy parent=obj_monsterparent
+obj_sr_atk depth=-10
+obj_sr_axe parent=obj_collidebullet depth=-20
+obj_sr_buster parent=obj_collidebullet depth=-25
+obj_sr_purple depth=-5
+obj_sr_soulflash depth=-60
+obj_sr_scene
+obj_sr_ending
+obj_sr_heart depth=-40
+obj_sr_b parent=obj_collidebullet depth=-22
+obj_sr_over depth=-8

@@ -1,0 +1,163 @@
+// Susie & Ralsei: the bullet vocabulary
+//   green soul (Gerson's shield, Chapter 4): obj_spearshot carries the axes and busters
+//     kind 0 = axe, 1 = yellow axe (swings around and hits from the other side),
+//     2 = rude buster (bounces off the shield and swings back, 2 blocks), 3 = red buster (3 blocks, rude after the first)
+//   red/purple soul: obj_sr_axe (Susie's Chapter 1 axe: thrown, spinning, gravity brings it back)
+
+// queue a green-soul shot: the same arguments as Gerson's patterns (direction, speed, frames to arrive, wait after)
+function scr_sr_g(_dir, _spd, _frames, _wait, _kind)
+{
+    if (is_string(_dir))
+    {
+        switch (_dir)
+        {
+            case "u": _dir = 270; break;
+            case "d": _dir = 90; break;
+            case "l": _dir = 0; break;
+            case "r": _dir = 180; break;
+            case "ul": _dir = 315; break;
+            case "ur": _dir = 225; break;
+            case "dl": _dir = 45; break;
+            case "dr": _dir = 135; break;
+        }
+    }
+    array_push(gq, [gqt, _dir, scr_sr_spd(_spd), _frames, _kind]);
+    gqt += scr_sr_wait(_wait);
+}
+
+// a pause in the queue
+function scr_sr_gwait(_wait)
+{
+    gqt += scr_sr_wait(_wait);
+}
+
+// run the queue (obj_sr_atk's Step); _t0 = when the queue starts
+function scr_sr_grun(_t0)
+{
+    while (gqi < array_length(gq) && (t - _t0) >= gq[gqi][0])
+    {
+        var e = gq[gqi];
+        scr_sr_gshot(e[1], e[2], e[3], e[4]);
+        gqi++;
+    }
+}
+
+function scr_sr_gshot(_dir, _spd, _frames, _kind)
+{
+    if (!i_ex(obj_spearblocker))
+        return noone;
+    var s = instance_create(-9999, -9999, obj_spearshot);
+    s.special = 0;
+    s.direction = _dir;
+    s.fakespeed = _spd;
+    s.len = _spd * _frames;
+    s.image_angle = _dir;
+    s.target = mytarget;
+    s.damage = global.monsterat[0] * 5;
+    s.sr_kind = _kind;
+    s.sr_flip = 0;
+    s.sr_fliptime = 0;
+    s.sr_spin = irandom(7) * 45;
+    s.sr_flash = 0;
+    if (_kind == 1)
+    {
+        s.sr_fliplen = 120 + (_spd * 4);
+        s.sr_flipsign = choose(-1, 1);
+    }
+    if (_kind == 2 || _kind == 3)
+    {
+        s.bouncespear = 2;
+        s.hp = (_kind == 3) ? 3 : 2;
+        s.maxhp = s.hp;
+        s.testcon = -14;  // Gerson's shells take 34 frames to swing back; Susie's busters 20
+        s.bouncespeardir = choose(0, 180);
+    }
+    // the per-direction cue Gerson's spears make
+    switch (round(_dir) mod 360)
+    {
+        case 0: snd_play(snd_statue_left); break;
+        case 270: snd_play(snd_statue_up); break;
+        case 180: snd_play(snd_statue_right); break;
+        case 90: snd_play(snd_statue_down); break;
+        default: snd_play_pitch(snd_statue_up, 1.2);
+    }
+    return s;
+}
+
+// obj_spearshot's Step (prepended): the yellow axe swings around the shield and comes in from behind
+function scr_sr_spear_step()
+{
+    if (!variable_instance_exists(id, "sr_kind"))
+        return;
+    sr_spin += 1;
+    if (sr_kind != 1 || !i_ex(obj_spearblocker))
+        return;
+    if (sr_flip == 0 && len <= sr_fliplen)
+    {
+        sr_flip = 1;
+        sr_fliptime = 0;
+        sr_flipfrom = direction + 180;
+        snd_play_pitch(snd_spearrise, 1.3);
+    }
+    if (sr_flip == 1)
+    {
+        sr_fliptime++;
+        var k = sr_fliptime / 16;
+        var e = (k < 0.5) ? (2 * k * k) : (1 - (power(-2 * k + 2, 2) / 2));
+        var ang = sr_flipfrom + (180 * e * sr_flipsign);
+        x = obj_spearblocker.x + lengthdir_x(len, ang);
+        y = obj_spearblocker.y + lengthdir_y(len, ang);
+        image_angle = ang + 180;
+        frozentimer = 1;
+        if (sr_fliptime >= 16)
+        {
+            sr_flip = 2;
+            direction = (direction + 180) mod 360;
+            image_angle = direction;
+            sr_flash = 1;
+        }
+    }
+}
+
+// obj_spearshot's Draw (replaced for Susie's shots)
+function scr_sr_spear_draw()
+{
+    if (x < -1000)
+        return;
+    var col = c_white;
+    if (sr_kind <= 1)
+    {
+        if (sr_kind == 1)
+            col = (sr_flip == 1) ? merge_color(c_yellow, c_white, 0.5) : c_yellow;
+        // the Chapter 1 spin: 45 degrees every 3 frames
+        var spin = floor(sr_spin / 3) * 45;
+        draw_sprite_ext(spr_axebullet_b, 0, x, y, 1.5, 1.5, spin, col, image_alpha);
+    }
+    else
+    {
+        var spr = spr_rudebuster_beam;
+        if (sr_kind == 3 && hp >= maxhp)
+            spr = spr_rudebuster_beam_red;
+        var ang = (bouncespearcon == 2) ? (point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10)) : image_angle;
+        draw_sprite_ext(spr, (sr_spin / 2) mod 7, x, y, 0.8, 0.8, ang - 90, c_white, image_alpha);
+    }
+    if (sr_flash > 0)
+    {
+        draw_set_blend_mode(bm_add);
+        draw_sprite_ext(spr_axebullet_b, 0, x, y, 1.5, 1.5, floor(sr_spin / 3) * 45, c_white, sr_flash);
+        draw_set_blend_mode(bm_normal);
+        sr_flash -= 0.15;
+    }
+}
+
+// a red/purple-soul axe, thrown from the right edge of the box the way Susie threw them in Chapter 1
+function scr_sr_axe(_y, _hs, _vs)
+{
+    var a = instance_create(scr_sr_box_r() + 30, _y, obj_sr_axe);
+    a.hspeed = scr_sr_spd(_hs);
+    a.vspeed = _vs;
+    a.target = mytarget;
+    a.damage = global.monsterat[0] * 5;
+    snd_play_pitch(snd_spearappear, 1.4);
+    return a;
+}

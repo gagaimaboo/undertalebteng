@@ -1,0 +1,80 @@
+# Susie & Ralsei fight (Even Stronger, replaces the carnival Queen fight)
+
+Built first as a **separate test build** on a clean Chapter 2 (`fight_sr/`, its own patcher exe and
+standalone zip that boots straight into the fight). Ported into Even Stronger only once the user says
+it's good. Music: placeholder until the user sends the OST.
+
+## Rules from the user
+- No sparing. The fight only ends by killing them.
+- Flag 2466 ("Who do you think you are.") makes the fight harder. In the test build it's a menu toggle.
+- Susie can only be weakened by attacking her enough (HP gate). Same for Ralsei before the ult.
+- Make it feel like Toby Fox made it. Study the secret bosses (Spamton NEO, the Roaring Knight, MAINLY
+  Gerson, only the ~21 patterns Gerson actually uses in game), all chapters except Ch1.
+- Reuse the spinning axe animation from Susie's original (Ch1) axe attack for every axe.
+
+## Bullet vocabulary (taught by attacks 1-2)
+- **Normal axe**: Gerson's green-soul spear (`obj_spearshot`, special 0). Block it with the shield.
+- **Yellow axe**: like Undyne's yellow spears. Flies past and comes back from the opposite side
+  (Gerson's `swingaround` spear is the base; don't copy Undyne).
+- **Rude buster**: Gerson's shell (`bouncespear`), but faster, bouncier, more fluid.
+- **Red buster**: takes 2 blocks; after the first block it turns into a rude buster.
+- Colored busters change the soul: a buster as big as the box hits you and swaps the soul mode.
+
+## Soul modes
+- red (normal), green (Gerson shield, Ch4 `obj_spearblocker`), purple (Ch5 `obj_purplecontrols`
+  mode 1 = lanes), purple grid (Ch5 pink fight, `obj_purplecontrols` mode 0, 4x4 grid).
+
+## Attack order
+Susie phase: 1, 2 once, then 3-12 loop. 12 ends with the purple switch and the cutscene once Susie
+is weakened (HP gate). Ralsei phase: 13-17 loop until Ralsei's HP gate, then 18, then 19 (ult), then
+Ralsei can be killed and the ending cutscene plays (my own take).
+
+1. Susie's original axe attack; ~3s in, a RED buster as big as the box hits you -> purple soul.
+   Basic, a few axes. Demo of a soul mode.
+2. Same idea in purple; ~3s in a GREEN rude buster -> green soul (Gerson). Teaches normal axe,
+   yellow axe, rude buster.
+3. Green soul, basic but with some difficulty (Gerson-style).
+4. Same as 3 (recurring theme; learn how Toby makes it hard).
+5. Showcases the rude buster.
+6. Showcases yellow axes.
+7. Yellow axes + rude busters.
+8. Green soul with more sides (diagonals, Gerson already has it), yellow + normal axes.
+9. All busters, in circles. RED busters (2 blocks, 2nd phase = rude buster). Circles going opposite
+   ways 3 times, then zig-zags (up down up down left down right up up right), then Susie RUDE BUSTERS
+   the whole box and sneaks an axe in.
+10. Red soul (10-12). Jevil-like: rude busters circle around, alternating direction; Susie sometimes
+    throws a buster onto the box that explodes in an X; dodge the particles.
+11. Exploding busters, bigger. Sometimes thrown at a box corner, exploding into 3 rude busters with
+    tiny gaps (fit between) while dodging the X ones. Must be possible.
+12. Buster thrown at a box corner; it stretches and bounces off walls leaving a fire trail; fit through
+    the gaps (Gerson's red-soul shell attack for visuals/vfx). Ends switching to purple soul.
+    -> cutscene: Susie is weakened, Ralsei fights.
+13. Purple GRID (pink fight). Ralsei places fire that ignites and bursts into fire particles. Getting
+    hit gives Burnt (like karma: HP ticks down a little). (Ch5 pink fight has `list_burnt`.)
+14. Normal purple. Ralsei sings; notes become bullets moving randomly up/down with a warning of where
+    they'll move (never impossible). SOME leave trails of yellow pellets (like the titan spawn fight)
+    worth 3 TP.
+15. Ralsei is a titan spawn (theory): ~5 creatures spawn, brighten them away while dodging dark FIRE
+    Ralsei throws (knight fire sprite). Lasts until all are wiped out.
+16. Red soul, bigger box, dark fire in the center spawns a ring every 2s that spins while moving out;
+    gaps start big and shrink, and the spawn interval shrinks over time.
+17. Ralsei burns the box walls (touching them hurts, like the knight's star attack). Fire thrown from
+    the right, plus spinning gapped rings; near the end every fire explodes into a fast ring.
+18. Susie gets back up: a BARRAGE of red busters, reaction based; near the end a full circle of rude
+    busters you must hit, then turn to hit the ones that cycle back.
+19. ULT: box fills the screen, everything else hidden. Attack 16 but harder; rude busters keep coming
+    (more over time), move up while watching the fire. Then Ralsei can be killed -> ending cutscene.
+
+## What Toby's code does (notes for difficulty)
+- Gerson patterns are spawn lists: (direction, speed, arrival frames, special, wait). Difficulty comes
+  from RHYTHM: a `beat` constant, waits of beat*0.5 / beat*2 (syncopation), arrival-time stacking
+  (different speeds landing on the same beat), sudden speed changes mid-pattern (6 -> 18), and a
+  flourish at the end (three fast hits at beat*0.35).
+- First use of a mechanic is slow and isolated, later patterns remix it.
+- Fakeouts: shells with hp 2-3 bounce back after a block; redhammer fakeout.
+- Everything is telegraphed (per-direction sounds snd_statue_left/up/right/down, gradient telegraph).
+- Gerson's used order: 1,2,3,4,72,70,6,7,12,9,47,70,13,14,53,55,56,220, then 19 forever.
+
+## Ch2 battle plumbing
+- Boot: obj_initializer2 Step, before `room_goto(roomchoice)`.
+- Enemies: scr_enemy_object_init, talk in scr_isphase("enemytalk"), bullets in scr_isphase("bullets").
