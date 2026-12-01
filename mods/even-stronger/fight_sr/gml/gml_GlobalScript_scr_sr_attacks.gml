@@ -542,9 +542,9 @@ function scr_sr_atk_tick()
                     gf.y0 = gf.y;
                     gf.tx = pcx + ((gx13 - 1.5) * 40);
                     gf.ty = pcy + ((gy13 - 1.5) * 40);
-                    gf.tt = scr_sr_wait(26);
-                    gf.fuse = scr_sr_wait(14);
-                    gf.big = (ph13 >= 9 && (ph13 mod 3) == 0);
+                    gf.tt = 23;
+                    gf.fuse = 10;
+                    gf.big = 0;
                     scr_sr_pose(obj_sr_ralsei_enemy, 1, 20);
                     snd_play(snd_whip_throw_only);
                     var ox = gx13, oy = gy13;
@@ -560,8 +560,10 @@ function scr_sr_atk_tick()
                         if (gx13 != ox || gy13 != oy)
                             break;
                     }
+                    // Pink's cadence: 35, 25, 25, 18, 18, 11, 11, 8, 6, 6, 6 frames apart, then a long breath (99)
+                    var cad = [35, 25, 25, 18, 18, 11, 11, 8, 6, 6, 6, 99];
+                    gap13 = scr_sr_wait(cad[ph13 mod 12]);
                     ph13++;
-                    gap13 = max(scr_sr_wait(10), gap13 - 4);
                 }
             }
             break;

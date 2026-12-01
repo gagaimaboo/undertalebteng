@@ -69,10 +69,14 @@ function scr_sr_start()
     global.hp[1] = global.maxhp[1];
     global.hp[4] = global.maxhp[4];
     global.tension = 0;
-    // placeholder music until the fight's own OST: the weird route's Berdly theme
+    // the fight's track: "Vs Susie - Remix Cover" by Vetrom (music/es_srfight.ogg); until it's there,
+    // the weird route's Berdly theme
     global.flag[9] = 2;
     snd_free_all();
-    global.currentsong[0] = snd_init("berdly_battle_heartbeat_true.ogg");
+    var trk = "berdly_battle_heartbeat_true.ogg";
+    if (file_exists(working_directory + "even_stronger/es_srfight.ogg"))
+        trk = "es_srfight.ogg";
+    global.currentsong[0] = snd_init(trk);
     global.currentsong[1] = mus_loop(global.currentsong[0]);
     scr_battle(250, 0, noone, noone, noone);
 }

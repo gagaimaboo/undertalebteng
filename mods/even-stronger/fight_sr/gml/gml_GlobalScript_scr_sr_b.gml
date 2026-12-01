@@ -83,6 +83,13 @@ function scr_sr_b_step()
     life++;
     switch (kind)
     {
+        case "blast":
+            // one piece of a burst line: hurts for its first 6 frames, then flickers out
+            active = life < 6;
+            image_alpha = (life < 6) ? 1 : max(0, 1 - ((life - 6) / 5));
+            if (life > 11)
+                instance_destroy();
+            break;
         case "spade":
             // a rude buster in Susie's ring: flies in and settles round the box (grey, pointing in), then on its
             // turn it flashes white, pulls back, and blasts straight through the middle, leaving the buster trail
@@ -400,35 +407,16 @@ function scr_sr_b_step()
             else if (life == (tt + fuse))
             {
                 snd_play(snd_explosion_mmx);
-                for (var i = 0; i < 4; i++)
-                {
-                    var s3 = scr_sr_bnew("spark", x, y);
-                    s3.dir = i * 90;
-                    s3.spd = 3;
-                    s3.acc = 0.55;
-                    s3.maxlife = 40;
-                    s3.burn = 1;
-                    s3.clip = 1;
-                    s3.image_xscale = 1.4;
-                    s3.image_yscale = 1.4;
-                    var s5 = scr_sr_bnew("spark", x, y);
-                    s5.dir = i * 90;
-                    s5.spd = 1.6;
-                    s5.acc = 0.45;
-                    s5.maxlife = 40;
-                    s5.burn = 1;
-                    s5.clip = 1;
-                    if (big)
-                    {
-                        var s4 = scr_sr_bnew("spark", x, y);
-                        s4.dir = 45 + (i * 90);
-                        s4.spd = 2;
-                        s4.acc = 0.35;
-                        s4.maxlife = 36;
-                        s4.burn = 1;
-                        s4.clip = 1;
-                    }
-                }
+                // the burst: fire along the whole row and column at once, there and gone in a few frames
+                var bl2 = scr_sr_box_l(), br2 = scr_sr_box_r(), bt2 = scr_sr_box_t(), bb2 = scr_sr_box_b();
+                for (var bx2 = x; bx2 > (bl2 + 4); bx2 -= 20)
+                    scr_sr_blast(bx2, y, 0);
+                for (var bx2 = x + 20; bx2 < (br2 - 4); bx2 += 20)
+                    scr_sr_blast(bx2, y, 0);
+                for (var by2 = y - 20; by2 > (bt2 + 4); by2 -= 20)
+                    scr_sr_blast(x, by2, 90);
+                for (var by2 = y + 20; by2 < (bb2 - 4); by2 += 20)
+                    scr_sr_blast(x, by2, 90);
                 var e = scr_sr_bnew("fire", x, y);
                 e.sprite_index = spr_incense_fire_explosion1;
                 e.image_speed = 0.5;
@@ -464,6 +452,9 @@ function scr_sr_b_draw()
     image_alpha *= outfade;
     switch (kind)
     {
+        case "blast":
+            draw_sprite_ext(spr_incense_fire_explosion1, min(5, life / 2), x, y, 0.75, 0.75, dir, c_white, image_alpha);
+            break;
         case "spade":
             draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, image_xscale, image_yscale, dir, (phase == 2) ? c_white : c_ltgray, image_alpha);
             if (phase == 1 && (firet - life) < 6)
@@ -712,4 +703,16 @@ function scr_sr_bring(_n, _g, _gap, _side, _size, _startang)
         b.image_alpha = 0;
     }
     snd_play(snd_rudebuster_swing);
+}
+
+function scr_sr_blast(_x, _y, _dir)
+{
+    var b = scr_sr_bnew("blast", _x, _y);
+    b.sprite_index = spr_incense_fire_explosion1;
+    b.image_xscale = 0.7;
+    b.image_yscale = 0.7;
+    b.dir = _dir;
+    b.burn = 1;
+    b.damage = global.monsterat[1] * 5;
+    return b;
 }

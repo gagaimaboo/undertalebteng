@@ -35,4 +35,4 @@ gx13 = 3;
 gy13 = 0;
 ph13 = 0;
 global.sr_target = 0;
-gap13 = 40;
+gap13 = 6;

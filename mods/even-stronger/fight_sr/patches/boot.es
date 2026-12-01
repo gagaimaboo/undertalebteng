@@ -21,3 +21,11 @@ scr_tempload();
 @replace
 scr_sr_retry();
 @end
+
+@@ gml_GlobalScript_snd_init  # the fight's own track (es_*.ogg) lives in even_stronger/
+@find
+initsongvar = dir + arg0;
+@before
+if (string_copy(arg0, 1, 3) == "es_" && file_exists(working_directory + "even_stronger/" + arg0))
+    dir = working_directory + "even_stronger/";
+@end
