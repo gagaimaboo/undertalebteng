@@ -23,3 +23,5 @@ hx0 = x;
 hy0 = y;
 order = 0;
 ys0 = 1;
+g = 0.3;
+firet = 30;

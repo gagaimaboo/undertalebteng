@@ -234,7 +234,7 @@ function scr_sr_atk_setup()
         case 10:
             // red soul. Busters circle in (the carousel turns the other way each time), and Susie
             // throws busters onto the box that burst into an X
-            dur = 520;
+            dur = 560;
             boxsx = 2.4;
             boxsy = 2.4;
             scr_sr_soul(0);
@@ -430,42 +430,25 @@ function scr_sr_atk_tick()
                 scr_sr_gbehind(13, 16, 0);
             break;
         case 10:
-            // a carousel of rude busters round the box (three rows): solid when they swing across the front,
-            // grey and harmless when they go round the back. Each wave turns the other way; then the rows turn
-            // against each other. Between waves Susie throws busters onto the box that burst into an X.
-            var waves10 = [[12, 1, 0], [180, -1, 1], [345, 1, 2]];
-            for (var q10 = 0; q10 < 3; q10++)
+            // Susie's ring: busters fly in round the box, then one after another round the circle they blast
+            // through the middle. Follow the circle behind them. Every ring turns the other way.
+            //   [time, busters, fall-in, frames between, size]
+            var rings10 = [[10, 8, 0.3, 6, 1], [120, 10, 0.35, 5, 1], [235, 10, 0.45, 4, 1], [345, 6, 2.4, 8, 1.5], [445, 6, 0.4, 6, 1]];
+            for (var q10 = 0; q10 < 5; q10++)
             {
-                if (t == waves10[q10][0])
+                if (t == rings10[q10][0])
                 {
-                    var dir10 = waves10[q10][1], kindw = waves10[q10][2];
-                    var rows10 = [-46, 0, 46];
-                    for (var ri = 0; ri < 3; ri++)
-                    {
-                        var rdir = dir10;
-                        if (kindw == 2 && ri == 1)
-                            rdir = -dir10;
-                        var sp10 = scr_sr_spd((kindw == 2) ? 1.25 : 1.0);
-                        for (var j10 = 0; j10 < 4; j10++)
-                        {
-                            var cb = scr_sr_bnew("carousel", obj_growtangle.x, obj_growtangle.y + rows10[ri]);
-                            cb.cx = obj_growtangle.x;
-                            cb.cy = obj_growtangle.y + rows10[ri];
-                            cb.r = (scr_sr_box_r() - scr_sr_box_l()) * 0.62;
-                            cb.w = sp10 * rdir;
-                            // four to a row, evenly round the loop; on the second wave each row is a quarter-step
-                            // behind the one above it, so the gaps run diagonally
-                            cb.siner = (j10 * 31.4) + ((kindw == 1) ? (ri * 8) : 0) + 15.7;
-                            cb.seed = 0;
-                            cb.maxlife = 150;
-                        }
-                    }
-                    snd_play(snd_rudebuster_swing);
-                    snd_play_pitch(snd_bell, 0.6);
+                    var rg = rings10[q10];
+                    var sa = random(360);
+                    scr_sr_bring(rg[1], rg[2], rg[3], q10 mod 2, rg[4], sa);
+                    // the last one: a second ring at the same time, from the other side
+                    if (q10 == 4)
+                        scr_sr_bring(rg[1], rg[2], rg[3], q10 mod 2, rg[4], sa + 180 + (180 / rg[1]));
                     scr_sr_pose(obj_sr_susie_enemy, 2, 30);
                 }
             }
-            if (t == 95 || t == 140 || t == 262 || t == 305 || t == 420)
+            // between rings she throws one onto the box: it bursts into an X
+            if (t == 92 || t == 205 || t == 318)
                 scr_sr_throw(clamp(obj_heart.x + 10 + irandom_range(-30, 30), scr_sr_box_l() + 20, scr_sr_box_r() - 20), clamp(obj_heart.y + 10 + irandom_range(-30, 30), scr_sr_box_t() + 20, scr_sr_box_b() - 20), "x", 1);
             break;
         case 11:

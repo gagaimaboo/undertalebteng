@@ -21,6 +21,7 @@ function scr_sr_bnew(_kind, _x, _y)
     b.damage = global.monsterat[(global.sr_phase == 1) ? 1 : 0] * 5;
     switch (_kind)
     {
+        case "spade":
         case "carousel":
         case "orbit":
         case "line":
@@ -81,6 +82,51 @@ function scr_sr_b_step()
     life++;
     switch (kind)
     {
+        case "spade":
+            // a rude buster in Susie's ring: flies in and settles round the box (grey, pointing in), then on its
+            // turn it flashes white, pulls back, and blasts straight through the middle, leaving the buster trail
+            if (phase == 0)
+            {
+                active = false;
+                var sp0 = 26 * power(0.87, life);
+                x += lengthdir_x(sp0, dir);
+                y += lengthdir_y(sp0, dir);
+                image_alpha = min(1, life / 10);
+                if (life >= 15)
+                    phase = 1;
+            }
+            else if (phase == 1)
+            {
+                active = false;
+                if (life >= firet)
+                {
+                    phase = 2;
+                    spd = -3.4;
+                    snd_play_pitch(snd_rudebuster_swing, 1.5 + random(0.15));
+                }
+            }
+            else
+            {
+                active = true;
+                spd += g;
+                x += lengthdir_x(spd, dir);
+                y += lengthdir_y(spd, dir);
+                if (spd > 1)
+                {
+                    var af2 = scr_sr_bnew("aft", x, y);
+                    af2.sprite_index = spr_rudebuster_beam;
+                    af2.image_index = 4;
+                    af2.image_xscale = image_xscale;
+                    af2.image_yscale = image_yscale * 0.9;
+                    af2.ys0 = af2.image_yscale;
+                    af2.image_angle = dir;
+                    af2.image_alpha = 0.8;
+                }
+                if (life > (firet + 90) || point_distance(x, y, cx, cy) > 420)
+                    instance_destroy();
+            }
+            image_angle = dir;
+            break;
         case "aft":
             // obj_rudebuster_bolt's afterimages: 0.1 thinner a frame (at its scale of 2), animating at half speed
             active = 0;
@@ -399,6 +445,15 @@ function scr_sr_b_draw()
     image_alpha *= outfade;
     switch (kind)
     {
+        case "spade":
+            draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, image_xscale, image_yscale, dir, (phase == 2) ? c_white : c_ltgray, image_alpha);
+            if (phase == 1 && (firet - life) < 6)
+            {
+                draw_set_blend_mode(bm_add);
+                draw_sprite_ext(spr_rudebuster_beam, 0, x, y, image_xscale, image_yscale, dir, c_white, 0.6);
+                draw_set_blend_mode(bm_normal);
+            }
+            break;
         case "aft":
             draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, c_white, image_alpha);
             break;
@@ -595,4 +650,27 @@ function scr_sr_slamfire(_x, _y)
     var w = scr_sr_bnew("wisp", _x, _y);
     w.order = floor(global.sr_slamn / 4);
     return w;
+}
+
+// Susie's ring of busters (attack 10): _n busters spaced round the box; one after another in order round the
+// circle (every _gap frames, clockwise or not by _side) they blast through the middle, falling in at _g
+function scr_sr_bring(_n, _g, _gap, _side, _size, _startang)
+{
+    var cx = obj_growtangle.x, cy = obj_growtangle.y;
+    for (var i = 0; i < _n; i++)
+    {
+        var ang = ((360 / _n) * i) + _startang;
+        if (_side == 1)
+            ang = -ang;
+        var b = scr_sr_bnew("spade", cx + lengthdir_x(300, ang + 180), cy + lengthdir_y(300, ang + 180));
+        b.cx = cx;
+        b.cy = cy;
+        b.dir = ang;
+        b.g = scr_sr_spd(_g);
+        b.firet = 15 + scr_sr_wait(_gap) * (i + 1);
+        b.image_xscale = 0.6 * _size;
+        b.image_yscale = 0.6 * _size;
+        b.image_alpha = 0;
+    }
+    snd_play(snd_rudebuster_swing);
 }
