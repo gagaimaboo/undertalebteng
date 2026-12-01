@@ -100,6 +100,12 @@ Ralsei can be killed and the ending cutscene plays (my own take).
 - Gates: Susie at 0 HP is down (HP stays 1), her finale (12) comes next, then the cutscene. Ralsei is
   untouchable while Susie stands. Ralsei at 0 HP -> 18 -> 19; after the ult his next 0 HP is death:
   the ending (Ch2's own obj_deathanim, like every kill in Even Stronger).
+- Attack 17: the Roaring Knight's star attack done with fire, own code (art/sr_f*.png, own pixel art): Ralsei
+  raises his hand, a line of fire flickers across, it opens into a cone of fire and fire stars pour out growing;
+  the cone shuts, the stars brake, drift back while they heat up (their burst lines flicker in) and burst into 6
+  shards (volley 3, and 2 on hard: two shards that turn on the soul and dash, like the knight's hardest version).
+  Burning walls: own flame tiles; the burn strips follow the box and only reach 3px past where the soul's
+  hitbox stops (6.75/6.25/4.75/4.25 px from the left/top/right/bottom edge), so only hugging a wall burns.
 - Hard route: shots 15% faster, 15% less time between them, more HP.
 - Grazing doesn't shorten turns here (timepoints 0), so every attack plays out in full.
 - Music: placeholder (berdly_battle_heartbeat_true.ogg) until the OST.

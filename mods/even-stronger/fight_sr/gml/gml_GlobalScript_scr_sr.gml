@@ -433,6 +433,24 @@ function scr_sr_sword()
     return global.sr_swordspr;
 }
 
+// the mod's own pixel art (art/*.png, exported next to the game), loaded once: _n frames, origin (_xo, _yo)
+function scr_sr_art(_name, _n, _xo, _yo)
+{
+    var key = "sr_art_" + _name;
+    if (variable_global_exists(key))
+        return variable_global_get(key);
+    var s = -1;
+    var f = working_directory + "even_stronger/" + _name + ".png";
+    if (file_exists(f))
+        s = sprite_add(f, _n, false, false, _xo, _yo);
+    if (s < 0)
+        s = spr_pixel_white;
+    else if (_name == "sr_fmask")
+        sprite_collision_mask(s, false, 0, 0, 0, 0, 0, 2, 0);
+    variable_global_set(key, s);
+    return s;
+}
+
 // debug log (only does anything in test builds, where the harness exists)
 function scr_sr_log(_msg)
 {

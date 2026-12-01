@@ -317,11 +317,22 @@ function scr_sr_atk_setup()
             scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
             break;
         case 17:
-            dur = 500;
+            // the walls burn, and Ralsei does the Roaring Knight's star attack with fire: three volleys
+            dur = 700;
             boxsx = 2.5;
             boxsy = 2.3;
             scr_sr_soul(0);
-            scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+            v17t = -1;
+            v17n = -1;
+            v17state = 0;
+            v17lerp = 0;
+            v17hold = 0;
+            v17made = 0;
+            v17bt = 0;
+            v17size = 0;
+            v17spec = 0;
+            v17full = 60;
+            v17burst = 0;
             break;
         case 18:
             // Susie's back: a barrage of red busters, then a whole circle of rude ones (in tick)
@@ -684,58 +695,153 @@ function scr_sr_atk_tick()
             }
             break;
         case 17:
-            // the walls are burning
+            // the walls are burning: flames lick in from every side (drawn by obj_sr_over), and only the last few
+            // pixels against a wall burn you, where the flames are solid
             if (t == 2)
             {
-                var l17 = scr_sr_box_l(), r17 = scr_sr_box_r(), t17 = scr_sr_box_t(), b17 = scr_sr_box_b();
-                var wl = [[l17, t17, r17 - l17, 7], [l17, b17 - 7, r17 - l17, 7], [l17, t17, 7, b17 - t17], [r17 - 7, t17, 7, b17 - t17]];
                 for (var i17 = 0; i17 < 4; i17++)
                 {
-                    var wb = scr_sr_bnew("wall", wl[i17][0], wl[i17][1]);
-                    wb.image_xscale = wl[i17][2];
-                    wb.image_yscale = wl[i17][3];
+                    var wb = scr_sr_bnew("wall", x, y);
+                    wb.side = i17;
                     wb.maxlife = dur + 10;
                     wb.active = 0;
                 }
                 snd_play(snd_spellcast);
             }
             over.walls = min(1, t / 20);
+            // the strips follow the box (it's still growing in when they're made). The soul's hitbox stops 6.75 /
+            // 6.25 / 4.75 / 4.25 px short of the left / top / right / bottom edge of this box: each strip reaches
+            // 3px past that, so it only burns while you're pressed against the wall
+            var l17 = scr_sr_box_l(), r17 = scr_sr_box_r(), t17 = scr_sr_box_t(), b17 = scr_sr_box_b();
+            var wl = [[l17, t17, r17 - l17, 9], [l17, b17 - 7, r17 - l17, 7], [l17, t17, 10, b17 - t17], [r17 - 8, t17, 8, b17 - t17]];
+            var on17 = t > 24;
             with (obj_sr_b)
             {
-                if (kind == "wall" && other.t > 20)
-                    active = 1;
-            }
-            // dark fire thrown from the right
-            if (t > 30 && t < (dur - 90) && (t mod scr_sr_wait(26)) == 0)
-            {
-                var d17 = scr_sr_bnew("dark", scr_sr_box_r() + 20, scr_sr_box_t() + 12 + random(scr_sr_box_b() - scr_sr_box_t() - 24));
-                d17.dir = 180 + irandom_range(-12, 12);
-                d17.spd = scr_sr_spd(3);
-                d17.maxlife = 160;
-            }
-            // and spinning rings with a gap, rolling in from the right
-            if (t == 60 || t == 160 || t == 260 || t == 340)
-            {
-                scr_sr_ring(scr_sr_box_r() + 50, scr_sr_box_t() + 30 + random(scr_sr_box_b() - scr_sr_box_t() - 60), 12, irandom(359), 70, 34, 0, 3 * (((t / 100) mod 2) ? 1 : -1), -scr_sr_spd(1.8), 0);
-                scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
-            }
-            // at the end every flame bursts into a fast ring
-            if (t == dur - 80)
-            {
-                snd_play(snd_explosion);
-                with (obj_sr_b)
+                if (kind == "wall")
                 {
-                    if (kind == "dark" || kind == "ring")
+                    x = wl[side][0];
+                    y = wl[side][1];
+                    image_xscale = wl[side][2] / 4;
+                    image_yscale = wl[side][3] / 4;
+                    active = on17;
+                }
+            }
+            // a volley: Ralsei raises his hand, a line of fire flickers across, then it opens into a cone and fire
+            // stars pour out of it growing; the cone shuts, the stars brake, drift back as they heat up, and burst
+            var vstarts = [16, 236, 456];
+            for (var vi = 0; vi < 3; vi++)
+            {
+                if (t == vstarts[vi])
+                {
+                    v17n = vi;
+                    v17t = t;
+                    v17state = 0;
+                    v17lerp = 0;
+                    v17hold = 0;
+                    v17made = 0;
+                    v17bt = 0;
+                    var fulls = [60, 72, 64];
+                    v17full = fulls[vi];
+                    v17burst = (vi == 2 || (vi == 1 && global.sr_hard)) ? 1 : 0;
+                    scr_sr_pose(obj_sr_ralsei_enemy, 6, 400);
+                    var hx = scr_sr_box_r() + 110, hy = obj_growtangle.y - 20;
+                    with (obj_sr_ralsei_enemy)
                     {
-                        for (var i = 0; i < 8; i++)
+                        hx = x + 40;
+                        hy = y + 10;
+                    }
+                    over.cn_on = 1;
+                    over.cn_x = hx;
+                    over.cn_y = hy;
+                    over.cn_dir = point_direction(hx, hy, obj_growtangle.x, obj_growtangle.y);
+                    over.cn_ang = 0;
+                    over.cn_warn = 0;
+                    snd_play_pitch(snd_spellcast, 0.7);
+                    snd_play_pitch(snd_chargeshot_charge, 0.7);
+                }
+            }
+            if (v17t >= 0)
+            {
+                var vt = t - v17t;
+                if (v17state == 0)
+                {
+                    over.cn_warn = vt;
+                    if (vt >= 30)
+                    {
+                        over.cn_warn = -1;
+                        v17state = 1;
+                        snd_play_pitch(snd_rocket_long, 0.6);
+                    }
+                }
+                else if (v17state == 1)
+                {
+                    // the cone opens (fast, then settling), then holds
+                    v17lerp = min(1, v17lerp + 0.025);
+                    over.cn_ang = v17full * (1 - power(1 - v17lerp, 6));
+                    if (v17lerp >= 1)
+                        v17hold++;
+                    // a star every 4 frames: sizes and angles spread out so they cover the cone, the big slow ones
+                    // and the small fast ones mixed; a small fast one never comes straight at the soul
+                    v17bt++;
+                    if ((v17made == 0 && v17bt >= 14) || (v17made > 0 && v17bt >= scr_sr_wait(4)))
+                    {
+                        if (v17made == 0)
                         {
-                            var s = scr_sr_bnew("spark", x, y);
-                            s.dir = i * 45;
-                            s.spd = 4.5;
-                            s.acc = 0;
-                            s.maxlife = 40;
+                            v17size = random_range(0.5, 1);
+                            v17spec = random_range(-0.5, 0.5);
                         }
-                        instance_destroy();
+                        else
+                        {
+                            v17spec = ((v17spec + 1 + (sin(random(1)) * 0.3)) mod 1) - 0.5;
+                            v17size = (v17size + 0.5 + (sin(v17made) * 0.5)) mod 1;
+                        }
+                        var sdir = over.cn_dir + (v17spec * over.cn_ang);
+                        if (v17size <= 0.1 && i_ex(obj_heart))
+                        {
+                            var hd = point_direction(over.cn_x, over.cn_y, obj_heart.x + 10, obj_heart.y + 10);
+                            var off = angle_difference(sdir, hd);
+                            if (abs(off) < 20)
+                                sdir = hd + ((off < 0) ? -20 : 20) + off;
+                            sdir = over.cn_dir + clamp(angle_difference(sdir, over.cn_dir), -over.cn_ang / 2, over.cn_ang / 2);
+                        }
+                        var st = scr_sr_bnew("fstar", over.cn_x, over.cn_y);
+                        st.dir = sdir;
+                        st.spd = scr_sr_spd(lerp(10, 5, v17size));
+                        st.burst = v17burst;
+                        st.order = v17made;
+                        var ss = snd_play_pitch(snd_stardrop, 0.5);
+                        snd_volume(ss, 0.5, 0);
+                        v17made++;
+                        v17bt = 0;
+                    }
+                    if (v17hold >= 45)
+                    {
+                        // it shuts: every star still out there brakes, and they go off one after another
+                        v17state = 2;
+                        var n17 = 0;
+                        with (obj_sr_b)
+                        {
+                            if (kind == "fstar" && phase == 0)
+                            {
+                                phase = 1;
+                                ctimer = -n17;
+                                loud = ((n17 mod 2) == 0);
+                                n17++;
+                            }
+                        }
+                        snd_play_pitch(snd_explosion_firework, 0.6);
+                        scr_sr_pose(obj_sr_ralsei_enemy, 6, 12);
+                    }
+                }
+                else if (v17state == 2)
+                {
+                    v17lerp = max(0, v17lerp - 0.1);
+                    over.cn_ang = v17full * power(v17lerp, 6);
+                    if (v17lerp <= 0)
+                    {
+                        over.cn_on = 0;
+                        v17state = 3;
+                        v17t = -1;
                     }
                 }
             }
