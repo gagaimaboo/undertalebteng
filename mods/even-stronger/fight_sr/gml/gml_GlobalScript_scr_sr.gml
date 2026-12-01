@@ -421,3 +421,9 @@ function scr_sr_log(_msg)
     if (f >= 0)
         script_execute(f, _msg);
 }
+
+// the fire Gerson's shell trail uses here (his trail was stars)
+function scr_sr_firespr()
+{
+    return spr_incense_fire_bullet;
+}

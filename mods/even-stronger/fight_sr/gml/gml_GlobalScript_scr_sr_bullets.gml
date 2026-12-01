@@ -22,6 +22,8 @@ function scr_sr_g(_dir, _spd, _frames, _wait, _kind)
         }
     }
     array_push(gq, [gqt, _dir, scr_sr_spd(_spd), _frames, _kind]);
+    // when this one is over: it lands, a yellow one swings round first, a buster comes back once more
+    gend = max(gend, gqt + _frames + ((_kind == 1) ? 16 : 0) + ((_kind == 2 || _kind == 3) ? 45 : 0));
     gqt += scr_sr_wait(_wait);
 }
 
@@ -72,15 +74,11 @@ function scr_sr_gshot(_dir, _spd, _frames, _kind)
         s.testcon = -14;  // Gerson's shells take 34 frames to swing back; Susie's busters 20
         s.bouncespeardir = choose(0, 180);
     }
-    // the per-direction cue Gerson's spears make
-    switch (round(_dir) mod 360)
-    {
-        case 0: snd_play(snd_statue_left); break;
-        case 270: snd_play(snd_statue_up); break;
-        case 180: snd_play(snd_statue_right); break;
-        case 90: snd_play(snd_statue_down); break;
-        default: snd_play_pitch(snd_statue_up, 1.2);
-    }
+    // a whoosh as it's thrown (the axe a little higher from the sides, the busters with Susie's swing)
+    if (_kind == 2 || _kind == 3 || _kind == 4)
+        snd_play_pitch(snd_rudebuster_swing, 1.35 + random(0.1));
+    else
+        snd_play_pitch(snd_smallswing, ((round(_dir) mod 180) == 0) ? 1.15 : 0.95);
     return s;
 }
 
@@ -146,8 +144,19 @@ function scr_sr_spear_step()
 // obj_spearshot's Draw (replaced for Susie's shots)
 function scr_sr_spear_draw()
 {
+    // Gerson's Draw counts the block shake down; a buster can't be blocked again until it's over
+    var shx = 0, shy = 0;
+    if (shakeduration > 0)
+    {
+        shakeduration--;
+        var shl = (shakeduration == 4) ? 4 : ((shakeduration == 2) ? -4 : 0);
+        shx = lengthdir_x(shl, direction + 90);
+        shy = lengthdir_y(shl, direction + 90);
+    }
     if (x < -1000)
         return;
+    x += shx;
+    y += shy;
     var col = c_white;
     if (sr_kind <= 1)
     {
@@ -165,7 +174,8 @@ function scr_sr_spear_draw()
         if (sr_kind == 4)
             spr = spr_rudebuster_beam_red;
         var ang = (bouncespearcon == 2) ? (point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10)) : image_angle;
-        draw_sprite_ext(spr, (sr_spin / 2) mod 7, x, y, 0.8, 0.8, ang - 90, c_white, image_alpha);
+        // the beam sprite points right: point it where it's flying (at the soul)
+        draw_sprite_ext(spr, (sr_spin / 2) mod 7, x, y, 0.8, 0.8, ang, c_white, image_alpha);
     }
     if (sr_flash > 0)
     {
@@ -174,6 +184,8 @@ function scr_sr_spear_draw()
         draw_set_blend_mode(bm_normal);
         sr_flash -= 0.15;
     }
+    x -= shx;
+    y -= shy;
 }
 
 // a red/purple-soul axe, thrown from the right edge of the box the way Susie threw them in Chapter 1

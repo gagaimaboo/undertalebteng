@@ -26,4 +26,6 @@ ringat = 0;
 ringdir = 1;
 with (obj_sr_hoj)
     instance_destroy();
-instance_create(0, 0, obj_sr_hoj);
+instance_create(0, 0, obj_sr_hoj);gend = 0;
+tend = 0;
+full_timer = 999;

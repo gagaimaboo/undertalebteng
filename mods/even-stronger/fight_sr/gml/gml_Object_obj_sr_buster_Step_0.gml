@@ -7,10 +7,6 @@ if (!hit && i_ex(obj_heart) && x <= (obj_heart.x + 10))
     snd_play(snd_rudebuster_hit);
     snd_play_pitch(snd_bell, 0.7);
     scr_sr_soul(mode);
-    with (obj_growtangle)
-    {
-        x += 6;
-    }
     var sh = instance_create(0, 0, obj_shake);
     sh.shakex = 6;
     sh.shakey = 4;

@@ -110,7 +110,7 @@ function scr_sr_b_step()
             spd += acc;
             x += lengthdir_x(spd, dir);
             y += lengthdir_y(spd, dir);
-            image_angle = dir - 90;
+            image_angle = dir;
             if (life > maxlife)
                 instance_destroy();
             break;
@@ -131,7 +131,7 @@ function scr_sr_b_step()
                 snd_play_pitch(snd_bump, 1.3);
             }
             stretch = max(0, stretch - 0.12);
-            image_angle = point_direction(0, 0, vx, vy) - 90;
+            image_angle = point_direction(0, 0, vx, vy);
             if ((life mod trailgap) == 0)
             {
                 var f = scr_sr_bnew("fire", x, y);

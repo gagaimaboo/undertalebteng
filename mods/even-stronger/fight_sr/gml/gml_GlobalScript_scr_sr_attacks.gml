@@ -55,14 +55,17 @@ function scr_sr_atk_setup()
     gq = [];
     gqi = 0;
     gqt = 0;
+    gend = 0;
     g0 = 0;
+    tend = 0;
     switch (atk)
     {
         case 1:
-            dur = 330;
+            dur = 420;
             break;
         case 2:
             dur = 470;
+            tend = 130;
             scr_sr_soul(2);
             // after the green buster: the three things to learn, each one alone and slow
             g0 = 130;
@@ -214,6 +217,7 @@ function scr_sr_atk_setup()
             // all busters: red ones circle the sword and peel off one by one (circles in tick),
             // then a zig-zag of small red busters, then a buster over the whole box and an axe from behind
             dur = 560;
+            tend = 540;
             scr_sr_soul(1);
             g0 = 400;
             scr_sr_g("u", 12, 26, 9, 4);
@@ -230,32 +234,32 @@ function scr_sr_atk_setup()
         case 10:
             // red soul. Busters circle in (the carousel turns the other way each time), and Susie
             // throws busters onto the box that burst into an X
-            dur = 430;
+            dur = 480;
             boxsx = 2.2;
             boxsy = 2.2;
             scr_sr_soul(0);
             break;
         case 11:
-            dur = 450;
+            dur = 500;
             boxsx = 2.3;
             boxsy = 2.3;
             scr_sr_soul(0);
             break;
         case 12:
-            dur = 440;
-            boxsx = 2.3;
-            boxsy = 2.3;
+            // Gerson's shell, Susie's buster: it ends 80 frames after the slam (full_timer, set by the shell)
+            dur = 1200;
+            full_timer = 999;
             scr_sr_soul(0);
             break;
         case 13:
             // Ralsei: the pink fight's grid. Fires on the points, then they burst along their row and column
-            dur = 460;
+            dur = 500;
             scr_sr_soul(3);
             scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
             break;
         case 14:
             // Ralsei sings: notes ride the strings, warn before they jump, the yellow ones leave TP behind
-            dur = 500;
+            dur = 540;
             scr_sr_soul(2);
             scr_sr_pose(obj_sr_ralsei_enemy, 5, 500);
             break;
@@ -267,6 +271,32 @@ function scr_sr_atk_setup()
             scr_sr_soul(0);
             over.glow = 1;
             scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+            // Chapter 4's Titan Spawn bullets: they chase the soul and burn away in its light
+            var dm = instance_create(0, 0, obj_darkshape_manager);
+            // what Chapter 4's bullet controller would have handed it (scr_bullet_inherit)
+            dm.damage = global.monsterat[1] * 5;
+            dm.target = mytarget;
+            dm.grazepoints = 3;
+            dm.timepoints = 0;
+            dm.inv = 60;
+            with (dm)
+            {
+                sr_spawned = 0;
+                pattern_to_use = function()
+                {
+                    if (sr_spawned < 5 && timer >= 20 && ((timer - 20) mod 36) == 0)
+                    {
+                        if (sr_spawned == 0)
+                            snd_play(snd_ominous);
+                        var tdir = irandom(360);
+                        var tdist = 150 + irandom(40);
+                        scr_bullet_create(obj_growtangle.x + lengthdir_x(tdist, tdir), obj_growtangle.y + lengthdir_y(tdist, tdir), obj_darkshape);
+                        sr_spawned++;
+                    }
+                };
+            }
+            with (obj_darkshape_light_aura)
+                radius_goal = 56;
             break;
         case 16:
             dur = 620;
@@ -285,6 +315,7 @@ function scr_sr_atk_setup()
         case 18:
             // Susie's back: a barrage of red busters, then a whole circle of rude ones (in tick)
             dur = 560;
+            tend = 440;
             scr_sr_soul(1);
             with (obj_sr_hoj)
                 diagonal_enabled = 1;
@@ -324,6 +355,9 @@ function scr_sr_atk_setup()
             scr_sr_g("r", 8, 50, 30, 0);
             break;
     }
+    // a green attack lasts until its last shot has landed (obj_sr_atk ends it early once they're all gone)
+    if (g0 > 0)
+        dur = max(dur, g0 + gend + 60);
 }
 
 function scr_sr_atk_tick()
@@ -432,25 +466,46 @@ function scr_sr_atk_tick()
             }
             break;
         case 12:
-            // a buster from the corner bounces round the box and sets it on fire; fit through the gaps in the trail
-            if (t == 20 || t == 170)
+            // Susie throws her buster like Gerson kicks his shell; it bounces off the walls, and every time it
+            // flies out a side she pops up there and bats it back in (seven times), then slams it down
+            if (t == 10)
             {
-                var bnc = scr_sr_bnew("bouncer", (t == 20) ? (scr_sr_box_l() + 12) : (scr_sr_box_r() - 12), (t == 20) ? (scr_sr_box_t() + 12) : (scr_sr_box_b() - 12));
-                bnc.vx = scr_sr_spd(3.3) * ((t == 20) ? 1 : -1);
-                bnc.vy = scr_sr_spd(2.5) * ((t == 20) ? 1 : -1);
-                bnc.trailgap = 10;
-                bnc.firelife = 110;
-                bnc.maxlife = 230;
                 scr_sr_pose(obj_sr_susie_enemy, 2, 30);
-                snd_play(snd_rudebuster_swing);
+                snd_play(snd_boost);
             }
-            if (t == 330)
-                scr_sr_throw(clamp(obj_heart.x + 10, scr_sr_box_l() + 24, scr_sr_box_r() - 24), clamp(obj_heart.y + 10, scr_sr_box_t() + 24, scr_sr_box_b() - 24), "x", 1.3);
-            // the end of Susie's last attack: purple
-            if (t == dur - 70)
-                scr_sr_bigbuster_warn(make_color_rgb(213, 53, 217));
-            if (t == dur - 48)
-                scr_sr_bigbuster(2, make_color_rgb(213, 53, 217));
+            if (t == 32)
+            {
+                snd_play(snd_rudebuster_swing);
+                var sx12 = obj_sr_susie_enemy.x + 10, sy12 = obj_sr_susie_enemy.y + 40;
+                var pb = instance_create(sx12, sy12, obj_gerson_shell_pinball);
+                with (pb)
+                {
+                    scr_bullet_init();
+                    direction = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10);
+                    speed = scr_sr_spd(12);
+                    sprite_index = spr_rudebuster_beam;
+                    image_xscale = 1.1;
+                    image_yscale = 1.1;
+                    active = 1;
+                    target = other.mytarget;
+                    damage = global.monsterat[0] * 5;
+                    grazed = 0;
+                    grazepoints = 2.5;
+                    timepoints = 0;
+                    destroyonhit = false;
+                }
+            }
+            // after the slam: purple, then the turn ends
+            if (full_timer < 999)
+            {
+                full_timer--;
+                if (full_timer == 46)
+                    scr_sr_bigbuster_warn(make_color_rgb(213, 53, 217));
+                if (full_timer == 24)
+                    scr_sr_bigbuster(2, make_color_rgb(213, 53, 217));
+                if (full_timer <= 2 && global.turntimer > 1)
+                    global.turntimer = 1;
+            }
             break;
         case 13:
             // waves of fires on grid points: never two in one row or column, so there's always a safe point
@@ -509,18 +564,6 @@ function scr_sr_atk_tick()
             }
             break;
         case 15:
-            if (t == 10)
-            {
-                for (var i15 = 0; i15 < 5; i15++)
-                {
-                    var side = i15 mod 4;
-                    var sx = (side == 0) ? (scr_sr_box_l() + 14) : ((side == 1) ? (scr_sr_box_r() - 14) : (scr_sr_box_l() + 20 + random(scr_sr_box_r() - scr_sr_box_l() - 40)));
-                    var sy = (side == 2) ? (scr_sr_box_t() + 14) : ((side == 3) ? (scr_sr_box_b() - 14) : (scr_sr_box_t() + 20 + random(scr_sr_box_b() - scr_sr_box_t() - 40)));
-                    var sp = scr_sr_bnew("spawn", sx, sy);
-                    sp.spd = 0.5 + (i15 * 0.04);
-                }
-                snd_play(snd_ominous);
-            }
             // Ralsei's dark fire
             var gap15 = max(scr_sr_wait(34), scr_sr_wait(56) - floor(t / 60) * 3);
             if (t > 40 && (t mod gap15) == 0)
@@ -531,7 +574,11 @@ function scr_sr_atk_tick()
                 df.maxlife = 200;
                 scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
             }
-            if (killed >= 5 && global.turntimer > 24)
+            // done once all five are burned away
+            var dmn = noone;
+            with (obj_darkshape_manager)
+                dmn = id;
+            if (dmn != noone && dmn.sr_spawned >= 5 && !instance_exists(obj_darkshape) && global.turntimer > 24)
                 global.turntimer = 24;
             break;
         case 16:

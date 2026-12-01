@@ -25,7 +25,9 @@ if (walls > 0 && i_ex(obj_growtangle))
 }
 if (glow > 0 && i_ex(obj_heart))
 {
-    var lr = (button1_h()) ? 78 : 52;
+    var lr = 52;
+    with (obj_darkshape_light_aura)
+        lr = radius;
     draw_set_blend_mode(bm_add);
     draw_set_alpha(glow * 0.18);
     draw_set_color(make_color_rgb(255, 250, 200));

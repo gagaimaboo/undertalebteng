@@ -22,3 +22,13 @@ if (i_ex(obj_heart))
 scr_sr_nextattack();
 with (obj_sr_hoj)
     instance_destroy();
+with (obj_darkshape)
+    instance_destroy();
+with (obj_darkshape_manager)
+    instance_destroy();
+with (obj_darkshape_light_aura)
+    instance_destroy();
+with (obj_gerson_shell_pinball)
+    instance_destroy();
+with (obj_battle_marker)
+    instance_destroy();

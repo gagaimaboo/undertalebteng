@@ -42,11 +42,6 @@ keep scr_oflash
 keep scr_shakeobj
 keep scr_heartcolor
 keep scr_bullet_init
-# the cue each direction makes (scr_spearshot isn't copied, the fight queues its own shots)
-sound snd_statue_left
-sound snd_statue_up
-sound snd_statue_right
-sound snd_statue_down
 # the shield is Kris's sword here, not Susie's axe (art/sr_kris_sword.png, same 64x64 layout, 3 frames)
 rename spr_spearblocker scr_sr_sword()
 # fire: Ralsei's (the incense fireball and its burst), small flames for sparks, the Titan Spawn for attack 15
@@ -57,3 +52,16 @@ sprite spr_bullet_ghostfire
 sprite spr_titan_spawn_idle
 # the shield asks Gerson's enemy object two things (diagonals on, transform sound played): a stand-in answers
 rename obj_hammer_of_justice_enemy obj_sr_hoj
+# attack 15: the Titan Spawns' own bullets (darkshapes) and the light around the soul that burns them away
+object obj_darkshape_manager
+allow obj_darkshape
+allow obj_redshape
+# attack 12: Gerson's red-soul shell (the pinball) and everything it does, batted around by Susie instead of Gerson
+object obj_gerson_shell_pinball
+allow obj_gerson_shell_pinball
+allow obj_battle_marker
+rename obj_gerson_shell_kick_controller obj_sr_atk
+rename obj_gerson_teleport_generic obj_sr_susiepop
+rename spr_gerson_swing spr_susieb_attack
+rename spr_gerson_swing_down_new spr_susieb_attack
+rename spr_thrash_star scr_sr_firespr()

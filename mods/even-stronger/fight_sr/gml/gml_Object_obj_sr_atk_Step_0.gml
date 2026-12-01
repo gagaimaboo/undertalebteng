@@ -28,6 +28,9 @@ if (gq != undefined && array_length(gq) > 0 && g0 > 0 && t >= g0)
     scr_sr_grun(g0);
 if (warn > 0)
     warn--;
+// green: once the queue is out and every shot is blocked or landed, the turn ends (like Gerson's)
+if (g0 > 0 && t > tend && t > g0 && gqi >= array_length(gq) && !instance_exists(obj_spearshot) && global.turntimer > 15)
+    global.turntimer = 15;
 // Burnt (Ralsei's fire): a little HP drains away after the hit, like KARMA
 if (global.sr_burnt > 0 && (t mod 4) == 0)
 {
