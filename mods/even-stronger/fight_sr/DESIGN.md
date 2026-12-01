@@ -101,9 +101,10 @@ Ralsei can be killed and the ending cutscene plays (my own take).
   untouchable while Susie stands. Ralsei at 0 HP -> 18 -> 19; after the ult his next 0 HP is death:
   the ending (Ch2's own obj_deathanim, like every kill in Even Stronger).
 - Attack 17: the Roaring Knight's star attack done with fire, own code (art/sr_f*.png, own pixel art): Ralsei
-  raises his hand, a line of fire flickers across, it opens into a cone of fire and fire stars pour out growing;
-  the cone shuts, the stars brake, drift back while they heat up, and burst. What they burst into is Ralsei's own:
-  5 embers thrown up like firework sparks that fall in arcs (the arcs show dotted while the star heats up) and
+  raises his hand, a line of fire flickers across, it opens into a cone of fire and fire stars pour out growing,
+  spinning and weaving like flames; the cone shuts, the stars brake and float up like heat while they heat up, and
+  burst three at a time from the farthest back toward Ralsei. What they burst into is Ralsei's own:
+  4 embers thrown up like firework sparks that fall in arcs (the arcs show dotted while the star heats up) and
   fizzle on the floor; or (volley 3, and 2 on hard) a pinwheel of 3 flames that spins where the star was, then
   flings them off along the spin, each flashing the way it'll go just before.
   Burning walls: own flame tiles; the burn strips follow the box and only reach 3px past where the soul's

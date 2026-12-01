@@ -93,6 +93,11 @@ function scr_sr_bnew(_kind, _x, _y)
             b.burst = 0;
             b.flash3 = 0;
             b.eplan = -1;
+            b.bx = _x;
+            b.by = _y;
+            b.rot = random(360);
+            b.spin = choose(-1, 1) * (3 + random(3));
+            b.rise = 0;
             b.image_xscale = 0.25;
             b.image_yscale = 0.25;
             break;
@@ -436,17 +441,21 @@ function scr_sr_b_step()
             // 0: out of the beam, flying straight and growing
             if (phase == 0)
             {
+                // out of the beam spinning, weaving side to side like a flame (wider as it grows)
                 sc += grow;
-                x += lengthdir_x(spd, dir);
-                y += lengthdir_y(spd, dir);
+                bx += lengthdir_x(spd, dir);
+                by += lengthdir_y(spd, dir);
+                var wv = sin((life * 0.22) + seed) * min(12, 4 + (30 * sc));
+                x = bx + lengthdir_x(wv, dir + 90);
+                y = by + lengthdir_y(wv, dir + 90);
+                rot += spin;
                 if (x < (camerax() - 60) || y < (cameray() - 60) || y > (cameray() + 540))
                 {
                     instance_destroy();
                     exit;
                 }
             }
-            // 1: the beam shut: brake hard, then drift back the way it came while it heats up (ctimer starts
-            // below 0 so they go off one after another)
+            // 1: the beam shut (ctimer starts below 0: they go off three at a time, the farthest first)
             else if (phase == 1)
             {
                 // where its embers will go (the arcs show while it heats up)
@@ -454,21 +463,29 @@ function scr_sr_b_step()
                 {
                     eplan = [];
                     var m = 0.8 + (sc * 0.5);
-                    for (var ei = 0; ei < 5; ei++)
+                    for (var ei = 0; ei < 4; ei++)
                     {
-                        var eang = 90 + ((ei - 2) * 30) + random_range(-6, 6);
+                        var eang = 90 + ((ei - 1.5) * 34) + random_range(-6, 6);
                         var esp2 = (((ei mod 2) == 0) ? 4.4 : 2.9) * m;
                         array_push(eplan, [lengthdir_x(esp2, eang), lengthdir_y(esp2, eang)]);
                     }
                     pina = random(360);
                     pinw = ((order mod 2) == 0) ? 9 : -9;
                 }
+                // it brakes, then floats up like heat rising, swaying, spinning faster as it heats
                 if (spd > 0)
-                    spd = max(0, spd - 0.5);
+                {
+                    spd = max(0, spd - 0.6);
+                    x += lengthdir_x(spd, dir);
+                    y += lengthdir_y(spd, dir);
+                }
                 else
-                    vb += 0.1;
-                x += lengthdir_x(spd - vb, dir);
-                y += lengthdir_y(spd - vb, dir);
+                {
+                    rise = max(-1.1, rise - 0.05);
+                    y += rise;
+                    x += sin((life + seed) * 0.15) * 0.6;
+                }
+                rot += spin * (1 + (max(0, ctimer) / 15));
                 ctimer++;
                 if (ctimer >= 40)
                 {
@@ -791,13 +808,14 @@ function scr_sr_b_draw()
                     var ba = clamp((ctimer / 30) - ((sin(ctimer * 3) + 1) * 0.25), 0, 1);
                     scr_sr_fwarn(x, y, ba, burst, eplan, pina + (life * pinw), pinw);
                 }
+                fsc *= 1 + (0.08 * sin(life * 0.8) * heat);
                 draw_set_blend_mode(bm_add);
-                draw_sprite_ext(fsp, 1, x, y, fsc * 1.08, fsc * 1.08, 0, merge_color(c_orange, c_red, heat), ((sin(life * 0.5) + 1) * 0.2) + (heat * 0.3));
+                draw_sprite_ext(fsp, 1, x, y, fsc * 1.08, fsc * 1.08, rot, merge_color(c_orange, c_red, heat), ((sin(life * 0.5) + 1) * 0.2) + (heat * 0.3));
                 draw_set_blend_mode(bm_normal);
-                draw_sprite_ext(fsp, ((life div 3) mod 2) * 3, x, y, fsc, fsc, 0, merge_color(c_gray, c_white, (phase == 0) ? 1 : (0.55 + (0.45 * heat))), 1);
+                draw_sprite_ext(fsp, ((life div 3) mod 2) * 3, x, y, fsc, fsc, rot, merge_color(c_gray, c_white, (phase == 0) ? 1 : (0.55 + (0.45 * heat))), 1);
             }
             else
-                draw_sprite_ext(fsp, 2, x, y, fsc, fsc, 0, c_white, 1);
+                draw_sprite_ext(fsp, 2, x, y, fsc, fsc, rot, c_white, 1);
             break;
         case "fember":
             var esp = scr_sr_art("sr_fshard", 2, 8, 4);
@@ -1036,7 +1054,7 @@ function scr_sr_fwarn(_x, _y, _a, _burst, _plan, _ang, _w)
     draw_set_color(c_white);
 }
 
-// a fire star bursts: _burst 0 = five embers thrown up like firework sparks (the arcs it showed); 1 = a pinwheel
+// a fire star bursts: _burst 0 = four embers thrown up like firework sparks (the arcs it showed); 1 = a pinwheel
 // of three flames that spins where it burst, then flings them off along the spin
 function scr_sr_fburst(_x, _y, _burst)
 {

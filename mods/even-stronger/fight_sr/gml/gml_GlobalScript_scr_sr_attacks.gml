@@ -816,17 +816,37 @@ function scr_sr_atk_tick()
                     }
                     if (v17hold >= 45)
                     {
-                        // it shuts: every star still out there brakes, and they go off one after another
+                        // it shuts: every star still out there brakes; they go off three at a time, the farthest from
+                        // Ralsei first, working back toward him
                         v17state = 2;
-                        var n17 = 0;
+                        var ox17 = over.cn_x, oy17 = over.cn_y;
                         with (obj_sr_b)
                         {
                             if (kind == "fstar" && phase == 0)
                             {
                                 phase = 1;
-                                ctimer = -n17;
-                                loud = ((n17 mod 2) == 0);
-                                n17++;
+                                ctimer = 1;
+                            }
+                        }
+                        with (obj_sr_b)
+                        {
+                            if (kind == "fstar" && phase == 1 && ctimer == 1)
+                            {
+                                var me17 = point_distance(x, y, ox17, oy17), rank17 = 0;
+                                with (obj_sr_b)
+                                {
+                                    if (kind == "fstar" && phase == 1 && ctimer == 1 && point_distance(x, y, ox17, oy17) > me17)
+                                        rank17++;
+                                }
+                                rnk = rank17;
+                            }
+                        }
+                        with (obj_sr_b)
+                        {
+                            if (kind == "fstar" && phase == 1 && ctimer == 1)
+                            {
+                                ctimer = -(rnk div 3) * 6;
+                                loud = ((rnk mod 3) == 0);
                             }
                         }
                         snd_play_pitch(snd_explosion_firework, 0.6);
