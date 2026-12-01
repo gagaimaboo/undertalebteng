@@ -227,21 +227,29 @@ function scr_sr_wait(_v)
 // the battle box, in room coordinates
 function scr_sr_box_l()
 {
+    if (!i_ex(obj_growtangle))
+        return camerax() + 245;
     return obj_growtangle.x - (obj_growtangle.sprite_width / 2);
 }
 
 function scr_sr_box_r()
 {
+    if (!i_ex(obj_growtangle))
+        return camerax() + 395;
     return obj_growtangle.x + (obj_growtangle.sprite_width / 2);
 }
 
 function scr_sr_box_t()
 {
+    if (!i_ex(obj_growtangle))
+        return cameray() + 95;
     return obj_growtangle.y - (obj_growtangle.sprite_height / 2);
 }
 
 function scr_sr_box_b()
 {
+    if (!i_ex(obj_growtangle))
+        return cameray() + 245;
     return obj_growtangle.y + (obj_growtangle.sprite_height / 2);
 }
 
@@ -249,6 +257,16 @@ function scr_sr_box_b()
 function scr_sr_soul(_mode)
 {
     var prev = global.sr_soul;
+    // staying green: keep the sword where it is (a buster that doesn't change the soul just flashes it)
+    if (prev == _mode && _mode == 1 && i_ex(obj_spearblocker))
+    {
+        if (i_ex(obj_heart))
+        {
+            var f0 = instance_create(obj_heart.x + 10, obj_heart.y + 10, obj_sr_soulflash);
+            f0.col = c_white;
+        }
+        exit;
+    }
     global.sr_soul = _mode;
     with (obj_spearblocker)
         instance_destroy();

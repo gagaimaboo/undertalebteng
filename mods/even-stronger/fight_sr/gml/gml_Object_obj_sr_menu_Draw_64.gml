@@ -12,7 +12,7 @@ draw_set_halign(fa_center);
 draw_text(cx, 126, "SUSIE & RALSEI");
 draw_set_font(fnt_main);
 draw_set_color(c_gray);
-draw_text(cx, 166, "Even Stronger - fight test build");
+draw_text(cx, 166, (variable_global_exists("sr_won") && global.sr_won) ? "THE END.   (again?)" : "Even Stronger - fight test build");
 var rows = ["Start at:  < " + string(global.sr_start) + ". " + names[global.sr_start - 1] + " >", "Route:  < " + (global.sr_hard ? "Who do you think you are." : "Normal") + " >", "START"];
 for (var i = 0; i < 3; i++)
 {

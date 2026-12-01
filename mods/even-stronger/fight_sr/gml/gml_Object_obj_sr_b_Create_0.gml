@@ -1,0 +1,17 @@
+depth = -22;
+scr_bullet_init();
+image_speed = 0;
+destroyonhit = 0;
+grazepoints = 3;
+timepoints = 0;
+kind = "";
+life = 0;
+maxlife = 300;
+cx = x; cy = y; r = 0; a = 0; w = 0; dr = 0;
+x0 = x; y0 = y; tx = x; ty = y; tt = 30; h = 40; sub = "x"; sc = 1;
+dir = 0; spd = 0; acc = 0; vx = 0; vy = 0; stretch = 0; trailgap = 6; firelife = 60;
+turn = 0; cvx = 0; cvy = 0;
+lane = 1; tolane = 1; jumpat = -1; jumped = 0; ly = y; trail = 0;
+seed = irandom(100); light = 0; fuse = 40; big = 0; burn = 0;
+clip = 0;
+outfade = 1;

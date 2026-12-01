@@ -1,3 +1,4 @@
+depth = -1000;
 // the test build's menu: which attack to start from, which route, then the fight
 timer = 0;
 sel = 0;

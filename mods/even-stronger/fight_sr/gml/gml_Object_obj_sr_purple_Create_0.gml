@@ -1,3 +1,4 @@
+depth = -5;
 // the purple soul: the heart rides strings (Muffet's, and Chapter 5's)
 //   grid 0 = three horizontal lanes, move freely left/right
 //   grid 1 = the pink fight's grid: 4x4 points, step between them

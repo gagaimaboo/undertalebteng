@@ -3,7 +3,7 @@ var spr = (col == c_red) ? spr_rudebuster_beam_red : spr_rudebuster_beam;
 // trail
 for (var i = 3; i >= 1; i--)
     draw_sprite_ext(spr, img, x + (i * spd * 0.9), y, -scale, scale, 0, c_white, fade * (0.25 / i));
-if (col == c_red)
+if (col == c_red || col == -1)
     draw_sprite_ext(spr, img, x, y, -scale, scale, 0, c_white, fade);
 else
 {

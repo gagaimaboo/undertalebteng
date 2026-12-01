@@ -1,0 +1,458 @@
+// Susie & Ralsei: obj_sr_b, every red/purple-soul bullet that isn't a plain axe. kind picks the behaviour.
+//   "orbit"   rude buster circling a point (cx, cy) at radius r, angle a, turning w deg/frame, r changing by dr
+//   "throw"   a buster Susie throws onto the box: arcs to (tx, ty), then bursts (sub: "x", "corner3")
+//   "spark"   a small flame flying out (dir, spd, acc); burn = gives Burnt
+//   "line"    a big rude buster flying straight (dir, spd)
+//   "bouncer" a buster bouncing off the box walls, stretching on each bounce, leaving fire behind
+//   "fire"    a flame that stays where it is for a while
+//   "dark"    Ralsei's dark fire (the Roaring Knight's), flying (dir, spd), turn = homing per frame
+//   "ring"    one flame of a ring: centre (cx, cy) moving (cvx, cvy), radius r growing by dr, turning w
+//   "note"    Ralsei's song: rides a purple lane, sometimes jumps to another (warned first), trail = drops TP
+//   "pellet"  yellow TP pellet: touch it for 3% TP
+//   "spawn"   a little Titan Spawn: drifts at the soul, burns away in its light
+//   "gridfire" a fire set on a point of the purple grid: it ignites, then bursts along its row and column
+//   "wall"    an invisible strip along a burning wall (attack 17)
+
+function scr_sr_bnew(_kind, _x, _y)
+{
+    var b = instance_create(_x, _y, obj_sr_b);
+    b.kind = _kind;
+    b.target = (variable_instance_exists(id, "mytarget")) ? mytarget : 0;
+    b.damage = global.monsterat[(global.sr_phase == 1) ? 1 : 0] * 5;
+    switch (_kind)
+    {
+        case "orbit":
+        case "line":
+        case "bouncer":
+            b.sprite_index = spr_rudebuster_beam;
+            b.image_xscale = 0.6;
+            b.image_yscale = 0.6;
+            break;
+        case "throw":
+            b.sprite_index = spr_rudebuster_beam;
+            b.active = 0;
+            break;
+        case "spark":
+            b.sprite_index = spr_toriel_flame;
+            break;
+        case "fire":
+        case "gridfire":
+            b.sprite_index = spr_incense_fire_bullet;
+            b.image_xscale = 0.8;
+            b.image_yscale = 0.8;
+            break;
+        case "dark":
+        case "ring":
+            b.sprite_index = spr_roaring_fire2;
+            b.image_xscale = 0.32;
+            b.image_yscale = 0.32;
+            break;
+        case "note":
+            b.sprite_index = spr_note;
+            b.image_xscale = 1.4;
+            b.image_yscale = 1.4;
+            break;
+        case "pellet":
+            b.sprite_index = spr_toriel_flame;
+            b.active = 0;
+            break;
+        case "spawn":
+            b.sprite_index = spr_titan_spawn_idle;
+            b.image_xscale = 0.5;
+            b.image_yscale = 0.5;
+            break;
+        case "wall":
+            b.sprite_index = spr_pixel_white;
+            b.visible = 0;
+            break;
+    }
+    return b;
+}
+
+function scr_sr_b_step()
+{
+    life++;
+    switch (kind)
+    {
+        case "orbit":
+            a += w;
+            r += dr;
+            x = cx + lengthdir_x(r, a);
+            y = cy + lengthdir_y(r, a);
+            image_angle = a + ((w > 0) ? 90 : -90);
+            if (r < 4 || life > maxlife)
+                instance_destroy();
+            break;
+        case "throw":
+            var k = min(1, life / tt);
+            x = lerp(x0, tx, k);
+            y = lerp(y0, ty, k) - (sin(k * pi) * h);
+            image_angle += 24;
+            if (k >= 1)
+            {
+                scr_sr_burst(sub, tx, ty, sc);
+                instance_destroy();
+            }
+            break;
+        case "spark":
+            spd += acc;
+            x += lengthdir_x(spd, dir);
+            y += lengthdir_y(spd, dir);
+            image_angle = dir - 90;
+            if (life > maxlife)
+            {
+                image_alpha -= 0.1;
+                if (image_alpha <= 0)
+                    instance_destroy();
+            }
+            break;
+        case "line":
+            spd += acc;
+            x += lengthdir_x(spd, dir);
+            y += lengthdir_y(spd, dir);
+            image_angle = dir - 90;
+            if (life > maxlife)
+                instance_destroy();
+            break;
+        case "bouncer":
+            x += vx;
+            y += vy;
+            var l = scr_sr_box_l() + 8, rr = scr_sr_box_r() - 8, t = scr_sr_box_t() + 8, bb = scr_sr_box_b() - 8;
+            if ((x < l && vx < 0) || (x > rr && vx > 0))
+            {
+                vx = -vx;
+                stretch = 1;
+                snd_play_pitch(snd_bump, 1.3);
+            }
+            if ((y < t && vy < 0) || (y > bb && vy > 0))
+            {
+                vy = -vy;
+                stretch = 1;
+                snd_play_pitch(snd_bump, 1.3);
+            }
+            stretch = max(0, stretch - 0.12);
+            image_angle = point_direction(0, 0, vx, vy) - 90;
+            if ((life mod trailgap) == 0)
+            {
+                var f = scr_sr_bnew("fire", x, y);
+                f.maxlife = firelife;
+                f.image_xscale = 0.6;
+                f.image_yscale = 0.6;
+            }
+            if (life > maxlife)
+            {
+                image_alpha -= 0.1;
+                active = 0;
+                if (image_alpha <= 0)
+                    instance_destroy();
+            }
+            break;
+        case "fire":
+            image_alpha = min(1, life / 8);
+            active = (life > 6);
+            if (life > maxlife)
+            {
+                active = 0;
+                image_alpha = 1 - ((life - maxlife) / 12);
+                if (image_alpha <= 0)
+                    instance_destroy();
+            }
+            break;
+        case "dark":
+            if (turn != 0 && i_ex(obj_heart))
+            {
+                var want = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10);
+                dir += clamp(angle_difference(want, dir), -turn, turn);
+            }
+            x += lengthdir_x(spd, dir);
+            y += lengthdir_y(spd, dir);
+            if (life > maxlife)
+                instance_destroy();
+            break;
+        case "ring":
+            cx += cvx;
+            cy += cvy;
+            r += dr;
+            a += w;
+            x = cx + lengthdir_x(r, a);
+            y = cy + lengthdir_y(r, a);
+            if (life > maxlife)
+                instance_destroy();
+            break;
+        case "note":
+            x -= spd;
+            if (jumpat > 0 && x <= jumpat && jumped == 0)
+            {
+                jumped = 1;
+                lane = tolane;
+                snd_play_pitch(snd_bell, 1.4 + (lane * 0.2));
+            }
+            ly = lerp(ly, scr_sr_laney(lane), 0.35);
+            y = ly;
+            if (trail && (life mod 9) == 0)
+            {
+                var p = scr_sr_bnew("pellet", x + 8, y);
+                p.maxlife = 120;
+            }
+            if (x < (scr_sr_box_l() - 30))
+                instance_destroy();
+            break;
+        case "pellet":
+            if (i_ex(obj_heart) && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) < 12)
+            {
+                global.tension = min(global.maxtension, global.tension + 7.5);
+                snd_play_pitch(snd_bell_bounce_short, 1.8);
+                instance_destroy();
+                exit;
+            }
+            if (life > maxlife)
+                instance_destroy();
+            break;
+        case "spawn":
+            if (i_ex(obj_heart))
+            {
+                var hx = obj_heart.x + 10, hy = obj_heart.y + 10;
+                var d = point_direction(x, y, hx, hy);
+                x += lengthdir_x(spd, d) + (sin((life + seed) / 12) * 0.6);
+                y += lengthdir_y(spd, d) + (cos((life + seed) / 15) * 0.6);
+                var lr = (button1_h()) ? 78 : 52;
+                if (point_distance(x, y, hx, hy) < lr)
+                {
+                    light += (button1_h()) ? 0.03 : 0.018;
+                    if ((life mod 6) == 0)
+                        snd_play_pitch(snd_spell_cure_slight_smaller, 1.6 + light);
+                }
+                else
+                    light = max(0, light - 0.004);
+            }
+            if (light >= 1)
+            {
+                snd_play(snd_great_shine);
+                for (var i = 0; i < 6; i++)
+                {
+                    var s2 = scr_sr_bnew("spark", x, y);
+                    s2.dir = i * 60;
+                    s2.spd = 3;
+                    s2.acc = 0;
+                    s2.maxlife = 10;
+                    s2.active = 0;
+                    s2.image_blend = c_white;
+                }
+                with (obj_sr_atk)
+                    killed++;
+                instance_destroy();
+            }
+            break;
+        case "gridfire":
+            // a fuse, then it bursts along its row and column of the grid
+            image_alpha = (life < fuse) ? (0.4 + (0.3 * sin(life / 2))) : 1;
+            active = 0;
+            if (life == fuse)
+            {
+                snd_play(snd_explosion_mmx);
+                var l2 = scr_sr_box_l(), r2 = scr_sr_box_r(), t2 = scr_sr_box_t(), b2 = scr_sr_box_b();
+                var step = (r2 - l2) / 4;
+                for (var i = 0; i < 4; i++)
+                {
+                    var s3 = scr_sr_bnew("spark", x, y);
+                    s3.dir = i * 90;
+                    s3.spd = 1.5;
+                    s3.acc = 0.35;
+                    s3.maxlife = 40;
+                    s3.burn = 1;
+                    s3.clip = 1;
+                    s3.image_xscale = 1.4;
+                    s3.image_yscale = 1.4;
+                    if (big)
+                    {
+                        var s4 = scr_sr_bnew("spark", x, y);
+                        s4.dir = 45 + (i * 90);
+                        s4.spd = 1.2;
+                        s4.acc = 0.25;
+                        s4.maxlife = 36;
+                        s4.burn = 1;
+                        s4.clip = 1;
+                    }
+                }
+                var e = scr_sr_bnew("fire", x, y);
+                e.sprite_index = spr_incense_fire_explosion1;
+                e.image_speed = 0.5;
+                e.active = 0;
+                e.maxlife = 10;
+                e.image_xscale = 1.3;
+                e.image_yscale = 1.3;
+                instance_destroy();
+            }
+            break;
+    }
+    if (variable_instance_exists(id, "burn") && burn && active && i_ex(obj_heart) && global.inv <= 0 && place_meeting(x, y, obj_heart))
+        global.sr_burnt += 14;
+    // outside the box things fade away (clip = gone as soon as they leave it)
+    if (i_ex(obj_growtangle) && (kind == "spark" || kind == "ring" || kind == "dark" || kind == "orbit" || kind == "line"))
+    {
+        var out = max(scr_sr_box_l() - x, x - scr_sr_box_r(), scr_sr_box_t() - y, y - scr_sr_box_b());
+        if (clip && out > 4)
+        {
+            instance_destroy();
+            exit;
+        }
+        outfade = clamp(1 - ((out - 10) / 40), 0, 1);
+        if (out > 90 && life > 30)
+            instance_destroy();
+    }
+}
+
+function scr_sr_b_draw()
+{
+    var img = life / 3;
+    var ia = image_alpha;
+    image_alpha *= outfade;
+    switch (kind)
+    {
+        case "orbit":
+        case "line":
+            draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, image_xscale, image_yscale, image_angle, c_white, image_alpha);
+            break;
+        case "throw":
+            // shadow on the landing spot
+            draw_set_alpha(0.25 + (0.25 * (life / tt)));
+            draw_set_color(c_red);
+            draw_ellipse(tx - 14, ty - 6, tx + 14, ty + 6, false);
+            draw_set_alpha(1);
+            draw_set_color(c_white);
+            draw_sprite_ext(spr_rudebuster_beam_red, (life / 2) mod 7, x, y, sc * 0.5, sc * 0.5, image_angle, c_white, 1);
+            break;
+        case "bouncer":
+            var sx = image_xscale * (1 + (stretch * 0.6)), sy = image_yscale * (1 - (stretch * 0.35));
+            draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, sx, sy, image_angle, c_white, image_alpha);
+            break;
+        case "spark":
+            draw_sprite_ext(sprite_index, img, x, y, image_xscale, image_yscale, image_angle, (variable_instance_exists(id, "burn") && burn) ? c_orange : image_blend, image_alpha);
+            break;
+        case "dark":
+        case "ring":
+            draw_sprite_ext(spr_roaring_fire2, img, x, y, image_xscale, image_yscale, 0, c_white, image_alpha);
+            break;
+        case "note":
+            draw_sprite_ext(spr_note, 0, x, y, image_xscale, image_yscale, 0, trail ? c_yellow : c_white, 1);
+            // the warning: a ghost of the note on the lane it's about to jump to
+            if (jumpat > 0 && jumped == 0 && (x - jumpat) < (spd * 22))
+            {
+                var al = 0.25 + (0.25 * sin(life / 2));
+                draw_sprite_ext(spr_note, 0, x, scr_sr_laney(tolane), image_xscale, image_yscale, 0, c_white, al);
+                draw_set_alpha(al);
+                draw_line_width(x, y, x, scr_sr_laney(tolane), 2);
+                draw_set_alpha(1);
+            }
+            break;
+        case "pellet":
+            draw_sprite_ext(spr_toriel_flame, 0, x, y, 0.6, 0.6, life * 6, c_yellow, min(1, (maxlife - life) / 20));
+            break;
+        case "spawn":
+            // they're black on black: an outline, like Chapter 4 gives them
+            d3d_set_fog(true, c_white, 0, 0);
+            for (var oi = 0; oi < 4; oi++)
+                draw_sprite_ext(spr_titan_spawn_idle, life / 6, x + lengthdir_x(2, oi * 90), y + lengthdir_y(2, oi * 90), image_xscale, image_yscale, 0, c_white, 0.9);
+            d3d_set_fog(false, c_black, 0, 0);
+            draw_sprite_ext(spr_titan_spawn_idle, life / 6, x, y, image_xscale, image_yscale, 0, c_white, 1);
+            if (light > 0)
+            {
+                draw_set_blend_mode(bm_add);
+                draw_sprite_ext(spr_titan_spawn_idle, life / 6, x, y, image_xscale, image_yscale, 0, c_white, light);
+                draw_set_blend_mode(bm_normal);
+            }
+            break;
+        case "gridfire":
+            draw_sprite_ext(spr_incense_fire_bullet, img, x, y, image_xscale, image_yscale, 0, c_white, image_alpha);
+            break;
+        case "wall":
+            break;
+        default:
+            draw_sprite_ext(sprite_index, img, x, y, image_xscale, image_yscale, image_angle, image_blend, image_alpha);
+    }
+    image_alpha = ia;
+}
+
+// a thrown buster lands: "x" = four streams of flame in an X, "corner3" = three big busters side by side
+function scr_sr_burst(_sub, _x, _y, _sc)
+{
+    snd_play(snd_rudebuster_hit);
+    var e = scr_sr_bnew("fire", _x, _y);
+    e.sprite_index = spr_incense_fire_explosion1;
+    e.image_speed = 0.5;
+    e.active = 0;
+    e.maxlife = 10;
+    e.image_xscale = _sc;
+    e.image_yscale = _sc;
+    if (_sub == "x")
+    {
+        for (var i = 0; i < 4; i++)
+        {
+            for (var j = 0; j < 3; j++)
+            {
+                var s = scr_sr_bnew("spark", _x, _y);
+                s.dir = 45 + (i * 90);
+                s.spd = 1 + (j * 1.1);
+                s.acc = 0.08;
+                s.maxlife = 50;
+                s.image_xscale = 0.8 * _sc;
+                s.image_yscale = 0.8 * _sc;
+            }
+        }
+    }
+    if (_sub == "corner3")
+    {
+        // three busters side by side heading across the box, a gap a soul fits through between each
+        var d = point_direction(_x, _y, obj_growtangle.x, obj_growtangle.y);
+        for (var i = -1; i <= 1; i++)
+        {
+            var b = scr_sr_bnew("line", _x + lengthdir_x(30 * i, d + 90), _y + lengthdir_y(30 * i, d + 90));
+            b.dir = d;
+            b.spd = 1;
+            b.acc = 0.18;
+            b.maxlife = 80;
+            b.image_xscale = 0.5;
+            b.image_yscale = 0.5;
+        }
+    }
+}
+
+// Susie throws a buster onto the box
+function scr_sr_throw(_tx, _ty, _sub, _sc)
+{
+    var b = scr_sr_bnew("throw", camerax() + 470, cameray() + 90);
+    b.x0 = b.x;
+    b.y0 = b.y;
+    b.tx = _tx;
+    b.ty = _ty;
+    b.tt = scr_sr_wait(30);
+    b.h = 60;
+    b.sub = _sub;
+    b.sc = _sc;
+    scr_sr_pose(obj_sr_susie_enemy, 1, 18);
+    snd_play(snd_rudebuster_swing);
+    return b;
+}
+
+// a ring of flames around (cx, cy) with a gap of gapsize degrees at angle gapat
+function scr_sr_ring(_cx, _cy, _n, _gapat, _gapsize, _r0, _dr, _w, _cvx, _cvy)
+{
+    for (var i = 0; i < _n; i++)
+    {
+        var a = (360 / _n) * i;
+        if (abs(angle_difference(a, _gapat)) < (_gapsize / 2))
+            continue;
+        var f = scr_sr_bnew("ring", _cx, _cy);
+        f.cx = _cx;
+        f.cy = _cy;
+        f.cvx = _cvx;
+        f.cvy = _cvy;
+        f.a = a;
+        f.r = _r0;
+        f.dr = scr_sr_spd(_dr);
+        f.w = _w;
+        f.maxlife = 220;
+        f.x = _cx + lengthdir_x(_r0, a);
+        f.y = _cy + lengthdir_y(_r0, a);
+    }
+}

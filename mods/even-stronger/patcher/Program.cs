@@ -178,6 +178,20 @@ static class Program
             Console.WriteLine("Found an earlier backup, patching from that clean copy.");
             source = backup;
         }
+        else
+        {
+            // the other build's clean backup (Even Stronger <-> the fight test) is just as clean
+            foreach (var other in new[] { "data.win.even_stronger_backup", "data.win.sr_fight_backup" })
+            {
+                string op = Path.Combine(chDir, other);
+                if (other != BackupName && File.Exists(op))
+                {
+                    Console.WriteLine("Found a clean copy (" + other + "), patching from that.");
+                    source = op;
+                    break;
+                }
+            }
+        }
         Console.WriteLine("Reading the game...");
         var data = Load(source);
         if (data.Code.ByName("gml_Object_obj_ch2_scene9_Step_0") == null)
@@ -197,6 +211,11 @@ static class Program
         {
             File.Copy(dataPath, backup, false);
             Console.WriteLine("Backed up the original to " + BackupName);
+        }
+        else if (outFile == null && source != backup && !File.Exists(backup))
+        {
+            File.Copy(source, backup, false);   // so --restore works for this build too
+            Console.WriteLine("Kept a clean copy as " + BackupName);
         }
 
         ApplyMod(data);

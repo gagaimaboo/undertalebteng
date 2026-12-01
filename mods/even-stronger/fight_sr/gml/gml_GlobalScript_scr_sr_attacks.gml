@@ -125,6 +125,195 @@ function scr_sr_atk_setup()
             scr_sr_g("u", 16, 222, 0, 0);
             scr_sr_g("d", 16, 226, 0, 0);
             break;
+        case 5:
+            // the rude buster: alone first, so you can watch it swing round after you block it
+            dur = 360;
+            scr_sr_soul(1);
+            g0 = 20;
+            scr_sr_g("r", 7, 45, 80, 2);
+            scr_sr_g("u", 7, 45, 80, 2);
+            scr_sr_g("l", 10, 40, 14, 0);
+            scr_sr_g("d", 7, 45, 75, 2);
+            // axes on the beat, busters off it
+            scr_sr_g("u", 10, 40, 14, 0);
+            scr_sr_g("r", 10, 40, 14, 0);
+            scr_sr_g("l", 8, 45, 28, 2);
+            scr_sr_g("d", 10, 40, 14, 0);
+            scr_sr_g("u", 10, 40, 42, 2);
+            scr_sr_g("r", 16, 30, 4, 0);
+            scr_sr_g("r", 16, 30, 4, 0);
+            scr_sr_g("r", 16, 30, 0, 0);
+            break;
+        case 6:
+            // yellow axes: they fly past the sword and come back from behind
+            dur = 380;
+            scr_sr_soul(1);
+            g0 = 20;
+            scr_sr_g("u", 5, 60, 85, 1);
+            scr_sr_g("r", 5, 60, 85, 1);
+            scr_sr_g("u", 9, 40, 10, 0);
+            scr_sr_g("u", 6, 60, 70, 1);
+            // the yellow one from the left ends up on the right, right as a white one gets there too
+            scr_sr_g("l", 8, 50, 0, 1);
+            scr_sr_g("r", 8, 68, 60, 0);
+            scr_sr_g("u", 8, 44, 14, 1);
+            scr_sr_g("r", 8, 44, 14, 1);
+            scr_sr_g("d", 8, 44, 14, 1);
+            scr_sr_g("l", 8, 44, 40, 1);
+            scr_sr_g("d", 16, 30, 0, 0);
+            break;
+        case 7:
+            dur = 380;
+            scr_sr_soul(1);
+            g0 = 20;
+            scr_sr_g("u", 7, 45, 30, 2);
+            scr_sr_g("l", 6, 55, 40, 1);
+            scr_sr_g("d", 7, 45, 24, 2);
+            scr_sr_g("r", 10, 40, 12, 0);
+            scr_sr_g("r", 7, 50, 40, 1);
+            scr_sr_g("l", 8, 40, 26, 2);
+            scr_sr_g("u", 8, 45, 10, 1);
+            scr_sr_g("d", 8, 45, 50, 1);
+            scr_sr_g("u", 14, 30, 7, 0);
+            scr_sr_g("r", 14, 30, 7, 0);
+            scr_sr_g("d", 14, 30, 7, 0);
+            scr_sr_g("l", 14, 30, 0, 0);
+            break;
+        case 8:
+            // eight ways now (Gerson's diagonal shield)
+            dur = 420;
+            scr_sr_soul(1);
+            with (obj_sr_hoj)
+                diagonal_enabled = 1;
+            with (obj_spearblocker)
+                diagonal_transform = 1;
+            g0 = 30;
+            scr_sr_g("ul", 9, 45, 12, 0);
+            scr_sr_g("u", 9, 45, 12, 0);
+            scr_sr_g("ur", 9, 45, 26, 0);
+            scr_sr_g("dl", 9, 45, 12, 0);
+            scr_sr_g("d", 9, 45, 12, 0);
+            scr_sr_g("dr", 9, 45, 34, 0);
+            scr_sr_g("ul", 6, 55, 44, 1);
+            scr_sr_g("r", 10, 40, 10, 0);
+            scr_sr_g("l", 10, 40, 30, 0);
+            // a sweep: turn the sword all the way round
+            scr_sr_g("u", 11, 38, 8, 0);
+            scr_sr_g("ur", 11, 38, 8, 0);
+            scr_sr_g("r", 11, 38, 8, 0);
+            scr_sr_g("dr", 11, 38, 8, 0);
+            scr_sr_g("d", 11, 38, 34, 0);
+            scr_sr_g("ur", 7, 50, 0, 1);
+            scr_sr_g("dl", 9, 48, 40, 0);
+            scr_sr_g("dr", 14, 30, 6, 0);
+            scr_sr_g("dl", 14, 30, 6, 0);
+            scr_sr_g("ul", 14, 30, 6, 0);
+            scr_sr_g("ur", 14, 30, 0, 0);
+            break;
+        case 9:
+            // all busters: red ones circle the sword and peel off one by one (circles in tick),
+            // then a zig-zag of small red busters, then a buster over the whole box and an axe from behind
+            dur = 560;
+            scr_sr_soul(1);
+            g0 = 400;
+            scr_sr_g("u", 12, 26, 9, 4);
+            scr_sr_g("d", 12, 26, 9, 4);
+            scr_sr_g("u", 12, 26, 9, 4);
+            scr_sr_g("d", 12, 26, 13, 4);
+            scr_sr_g("l", 12, 26, 9, 4);
+            scr_sr_g("d", 12, 26, 9, 4);
+            scr_sr_g("r", 12, 26, 13, 4);
+            scr_sr_g("u", 12, 26, 6, 4);
+            scr_sr_g("u", 12, 26, 6, 4);
+            scr_sr_g("r", 12, 26, 0, 4);
+            break;
+        case 10:
+            // red soul. Busters circle in (the carousel turns the other way each time), and Susie
+            // throws busters onto the box that burst into an X
+            dur = 430;
+            boxsx = 2.2;
+            boxsy = 2.2;
+            scr_sr_soul(0);
+            break;
+        case 11:
+            dur = 450;
+            boxsx = 2.3;
+            boxsy = 2.3;
+            scr_sr_soul(0);
+            break;
+        case 12:
+            dur = 440;
+            boxsx = 2.3;
+            boxsy = 2.3;
+            scr_sr_soul(0);
+            break;
+        case 13:
+            // Ralsei: the pink fight's grid. Fires on the points, then they burst along their row and column
+            dur = 460;
+            scr_sr_soul(3);
+            scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+            break;
+        case 14:
+            // Ralsei sings: notes ride the strings, warn before they jump, the yellow ones leave TP behind
+            dur = 500;
+            scr_sr_soul(2);
+            scr_sr_pose(obj_sr_ralsei_enemy, 5, 500);
+            break;
+        case 15:
+            // Titan Spawns. The soul shines; keep them in its light (hold Z to shine brighter) until they burn away
+            dur = 900;
+            boxsx = 2.6;
+            boxsy = 2.4;
+            scr_sr_soul(0);
+            over.glow = 1;
+            scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+            break;
+        case 16:
+            dur = 620;
+            boxsx = 2.7;
+            boxsy = 2.7;
+            scr_sr_soul(0);
+            scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+            break;
+        case 17:
+            dur = 500;
+            boxsx = 2.5;
+            boxsy = 2.3;
+            scr_sr_soul(0);
+            scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+            break;
+        case 18:
+            // Susie's back: a barrage of red busters, then a whole circle of rude ones (in tick)
+            dur = 560;
+            scr_sr_soul(1);
+            with (obj_sr_hoj)
+                diagonal_enabled = 1;
+            with (obj_spearblocker)
+                diagonal_transform = 1;
+            g0 = 20;
+            var dirs = ["u", "r", "d", "l", "ul", "ur", "dl", "dr"];
+            var prev = -1, gap = 17;
+            for (var i = 0; i < 14; i++)
+            {
+                var d = irandom(3);
+                if (i >= 6)
+                    d = irandom(7);
+                if (d == prev)
+                    d = (d + 1 + irandom(2)) mod ((i >= 6) ? 8 : 4);
+                prev = d;
+                scr_sr_g(dirs[d], 11, 28, gap, 3);
+                gap = max(10, gap - 1);
+            }
+            break;
+        case 19:
+            // ULT: the box takes the whole screen and everything else goes dark
+            dur = 760;
+            boxsx = 8.6;
+            boxsy = 6.5;
+            scr_sr_soul(0);
+            scr_sr_pose(obj_sr_ralsei_enemy, 1, 60);
+            scr_sr_pose(obj_sr_susie_enemy, 2, 45);
+            break;
         default:
             dur = 200;
             scr_sr_soul(1);
@@ -179,6 +368,297 @@ function scr_sr_atk_tick()
                 scr_sr_bigbuster_warn(c_lime);
             if (t == 118)
                 scr_sr_bigbuster(1, c_lime);
+            break;
+        case 9:
+            // three circles of red busters, turning the other way each time; each peels off from the next side
+            var rounds = [20, 150, 280];
+            for (var q = 0; q < 3; q++)
+            {
+                if (t == rounds[q])
+                {
+                    var wsgn = (q == 1) ? 1 : -1;
+                    var stg = (q == 2) ? 18 : 24;
+                    var ws = (180 / stg) * wsgn;
+                    for (var i9 = 0; i9 < 4; i9++)
+                        scr_sr_gorbit(90 - (90 * i9 * wsgn), ws, stg * (i9 + 1), 100, 3, 8);
+                    scr_sr_pose(obj_sr_susie_enemy, 2, 30);
+                    snd_play(snd_rudebuster_swing);
+                }
+            }
+            // after the zig-zag: a rude buster over the whole box, and while you're blinded, an axe from behind
+            if (t == 500)
+                scr_sr_bigbuster_warn(c_white);
+            if (t == 520)
+            {
+                var bb9 = scr_sr_bigbuster(1, -1);
+            }
+            if (t == 532)
+                scr_sr_gbehind(13, 16, 0);
+            break;
+        case 10:
+            var w10 = [20, 120, 220, 320];
+            for (var q10 = 0; q10 < 4; q10++)
+            {
+                if (t == w10[q10])
+                {
+                    for (var i10 = 0; i10 < 8; i10++)
+                    {
+                        var o = scr_sr_bnew("orbit", 0, 0);
+                        o.cx = obj_growtangle.x;
+                        o.cy = obj_growtangle.y;
+                        o.r = 130;
+                        o.a = (i10 * 45) + (q10 * 22.5);
+                        o.w = scr_sr_spd(2.2) * (((q10 mod 2) == 0) ? 1 : -1);
+                        o.dr = -scr_sr_spd(0.95);
+                        o.maxlife = 200;
+                    }
+                    snd_play(snd_rudebuster_swing);
+                    scr_sr_pose(obj_sr_susie_enemy, 2, 30);
+                }
+            }
+            if (t == 75 || t == 175 || t == 270 || t == 365)
+                scr_sr_throw(clamp(obj_heart.x + 10 + irandom_range(-30, 30), scr_sr_box_l() + 20, scr_sr_box_r() - 20), clamp(obj_heart.y + 10 + irandom_range(-30, 30), scr_sr_box_t() + 20, scr_sr_box_b() - 20), "x", 1);
+            break;
+        case 11:
+            // bigger bursts, and busters thrown into the corners that split into three (squeeze between them)
+            if (t == 30 || t == 125 || t == 215 || t == 300 || t == 385)
+                scr_sr_throw(clamp(obj_heart.x + 10 + irandom_range(-25, 25), scr_sr_box_l() + 24, scr_sr_box_r() - 24), clamp(obj_heart.y + 10 + irandom_range(-25, 25), scr_sr_box_t() + 24, scr_sr_box_b() - 24), "x", 1.5);
+            if (t == 80 || t == 170 || t == 255 || t == 340)
+            {
+                var cnr = irandom(3);
+                var cxx = (cnr == 0 || cnr == 2) ? (scr_sr_box_l() + 8) : (scr_sr_box_r() - 8);
+                var cyy = (cnr < 2) ? (scr_sr_box_t() + 8) : (scr_sr_box_b() - 8);
+                scr_sr_throw(cxx, cyy, "corner3", 1);
+            }
+            break;
+        case 12:
+            // a buster from the corner bounces round the box and sets it on fire; fit through the gaps in the trail
+            if (t == 20 || t == 170)
+            {
+                var bnc = scr_sr_bnew("bouncer", (t == 20) ? (scr_sr_box_l() + 12) : (scr_sr_box_r() - 12), (t == 20) ? (scr_sr_box_t() + 12) : (scr_sr_box_b() - 12));
+                bnc.vx = scr_sr_spd(3.3) * ((t == 20) ? 1 : -1);
+                bnc.vy = scr_sr_spd(2.5) * ((t == 20) ? 1 : -1);
+                bnc.trailgap = 10;
+                bnc.firelife = 110;
+                bnc.maxlife = 230;
+                scr_sr_pose(obj_sr_susie_enemy, 2, 30);
+                snd_play(snd_rudebuster_swing);
+            }
+            if (t == 330)
+                scr_sr_throw(clamp(obj_heart.x + 10, scr_sr_box_l() + 24, scr_sr_box_r() - 24), clamp(obj_heart.y + 10, scr_sr_box_t() + 24, scr_sr_box_b() - 24), "x", 1.3);
+            // the end of Susie's last attack: purple
+            if (t == dur - 70)
+                scr_sr_bigbuster_warn(make_color_rgb(213, 53, 217));
+            if (t == dur - 48)
+                scr_sr_bigbuster(2, make_color_rgb(213, 53, 217));
+            break;
+        case 13:
+            // waves of fires on grid points: never two in one row or column, so there's always a safe point
+            var waves13 = [[30, 1], [95, 2], [160, 2], [220, 3], [280, 2], [335, 3], [390, 3]];
+            for (var q13 = 0; q13 < array_length(waves13); q13++)
+            {
+                if (t == waves13[q13][0])
+                {
+                    var n13 = waves13[q13][1];
+                    var cols = [0, 1, 2, 3], rows = [0, 1, 2, 3];
+                    for (var sh = 3; sh > 0; sh--)
+                    {
+                        var j1 = irandom(sh), tmp = cols[sh];
+                        cols[sh] = cols[j1];
+                        cols[j1] = tmp;
+                        j1 = irandom(sh);
+                        tmp = rows[sh];
+                        rows[sh] = rows[j1];
+                        rows[j1] = tmp;
+                    }
+                    var l13 = scr_sr_box_l(), r13 = scr_sr_box_r(), t13 = scr_sr_box_t(), b13 = scr_sr_box_b();
+                    for (var i13 = 0; i13 < n13; i13++)
+                    {
+                        var gf = scr_sr_bnew("gridfire", l13 + (((r13 - l13) * (cols[i13] + 0.5)) / 4), t13 + (((b13 - t13) * (rows[i13] + 0.5)) / 4));
+                        gf.fuse = scr_sr_wait((q13 < 3) ? 44 : 34);
+                        gf.big = (q13 == 4);
+                    }
+                    scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
+                    snd_play(snd_spellcast);
+                }
+            }
+            break;
+        case 14:
+            // notes: one at a time at first, then two; a jumping note never lands on another note's string
+            if (t >= 20 && t <= 430 && ((t - 20) mod scr_sr_wait(30)) == 0)
+            {
+                var two = (t > 200) && (irandom(2) > 0);
+                var la = irandom(2), lb = (la + 1 + irandom(1)) mod 3;
+                var nb = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(la));
+                nb.lane = la;
+                nb.ly = nb.y;
+                nb.spd = scr_sr_spd(3.1);
+                nb.trail = (irandom(3) == 0);
+                if (irandom(1) == 0)
+                {
+                    nb.jumpat = scr_sr_box_l() + 30 + irandom(scr_sr_box_r() - scr_sr_box_l() - 60);
+                    nb.tolane = two ? (3 - la - lb) : ((la + 1 + irandom(1)) mod 3);
+                }
+                if (two)
+                {
+                    var nb2 = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(lb));
+                    nb2.lane = lb;
+                    nb2.ly = nb2.y;
+                    nb2.spd = nb.spd;
+                }
+            }
+            break;
+        case 15:
+            if (t == 10)
+            {
+                for (var i15 = 0; i15 < 5; i15++)
+                {
+                    var side = i15 mod 4;
+                    var sx = (side == 0) ? (scr_sr_box_l() + 14) : ((side == 1) ? (scr_sr_box_r() - 14) : (scr_sr_box_l() + 20 + random(scr_sr_box_r() - scr_sr_box_l() - 40)));
+                    var sy = (side == 2) ? (scr_sr_box_t() + 14) : ((side == 3) ? (scr_sr_box_b() - 14) : (scr_sr_box_t() + 20 + random(scr_sr_box_b() - scr_sr_box_t() - 40)));
+                    var sp = scr_sr_bnew("spawn", sx, sy);
+                    sp.spd = 0.5 + (i15 * 0.04);
+                }
+                snd_play(snd_ominous);
+            }
+            // Ralsei's dark fire
+            var gap15 = max(scr_sr_wait(34), scr_sr_wait(56) - floor(t / 60) * 3);
+            if (t > 40 && (t mod gap15) == 0)
+            {
+                var df = scr_sr_bnew("dark", scr_sr_box_r() + 10, scr_sr_box_t() + 10 + random(scr_sr_box_b() - scr_sr_box_t() - 20));
+                df.dir = point_direction(df.x, df.y, obj_heart.x + 10, obj_heart.y + 10);
+                df.spd = scr_sr_spd(2.6);
+                df.maxlife = 200;
+                scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
+            }
+            if (killed >= 5 && global.turntimer > 24)
+                global.turntimer = 24;
+            break;
+        case 16:
+        case 19:
+            // a dark fire in the middle; every so often a ring of fire spins out of it, the gap shrinking each time
+            if (t == 2)
+            {
+                // the soul starts clear of the fire in the middle
+                if (i_ex(obj_heart))
+                {
+                    obj_heart.x = obj_growtangle.x - 10;
+                    obj_heart.y = obj_growtangle.y - 10 + ((atk == 19) ? -110 : 70);
+                }
+                var core = scr_sr_bnew("dark", obj_growtangle.x, obj_growtangle.y);
+                core.spd = 0;
+                core.image_xscale = (atk == 19) ? 0.9 : 0.7;
+                core.image_yscale = core.image_xscale;
+                core.maxlife = dur + 10;
+                ringnext = 40;
+                ringint = (atk == 19) ? 52 : 64;
+                ringgap = (atk == 19) ? 96 : 112;
+                ringat = irandom(359);
+                ringdir = 1;
+            }
+            if (atk == 19)
+            {
+                over.black = min(1, over.black + 0.05);
+                if (i_ex(obj_heart))
+                    obj_heart.depth = -30;
+            }
+            if (t == ringnext && t < (dur - 60))
+            {
+                ringat += irandom_range(-70, 70);
+                ringdir = -ringdir;
+                scr_sr_ring(obj_growtangle.x, obj_growtangle.y, (atk == 19) ? 40 : 30, ringat, ringgap, 14, (atk == 19) ? 1.5 : 1.3, ((atk == 19) ? 1.1 : 0.8) * ringdir, 0, 0);
+                snd_play_pitch(snd_spellcast, 0.7);
+                ringgap = max((atk == 19) ? 42 : 50, ringgap - 8);
+                ringint = max((atk == 19) ? 26 : 34, ringint - 3);
+                ringnext = t + scr_sr_wait(ringint);
+                scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
+            }
+            // the ULT: Susie's busters sweep along the bottom, faster and faster: stay up
+            if (atk == 19 && t > 60 && t < (dur - 40))
+            {
+                var bi = max(16, 44 - floor(t / 25));
+                if ((t mod bi) == 0)
+                {
+                    var fromleft = (irandom(1) == 0);
+                    var ln19 = scr_sr_bnew("line", fromleft ? (camerax() - 30) : (camerax() + 670), cameray() + 300 + random(150));
+                    ln19.dir = fromleft ? 0 : 180;
+                    ln19.spd = scr_sr_spd(5);
+                    ln19.acc = 0.12;
+                    ln19.maxlife = 150;
+                    ln19.image_xscale = 0.8;
+                    ln19.image_yscale = 0.8;
+                    snd_play_pitch(snd_rudebuster_swing, 1.2);
+                }
+            }
+            break;
+        case 17:
+            // the walls are burning
+            if (t == 2)
+            {
+                var l17 = scr_sr_box_l(), r17 = scr_sr_box_r(), t17 = scr_sr_box_t(), b17 = scr_sr_box_b();
+                var wl = [[l17, t17, r17 - l17, 7], [l17, b17 - 7, r17 - l17, 7], [l17, t17, 7, b17 - t17], [r17 - 7, t17, 7, b17 - t17]];
+                for (var i17 = 0; i17 < 4; i17++)
+                {
+                    var wb = scr_sr_bnew("wall", wl[i17][0], wl[i17][1]);
+                    wb.image_xscale = wl[i17][2];
+                    wb.image_yscale = wl[i17][3];
+                    wb.maxlife = dur + 10;
+                    wb.active = 0;
+                }
+                snd_play(snd_spellcast);
+            }
+            over.walls = min(1, t / 20);
+            with (obj_sr_b)
+            {
+                if (kind == "wall" && other.t > 20)
+                    active = 1;
+            }
+            // dark fire thrown from the right
+            if (t > 30 && t < (dur - 90) && (t mod scr_sr_wait(26)) == 0)
+            {
+                var d17 = scr_sr_bnew("dark", scr_sr_box_r() + 20, scr_sr_box_t() + 12 + random(scr_sr_box_b() - scr_sr_box_t() - 24));
+                d17.dir = 180 + irandom_range(-12, 12);
+                d17.spd = scr_sr_spd(3);
+                d17.maxlife = 160;
+            }
+            // and spinning rings with a gap, rolling in from the right
+            if (t == 60 || t == 160 || t == 260 || t == 340)
+            {
+                scr_sr_ring(scr_sr_box_r() + 50, scr_sr_box_t() + 30 + random(scr_sr_box_b() - scr_sr_box_t() - 60), 12, irandom(359), 70, 34, 0, 3 * (((t / 100) mod 2) ? 1 : -1), -scr_sr_spd(1.8), 0);
+                scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
+            }
+            // at the end every flame bursts into a fast ring
+            if (t == dur - 80)
+            {
+                snd_play(snd_explosion);
+                with (obj_sr_b)
+                {
+                    if (kind == "dark" || kind == "ring")
+                    {
+                        for (var i = 0; i < 8; i++)
+                        {
+                            var s = scr_sr_bnew("spark", x, y);
+                            s.dir = i * 45;
+                            s.spd = 4.5;
+                            s.acc = 0;
+                            s.maxlife = 40;
+                        }
+                        instance_destroy();
+                    }
+                }
+            }
+            break;
+        case 18:
+            // after the barrage: a full circle of rude busters; block every one, then turn for the ones coming back
+            if (t == 330)
+            {
+                for (var i18 = 0; i18 < 8; i18++)
+                    scr_sr_gorbit(i18 * 45, 7.5, 12 * (i18 + 1), 100, 2, 8);
+                scr_sr_pose(obj_sr_susie_enemy, 2, 30);
+                snd_play(snd_rudebuster_swing);
+            }
+            if (t == 4 || t == 100 || t == 200)
+                scr_sr_pose(obj_sr_susie_enemy, 2, 40);
             break;
     }
 }

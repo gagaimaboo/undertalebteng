@@ -1,5 +1,8 @@
 // Susie runs the fight: the talk, which attack, the HP gates
 siner += 1;
+// while she's down she can't be targeted
+if (global.sr_phase == 1 && global.monster[myself] == 1)
+    global.monster[myself] = 0;
 if (posetimer > 0)
 {
     posetimer--;
@@ -58,9 +61,17 @@ if (talked == 1 && scr_isphase("enemytalk"))
             instance_create(camerax() + 320, cameray() + 170, obj_growtangle);
     }
 }
-if (scr_isphase("bullets") && attacked == 0)
+if (scr_isphase("bullets") && attacked == 0 && global.sr_phase < 3)
 {
     rtimer += 1;
+    // after a cutscene the talk phase ended without the usual setup: make sure the soul and box are there
+    if (rtimer == 1)
+    {
+        if (!instance_exists(obj_moveheart) && !instance_exists(obj_heart))
+            scr_moveheart();
+        if (!instance_exists(obj_growtangle))
+            instance_create(camerax() + 320, cameray() + 170, obj_growtangle);
+    }
     if (rtimer == 12)
     {
         var a = instance_create(0, 0, obj_sr_atk);

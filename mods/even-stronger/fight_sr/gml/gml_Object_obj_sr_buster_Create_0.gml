@@ -1,3 +1,4 @@
+depth = -25;
 // a rude buster as big as the box: it hits the soul and changes its color
 scr_bullet_init();
 active = 0;

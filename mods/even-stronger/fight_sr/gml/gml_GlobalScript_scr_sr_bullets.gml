@@ -67,7 +67,7 @@ function scr_sr_gshot(_dir, _spd, _frames, _kind)
     if (_kind == 2 || _kind == 3)
     {
         s.bouncespear = 2;
-        s.hp = (_kind == 3) ? 3 : 2;
+        s.hp = 2;
         s.maxhp = s.hp;
         s.testcon = -14;  // Gerson's shells take 34 frames to swing back; Susie's busters 20
         s.bouncespeardir = choose(0, 180);
@@ -90,7 +90,31 @@ function scr_sr_spear_step()
     if (!variable_instance_exists(id, "sr_kind"))
         return;
     sr_spin += 1;
-    if (sr_kind != 1 || !i_ex(obj_spearblocker))
+    if (!i_ex(obj_spearblocker))
+        return;
+    // circling busters: they spin around the shield, then dive in from wherever they are
+    if (variable_instance_exists(id, "sr_orbit") && sr_orbit > 0)
+    {
+        sr_orbit--;
+        sr_oa += sr_ow;
+        x = obj_spearblocker.x + lengthdir_x(sr_or, sr_oa);
+        y = obj_spearblocker.y + lengthdir_y(sr_or, sr_oa);
+        image_angle = sr_oa + 180;
+        frozentimer = 1;
+        if (sr_orbit == 0)
+        {
+            direction = (round((sr_oa + 180) / 45) * 45) mod 360;
+            if (direction < 0)
+                direction += 360;
+            image_angle = direction;
+            len = sr_or;
+            fakespeed = sr_odive;
+            sr_flash = 1;
+            snd_play_pitch(snd_rudebuster_swing, 1.3);
+        }
+        return;
+    }
+    if (sr_kind != 1)
         return;
     if (sr_flip == 0 && len <= sr_fliplen)
     {
@@ -138,6 +162,8 @@ function scr_sr_spear_draw()
         var spr = spr_rudebuster_beam;
         if (sr_kind == 3 && hp >= maxhp)
             spr = spr_rudebuster_beam_red;
+        if (sr_kind == 4)
+            spr = spr_rudebuster_beam_red;
         var ang = (bouncespearcon == 2) ? (point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10)) : image_angle;
         draw_sprite_ext(spr, (sr_spin / 2) mod 7, x, y, 0.8, 0.8, ang - 90, c_white, image_alpha);
     }
@@ -160,4 +186,30 @@ function scr_sr_axe(_y, _hs, _vs)
     a.damage = global.monsterat[0] * 5;
     snd_play_pitch(snd_spearappear, 1.4);
     return a;
+}
+
+// a buster circling the shield at radius _r from angle _a0, turning _w deg/frame for _frames, then diving at _dive
+function scr_sr_gorbit(_a0, _w, _frames, _r, _kind, _dive)
+{
+    var s = scr_sr_gshot(0, _dive, 10, _kind);
+    if (s == noone)
+        return noone;
+    s.sr_orbit = _frames;
+    s.sr_oa = _a0;
+    s.sr_ow = _w;
+    s.sr_or = _r;
+    s.sr_odive = scr_sr_spd(_dive);
+    s.len = _r;
+    s.x = obj_spearblocker.x + lengthdir_x(_r, _a0);
+    s.y = obj_spearblocker.y + lengthdir_y(_r, _a0);
+    return s;
+}
+
+// a shot from directly behind the shield (the way it isn't facing)
+function scr_sr_gbehind(_spd, _frames, _kind)
+{
+    var d = 270;
+    with (obj_spearblocker)
+        d = idealdir;
+    return scr_sr_gshot(d, scr_sr_spd(_spd), _frames, _kind);
 }

@@ -78,3 +78,22 @@ Ralsei can be killed and the ending cutscene plays (my own take).
 ## Ch2 battle plumbing
 - Boot: obj_initializer2 Step, before `room_goto(roomchoice)`.
 - Enemies: scr_enemy_object_init, talk in scr_isphase("enemytalk"), bullets in scr_isphase("bullets").
+
+## Status: test build 0.2.0 (all 19 attacks, the cutscene, the ending)
+- Boots into a menu: start attack 1-19, route (Normal / "Who do you think you are."), START.
+  Game over and the ending both come back to it. `./build_fight.sh <DELTARUNE>` makes
+  dist/fight/SusieRalseiFightTest.exe and dist/fight/SR_Fight_Test.zip (own save folder).
+- Green soul: Gerson's real shield/spears from Chapter 4 (obj_spearblocker, obj_spearshot), the shield
+  redrawn as Kris's sword (art/sr_kris_sword.png). Yellow axes swing round the sword (16 frames) and
+  come in from behind. Rude busters = Gerson's shells (hp 2, swing back after a block) with a 20-frame
+  swing instead of 34. Red busters: 2 blocks, the first one turns them into a rude buster.
+- Purple soul: my own rebuild (three strings; the 4x4 grid for attack 13), drawn and moved like
+  Chapter 5's, not Chapter 5's obj_purplecontrols itself. Burnt: HP drains 1 every 4 frames after a hit.
+- Fire: the Roaring Knight's dark fire (Ch3 spr_roaring_fire2) and ground fire (spr_rk_split_flame) for
+  Ralsei; Ch4's incense fireball for the fire trail and the grid fires; Ch4 Titan Spawn sprite.
+- Gates: Susie at 0 HP is down (HP stays 1), her finale (12) comes next, then the cutscene. Ralsei is
+  untouchable while Susie stands. Ralsei at 0 HP -> 18 -> 19; after the ult his next 0 HP is death:
+  the ending (Ch2's own obj_deathanim, like every kill in Even Stronger).
+- Hard route: shots 15% faster, 15% less time between them, more HP.
+- Grazing doesn't shorten turns here (timepoints 0), so every attack plays out in full.
+- Music: placeholder (berdly_battle_heartbeat_true.ogg) until the OST.

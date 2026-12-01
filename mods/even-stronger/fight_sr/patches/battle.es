@@ -29,3 +29,20 @@ dm.damage = arg1;
 @after
 scr_sr_hplock(arg0);
 @end
+
+@@ gml_Object_obj_heroparent_Alarm_1  # FIGHT damage goes through the same gates
+@find
+else
+{
+global.monsterhp[global.chartarget[myself]] -= damage;
+}
+@replace
+else
+{
+damage = scr_sr_damagefilter(global.chartarget[myself], damage);
+if (i_ex(dm))
+    dm.damage = damage;
+global.monsterhp[global.chartarget[myself]] -= damage;
+scr_sr_hplock(global.chartarget[myself]);
+}
+@end

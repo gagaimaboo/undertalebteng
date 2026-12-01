@@ -1,3 +1,4 @@
+depth = -10;
 // one enemy turn of the Susie & Ralsei fight: attack number atk (set by obj_sr_susie_enemy)
 atk = 1;
 if (!i_ex(obj_sr_heart))
@@ -14,3 +15,15 @@ warncol = c_red;
 warnside = 0;
 s = 0;
 boxs = 2;
+killed = 0;
+boxsx = 2;
+boxsy = 2;
+over = instance_create(0, 0, obj_sr_over);
+ringnext = 0;
+ringint = 60;
+ringgap = 100;
+ringat = 0;
+ringdir = 1;
+with (obj_sr_hoj)
+    instance_destroy();
+instance_create(0, 0, obj_sr_hoj);

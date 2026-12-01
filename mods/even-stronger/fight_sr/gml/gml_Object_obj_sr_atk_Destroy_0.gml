@@ -12,3 +12,13 @@ with (obj_sr_purple)
     instance_destroy();
 if (i_ex(obj_heart))
     obj_heart.image_alpha = 1;
+with (obj_sr_b)
+    instance_destroy();
+with (obj_sr_over)
+    instance_destroy();
+if (i_ex(obj_heart))
+    obj_heart.depth = 0;
+// on to the next attack
+scr_sr_nextattack();
+with (obj_sr_hoj)
+    instance_destroy();

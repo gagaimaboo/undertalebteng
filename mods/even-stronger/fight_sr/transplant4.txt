@@ -55,3 +55,5 @@ sprite spr_incense_fire_explosion1
 sprite spr_toriel_flame
 sprite spr_bullet_ghostfire
 sprite spr_titan_spawn_idle
+# the shield asks Gerson's enemy object two things (diagonals on, transform sound played): a stand-in answers
+rename obj_hammer_of_justice_enemy obj_sr_hoj
