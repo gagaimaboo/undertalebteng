@@ -446,3 +446,25 @@ function scr_sr_firespr()
 {
     return spr_incense_fire_bullet;
 }
+
+// how far the purple soul can go left/right on its strings: the box's half-width, less the soul
+function scr_sr_purplexmax()
+{
+    if (!i_ex(obj_growtangle))
+        return 63;
+    return max(63, (obj_growtangle.sprite_width / 2) - 12);
+}
+
+// Ralsei's song (attack 14): every note he sends out is the next note of his lullaby, sung in his own voice
+// over a music box
+function scr_sr_sing()
+{
+    var mel = [0, 4, 7, 12, 11, 7, 4, 2, 0, 4, 7, 9, 7, 4, 2, 0, 5, 9, 12, 14, 12, 9, 7, 4];
+    if (!variable_global_exists("sr_singi"))
+        global.sr_singi = 0;
+    var semi = mel[global.sr_singi mod array_length(mel)];
+    global.sr_singi++;
+    var p = power(2, semi / 12);
+    snd_play_pitch(snd_sparkle_glock, 0.8 * p);
+    snd_play_pitch(snd_txtral, 0.9 * p);
+}

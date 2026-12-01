@@ -261,9 +261,17 @@ function scr_sr_atk_setup()
             break;
         case 14:
             // Ralsei sings: notes ride the strings, warn before they jump, the yellow ones leave TP behind
-            dur = 520;
+            dur = 500;
             boxsx = 3.4;
             boxsy = 2.2;
+            global.sr_singi = 0;
+            // the box is wide from the start (the purple soul reads its size when it's made)
+            with (obj_growtangle)
+            {
+                image_xscale = other.boxsx;
+                image_yscale = other.boxsy;
+            }
+            mus_volume(global.currentsong[1], 0.35, 20);
             scr_sr_soul(2);
             scr_sr_pose(obj_sr_ralsei_enemy, 5, 500);
             break;
@@ -576,7 +584,8 @@ function scr_sr_atk_tick()
                 var nb = scr_sr_bnew("note", scr_sr_box_r() + 16, scr_sr_laney(la));
                 nb.lane = la;
                 nb.ly = nb.y;
-                nb.spd = scr_sr_spd(4.6);
+                nb.spd = scr_sr_spd(6.4);
+                scr_sr_sing();
                 nb.trail = (irandom(3) == 0);
                 if (irandom(1) == 0)
                 {

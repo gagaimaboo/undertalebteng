@@ -32,3 +32,6 @@ with (obj_gerson_shell_pinball)
     instance_destroy();
 with (obj_battle_marker)
     instance_destroy();
+// Ralsei stops singing: the music comes back up
+if (atk == 14)
+    mus_volume(global.currentsong[1], 1, 30);
