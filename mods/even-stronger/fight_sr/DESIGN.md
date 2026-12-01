@@ -102,8 +102,10 @@ Ralsei can be killed and the ending cutscene plays (my own take).
   the ending (Ch2's own obj_deathanim, like every kill in Even Stronger).
 - Attack 17: the Roaring Knight's star attack done with fire, own code (art/sr_f*.png, own pixel art): Ralsei
   raises his hand, a line of fire flickers across, it opens into a cone of fire and fire stars pour out growing;
-  the cone shuts, the stars brake, drift back while they heat up (their burst lines flicker in) and burst into 6
-  shards (volley 3, and 2 on hard: two shards that turn on the soul and dash, like the knight's hardest version).
+  the cone shuts, the stars brake, drift back while they heat up, and burst. What they burst into is Ralsei's own:
+  5 embers thrown up like firework sparks that fall in arcs (the arcs show dotted while the star heats up) and
+  fizzle on the floor; or (volley 3, and 2 on hard) a pinwheel of 3 flames that spins where the star was, then
+  flings them off along the spin, each flashing the way it'll go just before.
   Burning walls: own flame tiles; the burn strips follow the box and only reach 3px past where the soul's
   hitbox stops (6.75/6.25/4.75/4.25 px from the left/top/right/bottom edge), so only hugging a wall burns.
 - Hard route: shots 15% faster, 15% less time between them, more HP.

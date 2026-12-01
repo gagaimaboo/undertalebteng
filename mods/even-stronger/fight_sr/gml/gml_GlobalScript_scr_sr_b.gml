@@ -14,7 +14,9 @@
 //   "wall"    an invisible strip along a burning wall (attack 17)
 //   "fstar"   Ralsei's fire star (attack 17), moving the way the Roaring Knight's stars do: flies out of his beam
 //             growing, brakes when the beam shuts, drifts back while it heats up, then bursts into shards
-//   "fshard"  a shard of a fire star: slows down and fades (homing = 1: turns on the soul and dashes at it)
+//   "fember"  an ember out of a bursting fire star: thrown up like a firework spark, falls in an arc, fizzles
+//             out on the floor of the box
+//   "fpin"    one flame of a fire pinwheel: spins round where its star burst, then flies off along its spin
 //   "faft"    a harmless afterimage / flash of any sprite
 
 function scr_sr_bnew(_kind, _x, _y)
@@ -90,31 +92,20 @@ function scr_sr_bnew(_kind, _x, _y)
             b.loud = 1;
             b.burst = 0;
             b.flash3 = 0;
+            b.eplan = -1;
             b.image_xscale = 0.25;
             b.image_yscale = 0.25;
             break;
-        case "fshard":
+        case "fember":
+        case "fpin":
             b.sprite_index = spr_pixel_white;
             b.mask_index = scr_sr_art("sr_fmask", 1, 8, 8);
-            b.minspd = 1;
-            b.decel = 0.15;
-            b.lifetime = 60;
-            b.homing = 0;
-            b.hphase = 0;
-            b.htimer = 0;
-            b.delay = 0;
-            b.ds = 1;
-            b.xs0 = 1;
-            b.ys0 = 1;
-            b.xs = 1;
-            b.ys = 1;
-            b.tang = 0;
-            b.rot = 0;
-            b.track = 1;
-            b.ease = 0;
+            b.image_xscale = 7 / 16;
+            b.image_yscale = 7 / 16;
+            b.grav = 0.17;
             b.vis = 0;
-            b.tint = c_white;
-            b.deco = 0;
+            b.fling = 30;
+            b.flung = 0;
             break;
         case "faft":
             b.active = 0;
@@ -458,6 +449,20 @@ function scr_sr_b_step()
             // below 0 so they go off one after another)
             else if (phase == 1)
             {
+                // where its embers will go (the arcs show while it heats up)
+                if (!is_array(eplan))
+                {
+                    eplan = [];
+                    var m = 0.8 + (sc * 0.5);
+                    for (var ei = 0; ei < 5; ei++)
+                    {
+                        var eang = 90 + ((ei - 2) * 30) + random_range(-6, 6);
+                        var esp2 = (((ei mod 2) == 0) ? 4.4 : 2.9) * m;
+                        array_push(eplan, [lengthdir_x(esp2, eang), lengthdir_y(esp2, eang)]);
+                    }
+                    pina = random(360);
+                    pinw = ((order mod 2) == 0) ? 9 : -9;
+                }
                 if (spd > 0)
                     spd = max(0, spd - 0.5);
                 else
@@ -481,7 +486,7 @@ function scr_sr_b_step()
                 sc = sc0 + min(1, ctimer / 2) * 0.6;
                 if (ctimer == 3)
                 {
-                    scr_sr_fburst(x, y, sc0, burst);
+                    scr_sr_fburst(x, y, burst);
                     active = 0;
                 }
                 if (ctimer >= 4)
@@ -501,115 +506,91 @@ function scr_sr_b_step()
             image_xscale = ((26 * sc) + 4) / 16;
             image_yscale = image_xscale;
             break;
-        case "fshard":
-            if (deco)
-                active = 0;
-            if (!homing)
+        case "fember":
+            // up like a firework spark, then down in an arc
+            vy += grav;
+            x += vx;
+            y += vy;
+            vis = min(1, vis + 0.34);
+            active = vis >= 1;
+            if ((life mod 3) == 0)
             {
-                spd = max(minspd, spd - decel);
-                x += lengthdir_x(spd, dir);
-                y += lengthdir_y(spd, dir);
-                vis = clamp((lifetime - life) / 15, 0, 1);
-                active = (vis >= 1) && !deco;
-                if (life >= lifetime)
+                var et = scr_sr_bnew("faft", x, y);
+                et.spr = scr_sr_art("sr_fshard", 2, 8, 4);
+                et.fr = 1;
+                et.xs = 0.9;
+                et.ys = 0.7;
+                et.ang = point_direction(0, 0, vx, vy);
+                et.col = c_orange;
+                et.addb = 1;
+                et.image_alpha = 0.5;
+                et.fade = 0.08;
+            }
+            // it lands on the floor of the box and fizzles
+            if (vy > 0 && i_ex(obj_growtangle) && x > scr_sr_box_l() && x < scr_sr_box_r() && y >= (scr_sr_box_b() - 10) && y < (scr_sr_box_b() + 10))
+            {
+                var pf = scr_sr_bnew("faft", x, scr_sr_box_b() - 10);
+                pf.spr = scr_sr_art("sr_fstar", 4, 16, 16);
+                pf.fr = 2;
+                pf.xs = 0.5;
+                pf.ys = 0.35;
+                pf.fade = 0.12;
+                pf.grow2 = 0.05;
+                instance_destroy();
+                exit;
+            }
+            if (life > 160 || y > (cameray() + 500))
+            {
+                instance_destroy();
+                exit;
+            }
+            break;
+        case "fpin":
+            // spinning round where the star burst, the wheel opening out
+            if (!flung)
+            {
+                a += w;
+                r += (26 - r) * 0.18;
+                x = cx + lengthdir_x(r, a);
+                y = cy + lengthdir_y(r, a);
+                vis = min(1, vis + 0.2);
+                active = vis >= 1;
+                if (life >= fling)
                 {
-                    instance_destroy();
-                    exit;
+                    // and lets go: it leaves along its spin, picking up speed, curling back a little
+                    flung = 1;
+                    dir = a + (90 * sign(w));
+                    spd = 1.5;
+                    snd_play_pitch(snd_rudebuster_swing, 1.6 + random(0.2));
                 }
             }
             else
             {
-                if (hphase <= 2 && spd > minspd)
-                    spd = max(minspd, spd - decel);
-                if (hphase == 0)
-                {
-                    htimer++;
-                    if (htimer >= delay)
-                    {
-                        hphase = 1;
-                        htimer = 0;
-                        xs0 = xs;
-                        ys0 = ys;
-                    }
-                }
-                if (hphase >= 1 && i_ex(obj_heart))
-                    tang = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10);
-                if (hphase == 1)
-                {
-                    // it flips round to face the soul (squashes through its turn, flashing red)
-                    htimer++;
-                    var k = htimer / 10;
-                    vang = dir + (angle_difference(tang, dir) * k);
-                    ys = ys0 * cos(k * pi * 2);
-                    tint = merge_color(c_white, c_red, abs(cos(k * pi * 2)));
-                    if (htimer >= 10)
-                    {
-                        hphase = 2;
-                        htimer = 0;
-                        dir = tang;
-                        ys = ys0;
-                        snd_play_pitch(snd_spearappear, 1.5);
-                    }
-                }
-                else if (hphase == 2)
-                {
-                    // aims for a moment
-                    var df = angle_difference(tang, dir);
-                    if (abs(df) < 90)
-                        dir += clamp(df, -2, 2);
-                    vang = dir;
-                    htimer++;
-                    if (htimer >= 10)
-                        hphase = 3;
-                }
-                else if (hphase == 3)
-                {
-                    // and goes: up to full speed, still bending toward the soul until it's gone past
-                    spd = min(spd + 0.5, scr_sr_spd(18));
-                    var df2 = angle_difference(tang, dir);
-                    if (track && abs(df2) < 90)
-                        rot = (abs(df2) <= 4) ? 0 : ((abs(df2) > 30) ? (sign(df2) * 2) : sign(df2));
-                    else
-                    {
-                        track = 0;
-                        rot = sign(rot);
-                    }
-                    dir += rot;
-                    vang = dir;
-                    xs = xs0 + (spd / 60);
-                    ys = ys0 - (spd / 90);
-                    tint = c_white;
-                    var af = scr_sr_bnew("faft", x, y);
-                    af.spr = scr_sr_art("sr_fshard", 2, 8, 4);
-                    af.fr = 1;
-                    af.xs = xs * 2;
-                    af.ys = ys * 2;
-                    af.ang = dir;
-                    af.col = c_red;
-                    af.image_alpha = 0.5;
-                    af.fade = 0.12;
-                    af.dir = dir;
-                    af.spd = 1;
-                }
-                // a little recoil away from the soul as it turns
-                if (hphase >= 1 && ease < 40)
-                {
-                    var es = (1 - (ease / 40)) * 2;
-                    x -= lengthdir_x(es, tang);
-                    y -= lengthdir_y(es, tang);
-                    ease++;
-                }
+                spd = min(spd + 0.25, scr_sr_spd(6.5));
+                if ((life - fling) < 25)
+                    dir -= sign(w) * 0.8;
                 x += lengthdir_x(spd, dir);
                 y += lengthdir_y(spd, dir);
-                vis = min(1, vis + 0.25);
-                active = (vis >= 1) && !deco;
-                if (life > 220 || x < (camerax() - 80) || x > (camerax() + 720) || y < (cameray() - 80) || y > (cameray() + 560))
+                if ((life mod 2) == 0)
+                {
+                    var pt = scr_sr_bnew("faft", x, y);
+                    pt.spr = scr_sr_art("sr_fshard", 2, 8, 4);
+                    pt.fr = 1;
+                    pt.xs = 1.2;
+                    pt.ys = 0.9;
+                    pt.ang = dir;
+                    pt.col = make_color_rgb(255, 90, 20);
+                    pt.addb = 1;
+                    pt.image_alpha = 0.45;
+                    pt.fade = 0.09;
+                }
+                if (life > 200 || x < (camerax() - 60) || x > (camerax() + 700) || y < (cameray() - 60) || y > (cameray() + 540))
                 {
                     instance_destroy();
                     exit;
                 }
             }
-            image_xscale = (5 * ds) / 16;
+            image_xscale = 8 / 16;
             image_yscale = image_xscale;
             break;
         case "faft":
@@ -803,13 +784,12 @@ function scr_sr_b_draw()
             var fsc = (64 * sc + 16) / 32;
             if (phase < 2)
             {
-                // heating up: dull, then brighter and redder, glowing round the edge; the lines it'll burst along flicker in
+                // heating up: dull, then brighter and redder, glowing round the edge; what it'll throw out shows faintly
                 var heat = (phase == 1) ? clamp(ctimer / 30, 0, 1) : 0;
-                if (phase == 1 && ctimer > 0)
+                if (phase == 1 && ctimer > 0 && is_array(eplan))
                 {
                     var ba = clamp((ctimer / 30) - ((sin(ctimer * 3) + 1) * 0.25), 0, 1);
-                    var bl = (50 * clamp((ctimer / 30) - ((ctimer mod 2) * 0.75), 0, 1)) + 50;
-                    scr_sr_fburstlines(x, y, bl, ba, burst);
+                    scr_sr_fwarn(x, y, ba, burst, eplan, pina + (life * pinw), pinw);
                 }
                 draw_set_blend_mode(bm_add);
                 draw_sprite_ext(fsp, 1, x, y, fsc * 1.08, fsc * 1.08, 0, merge_color(c_orange, c_red, heat), ((sin(life * 0.5) + 1) * 0.2) + (heat * 0.3));
@@ -819,13 +799,29 @@ function scr_sr_b_draw()
             else
                 draw_sprite_ext(fsp, 2, x, y, fsc, fsc, 0, c_white, 1);
             break;
-        case "fshard":
-            var shp = scr_sr_art("sr_fshard", 2, 8, 4);
-            var va = homing ? vang : dir;
+        case "fember":
+            var esp = scr_sr_art("sr_fshard", 2, 8, 4);
+            var ea = point_direction(0, 0, vx, vy);
             draw_set_blend_mode(bm_add);
-            draw_sprite_ext(shp, 1, x, y, xs * 2 * 1.2, ys * 2 * 1.4, va, (homing && hphase >= 1) ? c_red : c_orange, vis * 0.35);
+            draw_sprite_ext(esp, 1, x, y, 1.6, 1.4, ea, c_orange, vis * 0.35);
             draw_set_blend_mode(bm_normal);
-            draw_sprite_ext(shp, 0, x, y, xs * 2, ys * 2, va, tint, vis * (deco ? 0.7 : 1));
+            draw_sprite_ext(esp, 0, x, y, 1.3, 1.1, ea, ((life div 2) mod 2) ? c_white : make_color_rgb(255, 230, 180), vis);
+            break;
+        case "fpin":
+            var psp = scr_sr_art("sr_fshard", 2, 8, 4);
+            var pa = flung ? dir : (a + (90 * sign(w)));
+            // just before it lets go it flashes, and the way it'll leave flickers in
+            if (!flung && (fling - life) < 10)
+            {
+                draw_set_blend_mode(bm_add);
+                scr_sr_fbeamline(x, y, pa, 70, 0.35, c_white, ((life mod 2) == 0) ? 0.7 : 0.3, (life div 2) mod 4);
+                draw_sprite_ext(psp, 1, x, y, 2.4, 2, pa, c_white, 0.5);
+                draw_set_blend_mode(bm_normal);
+            }
+            draw_set_blend_mode(bm_add);
+            draw_sprite_ext(psp, 1, x, y, 2, 1.7, pa, c_red, vis * 0.35);
+            draw_set_blend_mode(bm_normal);
+            draw_sprite_ext(psp, 0, x, y, 1.6, 1.4, pa, c_white, vis);
             break;
         case "faft":
             if (addb)
@@ -991,14 +987,6 @@ function scr_sr_blast(_x, _y, _dir)
     return b;
 }
 
-// the six ways a fire star bursts (the Roaring Knight's star: up, down and the four in between, 66/48 apart)
-function scr_sr_fburstdirs(_burst)
-{
-    if (_burst == 1)
-        return [90, 90, 90, 270, 270, 270];
-    return [90, 156, 204, 270, 336, 24];
-}
-
 // a line of fire (art/sr_fbeam.png) from (_x, _y) toward _dir, _len long, _ys thick (1 = 8px), flowing outward
 function scr_sr_fbeamline(_x, _y, _dir, _len, _ys, _col, _a, _fr)
 {
@@ -1015,56 +1003,65 @@ function scr_sr_fbeamline(_x, _y, _dir, _len, _ys, _col, _a, _fr)
     }
 }
 
-// the lines a heating star will burst along, flickering in
-function scr_sr_fburstlines(_x, _y, _len, _a, _burst)
+// what a heating fire star is about to do: the arcs its embers will fly (dotted), or its pinwheel turning
+function scr_sr_fwarn(_x, _y, _a, _burst, _plan, _ang, _w)
 {
-    var dirs = scr_sr_fburstdirs(_burst);
-    draw_set_blend_mode(bm_add);
-    for (var i = 0; i < 6; i++)
+    draw_set_color(make_color_rgb(255, 150, 40));
+    if (_burst == 0)
     {
-        if (_burst == 1 && (i mod 3) > 0)
-            continue;
-        scr_sr_fbeamline(_x, _y, dirs[i], _len, 0.35, c_white, _a * 0.8, (current_time div 60) mod 4);
-    }
-    draw_set_blend_mode(bm_normal);
-}
-
-// a fire star bursts: _burst 0 = six shards that slow down and fade; 1 = one up and one down that turn on the soul
-// and dash at it (each with two dying sparks behind)
-function scr_sr_fburst(_x, _y, _sc, _burst)
-{
-    var dirs = scr_sr_fburstdirs(_burst);
-    for (var i = 0; i < 6; i++)
-    {
-        var d = scr_sr_bnew("fshard", _x, _y);
-        d.dir = dirs[i];
-        d.vang = dirs[i];
-        d.ds = clamp((_sc + 1) * 1.0, 1, 2);
-        d.xs = d.ds * 0.5;
-        d.ys = d.ds * 0.5;
-        d.vis = 1;
-        d.spd = scr_sr_spd(4);
-        if (_burst == 1)
+        for (var i = 0; i < array_length(_plan); i++)
         {
-            if ((i mod 3) == 0)
+            var vx0 = _plan[i][0], vy0 = _plan[i][1];
+            for (var k = 1; k <= 12; k++)
             {
-                d.homing = 1;
-                d.spd = scr_sr_spd(2);
-                d.minspd = 0.6;
-                d.decel = 0.1;
-                d.vis = 0;
-                d.delay = 25 + irandom(12);
-            }
-            else
-            {
-                // the sparks behind it
-                d.deco = 1;
-                d.lifetime = 30;
-                d.spd = (i == 1 || i == 4) ? (2 / 3) : (4 / 3);
-                d.minspd = 1 / 3;
-                d.decel = 0.05;
+                var f = k * 4;
+                draw_set_alpha(_a * (1 - (k / 14)));
+                var px = _x + (vx0 * f), py = _y + (vy0 * f) + (0.17 * f * (f + 1) / 2);
+                draw_rectangle(px - 1, py - 1, px + 1, py + 1, false);
             }
         }
     }
+    else
+    {
+        draw_set_alpha(_a * 0.6);
+        draw_circle(_x, _y, 26, true);
+        for (var i = 0; i < 3; i++)
+        {
+            var pa = _ang + (i * 120);
+            draw_set_alpha(_a);
+            draw_circle(_x + lengthdir_x(26, pa), _y + lengthdir_y(26, pa), 3, false);
+        }
+    }
+    draw_set_alpha(1);
+    draw_set_color(c_white);
 }
 
+// a fire star bursts: _burst 0 = five embers thrown up like firework sparks (the arcs it showed); 1 = a pinwheel
+// of three flames that spins where it burst, then flings them off along the spin
+function scr_sr_fburst(_x, _y, _burst)
+{
+    if (_burst == 0)
+    {
+        for (var i = 0; i < array_length(eplan); i++)
+        {
+            var e = scr_sr_bnew("fember", _x, _y);
+            e.vx = eplan[i][0];
+            e.vy = eplan[i][1];
+        }
+    }
+    else
+    {
+        var a0 = pina + (life * pinw);
+        for (var i = 0; i < 3; i++)
+        {
+            var p = scr_sr_bnew("fpin", _x, _y);
+            p.cx = _x;
+            p.cy = _y;
+            p.a = a0 + (i * 120);
+            p.r = 4;
+            p.w = pinw;
+            p.fling = 30 + ((order mod 3) * 4);
+        }
+        snd_play_pitch(snd_spellcast, 1.3);
+    }
+}
