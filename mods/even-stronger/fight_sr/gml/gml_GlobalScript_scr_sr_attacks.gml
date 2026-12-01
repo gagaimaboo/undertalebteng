@@ -404,17 +404,18 @@ function scr_sr_atk_tick()
                 scr_sr_bigbuster(1, c_lime);
             break;
         case 9:
-            // three circles of red busters, turning the other way each time; each peels off from the next side
+            // three circles of red busters: each launches in order round the circle, the other way each time
             var rounds = [20, 150, 280];
             for (var q = 0; q < 3; q++)
             {
                 if (t == rounds[q])
                 {
                     var wsgn = (q == 1) ? 1 : -1;
+                    // four red busters appear round the sword and stay put, then launch one after another
+                    // in order round the circle (the way it goes flips each round, the last round is faster)
                     var stg = (q == 2) ? 18 : 24;
-                    var ws = (180 / stg) * wsgn;
                     for (var i9 = 0; i9 < 4; i9++)
-                        scr_sr_gorbit(90 - (90 * i9 * wsgn), ws, stg * (i9 + 1), 100, 3, 8);
+                        scr_sr_gorbit(90 - (90 * i9 * wsgn), 0, 20 + (stg * i9), 100, 3, 8);
                     scr_sr_pose(obj_sr_susie_enemy, 2, 30);
                     snd_play(snd_rudebuster_swing);
                 }
@@ -709,7 +710,7 @@ function scr_sr_atk_tick()
             if (t == 330)
             {
                 for (var i18 = 0; i18 < 8; i18++)
-                    scr_sr_gorbit(i18 * 45, 7.5, 12 * (i18 + 1), 100, 2, 8);
+                    scr_sr_gorbit(i18 * 45, 0, 20 + (12 * i18), 100, 2, 8);
                 scr_sr_pose(obj_sr_susie_enemy, 2, 30);
                 snd_play(snd_rudebuster_swing);
             }

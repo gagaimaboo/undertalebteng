@@ -108,11 +108,15 @@ function scr_sr_spear_step()
         af.image_alpha = 0.8;
         af.active = 0;
     }
-    // circling busters: they spin around the shield, then dive in from wherever they are
+    // busters set round the shield: they wait where they are (or turn, if sr_ow says so), then dive in
     if (variable_instance_exists(id, "sr_orbit") && sr_orbit > 0)
     {
         sr_orbit--;
         sr_oa += sr_ow;
+        // they fade in where they'll launch from; the next one to go flashes just before it does
+        image_alpha = min(1, image_alpha + 0.12);
+        if (sr_orbit == 6)
+            sr_flash = 1;
         x = obj_spearblocker.x + lengthdir_x(sr_or, sr_oa);
         y = obj_spearblocker.y + lengthdir_y(sr_or, sr_oa);
         image_angle = sr_oa + 180;
@@ -232,6 +236,7 @@ function scr_sr_gorbit(_a0, _w, _frames, _r, _kind, _dive)
     s.sr_or = _r;
     s.sr_odive = scr_sr_spd(_dive);
     s.len = _r;
+    s.image_alpha = 0;
     s.x = obj_spearblocker.x + lengthdir_x(_r, _a0);
     s.y = obj_spearblocker.y + lengthdir_y(_r, _a0);
     return s;
