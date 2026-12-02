@@ -453,6 +453,9 @@ function scr_sr_atk_tick()
                 scr_sr_gbehind(13, 16, 0);
             break;
         case 10:
+            // the soul is quicker here (6 instead of 4), to get round the ring in time
+            with (obj_heart)
+                wspeed = 6;
             // Susie's ring: busters fly in round the box, then one after another round the circle they blast
             // through the middle. Follow the circle behind them. Every ring turns the other way.
             //   [time, busters, fall-in, frames between, size]

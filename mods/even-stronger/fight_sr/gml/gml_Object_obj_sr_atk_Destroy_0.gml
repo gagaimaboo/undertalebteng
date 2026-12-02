@@ -35,3 +35,6 @@ with (obj_battle_marker)
 // Ralsei stops singing: the music comes back up
 if (atk == 14)
     mus_volume(global.currentsong[1], 1, 30);
+// attack 10 sped the soul up
+with (obj_heart)
+    wspeed = global.sp;
