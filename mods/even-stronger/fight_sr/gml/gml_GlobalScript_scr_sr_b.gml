@@ -292,7 +292,7 @@ function scr_sr_b_step()
             spd += acc;
             x += lengthdir_x(spd, dir);
             y += lengthdir_y(spd, dir);
-            image_angle = dir - 90;
+            image_angle = pointy ? dir : (dir - 90);
             if (life > maxlife)
             {
                 image_alpha -= 0.1;
@@ -738,6 +738,16 @@ function scr_sr_b_draw()
             draw_sprite_ext(spr_rudebuster_beam, (life / 2) mod 7, x, y, sx, sy, image_angle, c_white, image_alpha);
             break;
         case "spark":
+            if (pointy)
+            {
+                // a dart of fire (art/sr_fshard.png) pointing where it flies
+                var psp2 = scr_sr_art("sr_fshard", 2, 8, 4);
+                draw_set_blend_mode(bm_add);
+                draw_sprite_ext(psp2, 1, x, y, 2, 1.8, dir, c_orange, image_alpha * 0.35);
+                draw_set_blend_mode(bm_normal);
+                draw_sprite_ext(psp2, 0, x, y, 1.6, 1.4, dir, c_white, image_alpha);
+                break;
+            }
             draw_sprite_ext(sprite_index, img, x, y, image_xscale, image_yscale, image_angle, (variable_instance_exists(id, "burn") && burn) ? c_orange : image_blend, image_alpha);
             break;
         case "dark":
@@ -1082,4 +1092,102 @@ function scr_sr_fburst(_x, _y, _burst)
         }
         snd_play_pitch(snd_spellcast, 1.3);
     }
+}
+
+// attack 15: a Titan Spawn, drawn the way Chapter 4 draws it (wobbling in a line at a time off a surface) but bigger,
+// glowing orange while it gets ready to breathe fire and swelling red before it bursts into a ring of fire
+function scr_sr_dsdraw()
+{
+    var S = 1.7, W = 92, H = 46;
+    if (!variable_instance_exists(id, "sr_surf") || !surface_exists(sr_surf))
+        sr_surf = surface_create(W, W);
+    surface_set_target(sr_surf);
+    draw_clear_alpha(c_black, 0);
+    if (image != 0)
+        draw_sprite_ext(shrink_sprite, image, H, H, xscale * S, yscale * S, image_angle, image_blend, image_alpha);
+    else
+        draw_sprite_ext(sprite_index, (timer + individuality) * 0.25, H, H, xscale * S, yscale * S, image_angle, image_blend, image_alpha);
+    surface_reset_target();
+    var boom = variable_instance_exists(id, "sr_boom") ? sr_boom : 0;
+    var warm = variable_instance_exists(id, "sr_warm") ? sr_warm : 0;
+    var xoff = 0, yoff = 0;
+    if (shakeme || boom > 0)
+    {
+        var sh = (boom > 0) ? (1 + floor(boom / 14)) : 1;
+        xoff = irandom_range(-sh, sh);
+        yoff = irandom_range(-sh, sh);
+    }
+    for (var a2 = 0; a2 < W; a2++)
+        draw_surface_part(sr_surf, 0, a2, W, 1, (x - H) + (sin(a2 + timer) * (4 - (image_alpha * 4))) + xoff, (y - H) + a2 + yoff);
+    var spr = (image != 0) ? shrink_sprite : sprite_index;
+    var img = (image != 0) ? image : ((timer + individuality) * 0.25);
+    var heat = 0, hcol = c_orange;
+    if (warm)
+        heat = 0.45 + (0.25 * sin(timer * 0.8));
+    if (boom > 0)
+    {
+        heat = (boom / 40) * (0.6 + (0.4 * sin(timer * 1.3)));
+        hcol = merge_color(c_orange, c_red, boom / 40);
+    }
+    if (heat > 0)
+    {
+        d3d_set_fog(true, hcol, 0, 0);
+        draw_sprite_ext(spr, img, x + xoff, y + yoff, xscale * S * (1 + (boom / 160)), yscale * S * (1 + (boom / 160)), image_angle, c_white, heat * 0.7);
+        d3d_set_fog(false, c_white, 0, 0);
+    }
+    if (light > 0)
+    {
+        d3d_set_fog(true, c_white, 0, 0);
+        draw_sprite_ext(spr, img, x + 1 + xoff, y + yoff, xscale * S, yscale * S, image_angle, image_blend, light);
+        d3d_set_fog(false, c_white, 0, 0);
+    }
+    return true;
+}
+
+// a Titan Spawn breathes a flame at the soul (in its scope)
+function scr_sr_dsbreath(_target)
+{
+    var hd = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10);
+    var f = scr_sr_bnew("spark", x + lengthdir_x(30, hd), y + lengthdir_y(30, hd));
+    f.dir = hd + random_range(-7, 7);
+    f.pointy = 1;
+    f.mask_index = scr_sr_art("sr_fmask", 1, 8, 8);
+    f.spd = scr_sr_spd(3);
+    f.acc = 0.06;
+    f.maxlife = 80;
+    f.image_xscale = 9 / 16;
+    f.image_yscale = 9 / 16;
+    f.burn = 1;
+    f.target = _target;
+}
+
+// it bursts: a ring of fire with a gap, flying out from where it was
+function scr_sr_dsboom(_target)
+{
+    snd_play(snd_explosion_mmx);
+    var gapat = point_direction(x, y, obj_heart.x + 10, obj_heart.y + 10) + choose(-90, 90, 180);
+    for (var i = 0; i < 20; i++)
+    {
+        var a = i * 18;
+        if (abs(angle_difference(a, gapat)) < 28)
+            continue;
+        var f = scr_sr_bnew("spark", x, y);
+        f.dir = a;
+    f.pointy = 1;
+    f.mask_index = scr_sr_art("sr_fmask", 1, 8, 8);
+        f.spd = 1.2;
+        f.acc = scr_sr_spd(0.09);
+        f.maxlife = 90;
+        f.image_xscale = 9 / 16;
+        f.image_yscale = 9 / 16;
+        f.burn = 1;
+        f.target = _target;
+    }
+    var e = scr_sr_bnew("fire", x, y);
+    e.sprite_index = spr_incense_fire_explosion1;
+    e.image_speed = 0.5;
+    e.active = 0;
+    e.maxlife = 10;
+    e.image_xscale = 2;
+    e.image_yscale = 2;
 }

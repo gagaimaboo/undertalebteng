@@ -28,3 +28,4 @@ firet = 30;
 side = 0;
 
 rnk = 0;
+pointy = 0;

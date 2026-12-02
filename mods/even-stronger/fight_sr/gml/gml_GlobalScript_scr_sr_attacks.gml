@@ -280,7 +280,7 @@ function scr_sr_atk_setup()
             boxsx = 2.6;
             boxsy = 2.4;
             scr_sr_soul(0);
-            over.glow = 1;
+            booms = 0;
             scr_sr_pose(obj_sr_ralsei_enemy, 1, 40);
             // Chapter 4's Titan Spawn bullets: they chase the soul and burn away in its light
             var dm = instance_create(0, 0, obj_darkshape_manager);
@@ -295,7 +295,7 @@ function scr_sr_atk_setup()
                 sr_spawned = 0;
                 pattern_to_use = function()
                 {
-                    if (sr_spawned < 5 && timer >= 20 && ((timer - 20) mod 36) == 0)
+                    if (sr_spawned < 6 && timer >= 20 && ((timer - 20) mod 36) == 0)
                     {
                         if (sr_spawned == 0)
                             snd_play(snd_ominous);
@@ -620,6 +620,65 @@ function scr_sr_atk_tick()
             }
             break;
         case 15:
+            // the Titan Spawns are bigger here, breathe fire at the soul (they glow first), and now and then one swells
+            // up and bursts into a ring of fire (never one right next to the soul, at most two a turn)
+            var tg15 = mytarget;
+            with (obj_darkshape)
+            {
+                if (!variable_instance_exists(id, "sr_breath"))
+                {
+                    sr_breath = 70 + irandom(70);
+                    sr_warm = 0;
+                    sr_boom = 0;
+                    image_xscale = 1.7;
+                    image_yscale = 1.7;
+                    pushback_radius = 72;
+                }
+                if (sr_boom > 0)
+                {
+                    sr_boom++;
+                    myspeed = 0;
+                    if (sr_boom >= 40)
+                    {
+                        scr_sr_dsboom(tg15);
+                        instance_destroy();
+                    }
+                }
+                else if (active && light < 0.6 && i_ex(obj_heart) && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) < 200)
+                {
+                    sr_breath--;
+                    if (sr_breath == 20)
+                    {
+                        sr_warm = 1;
+                        snd_play_pitch(snd_rocket, 1.3);
+                    }
+                    if (sr_breath <= 0 && (sr_breath mod 4) == 0)
+                        scr_sr_dsbreath(tg15);
+                    if (sr_breath <= -14)
+                    {
+                        sr_breath = 90 + irandom(60);
+                        sr_warm = 0;
+                    }
+                }
+                else
+                    sr_warm = 0;
+            }
+            if (t > 120 && booms < 2 && (t mod 150) == 0)
+            {
+                var pick = noone;
+                with (obj_darkshape)
+                {
+                    if (pick == noone && active && light < 0.3 && sr_boom == 0 && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) > 80)
+                        pick = id;
+                }
+                if (pick != noone)
+                {
+                    pick.sr_boom = 1;
+                    pick.sr_warm = 0;
+                    booms++;
+                    snd_play_pitch(snd_chargeshot_charge, 1.2);
+                }
+            }
             // Ralsei's dark fire
             var gap15 = max(scr_sr_wait(34), scr_sr_wait(56) - floor(t / 60) * 3);
             if (t > 40 && (t mod gap15) == 0)
@@ -630,11 +689,11 @@ function scr_sr_atk_tick()
                 df.maxlife = 200;
                 scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
             }
-            // done once all five are burned away
+            // done once all six are gone
             var dmn = noone;
             with (obj_darkshape_manager)
                 dmn = id;
-            if (dmn != noone && dmn.sr_spawned >= 5 && !instance_exists(obj_darkshape) && global.turntimer > 24)
+            if (dmn != noone && dmn.sr_spawned >= 6 && !instance_exists(obj_darkshape) && global.turntimer > 24)
                 global.turntimer = 24;
             break;
         case 16:
@@ -726,8 +785,8 @@ function scr_sr_atk_tick()
                     active = on17;
                 }
             }
-            // a volley: Ralsei raises his hand, a line of fire flickers across, then it opens into a cone and fire
-            // stars pour out of it growing; the cone shuts, the stars brake, drift back as they heat up, and burst
+            // a volley: Ralsei raises his hand, a line of fire flickers across the screen, then it opens into a band of fire
+            // as tall as the box and fire stars pour through it growing; it shuts, the stars brake, float up and burst
             var vstarts = [16, 236, 456];
             for (var vi = 0; vi < 3; vi++)
             {
@@ -740,22 +799,18 @@ function scr_sr_atk_tick()
                     v17hold = 0;
                     v17made = 0;
                     v17bt = 0;
-                    var fulls = [60, 72, 64];
+                    var fulls = [60, 72, 66];
                     v17full = fulls[vi];
                     v17burst = (vi == 2 || (vi == 1 && global.sr_hard)) ? 1 : 0;
                     scr_sr_pose(obj_sr_ralsei_enemy, 6, 400);
-                    var hx = scr_sr_box_r() + 110, hy = obj_growtangle.y - 20;
-                    with (obj_sr_ralsei_enemy)
-                    {
-                        hx = x + 40;
-                        hy = y + 10;
-                    }
+                    // not out of his hand: a band of fire straight across the whole screen, as tall as the box
                     over.cn_on = 1;
-                    over.cn_x = hx;
-                    over.cn_y = hy;
-                    over.cn_dir = point_direction(hx, hy, obj_growtangle.x, obj_growtangle.y);
+                    over.cn_x = camerax() + 660;
+                    over.cn_y = obj_growtangle.y;
+                    over.cn_dir = 180;
                     over.cn_ang = 0;
                     over.cn_warn = 0;
+                    v17full *= (scr_sr_box_b() - scr_sr_box_t()) / 60;
                     snd_play_pitch(snd_spellcast, 0.7);
                     snd_play_pitch(snd_chargeshot_charge, 0.7);
                 }
@@ -775,7 +830,7 @@ function scr_sr_atk_tick()
                 }
                 else if (v17state == 1)
                 {
-                    // the cone opens (fast, then settling), then holds
+                    // the band opens (fast, then settling), then holds
                     v17lerp = min(1, v17lerp + 0.025);
                     over.cn_ang = v17full * (1 - power(1 - v17lerp, 6));
                     if (v17lerp >= 1)
@@ -795,17 +850,11 @@ function scr_sr_atk_tick()
                             v17spec = ((v17spec + 1 + (sin(random(1)) * 0.3)) mod 1) - 0.5;
                             v17size = (v17size + 0.5 + (sin(v17made) * 0.5)) mod 1;
                         }
-                        var sdir = over.cn_dir + (v17spec * over.cn_ang);
-                        if (v17size <= 0.1 && i_ex(obj_heart))
-                        {
-                            var hd = point_direction(over.cn_x, over.cn_y, obj_heart.x + 10, obj_heart.y + 10);
-                            var off = angle_difference(sdir, hd);
-                            if (abs(off) < 20)
-                                sdir = hd + ((off < 0) ? -20 : 20) + off;
-                            sdir = over.cn_dir + clamp(angle_difference(sdir, over.cn_dir), -over.cn_ang / 2, over.cn_ang / 2);
-                        }
-                        var st = scr_sr_bnew("fstar", over.cn_x, over.cn_y);
-                        st.dir = sdir;
+                        var sy = over.cn_y + (v17spec * over.cn_ang);
+                        if (v17size <= 0.1 && i_ex(obj_heart) && abs(sy - (obj_heart.y + 10)) < 16)
+                            sy = clamp(sy + ((sy < (obj_heart.y + 10)) ? -20 : 20), over.cn_y - (over.cn_ang / 2), over.cn_y + (over.cn_ang / 2));
+                        var st = scr_sr_bnew("fstar", over.cn_x, sy);
+                        st.dir = 180 + random_range(-3, 3);
                         st.spd = scr_sr_spd(lerp(10, 5, v17size));
                         st.burst = v17burst;
                         st.order = v17made;
@@ -816,7 +865,7 @@ function scr_sr_atk_tick()
                     }
                     if (v17hold >= 45)
                     {
-                        // it shuts: every star still out there brakes; they go off three at a time, the farthest from
+                        // the band shuts: every star still out there brakes; they go off three at a time, the farthest from
                         // Ralsei first, working back toward him
                         v17state = 2;
                         var ox17 = over.cn_x, oy17 = over.cn_y;

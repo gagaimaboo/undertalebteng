@@ -32,58 +32,54 @@ if (walls > 0 && i_ex(obj_growtangle))
 }
 if (cn_on)
 {
-    // Ralsei's beam (art/sr_fbeam.png), the way the Roaring Knight points his sword: first a thin line of fire
-    // flickers across, then it opens into a cone of fire with flames streaming out of it
+    // attack 17: Ralsei's fire (art/sr_fbeam.png) straight across the screen at the box: a thin line of it flickers
+    // across first, then it opens into a band as tall as the box with flames streaming through
     var bfr = (t div 2) mod 4;
+    var sx = camerax() + 660, L = 700;
     if (cn_warn >= 0)
     {
-        var wl2 = 760 * min(1, (cn_warn + 1) / 6);
+        var wl2 = L * min(1, (cn_warn + 1) / 6);
         if (cn_warn < 22)
         {
             draw_set_blend_mode(bm_add);
             if ((cn_warn mod 2) == 0)
-                scr_sr_fbeamline(cn_x, cn_y, cn_dir, wl2, 0.5, merge_color(c_orange, c_red, 0.3), 0.9, bfr);
+                scr_sr_fbeamline(sx, cn_y, 180, wl2, 0.5, merge_color(c_orange, c_red, 0.3), 0.9, bfr);
             else
-                scr_sr_fbeamline(cn_x, cn_y, cn_dir, wl2, 0.25, c_orange, 0.5, bfr);
+                scr_sr_fbeamline(sx, cn_y, 180, wl2, 0.25, c_orange, 0.5, bfr);
             draw_set_blend_mode(bm_normal);
         }
         else
-            scr_sr_fbeamline(cn_x, cn_y, cn_dir, wl2, 0.5, c_white, 1, bfr);
+            scr_sr_fbeamline(sx, cn_y, 180, wl2, 0.5, c_white, 1, bfr);
     }
-    if (cn_ang > 0.5)
+    if (cn_ang > 1)
     {
-        var half = cn_ang / 2, L = 760;
-        var k = min(1, cn_ang / 20);
+        var hh = cn_ang / 2, lx = camerax() - 20;
+        var k = min(1, cn_ang / 40);
+        var cmid = make_color_rgb(255, 130, 30), cedge = make_color_rgb(140, 12, 20);
         draw_set_blend_mode(bm_add);
-        draw_primitive_begin(pr_trianglelist);
-        draw_vertex_colour(cn_x, cn_y, make_color_rgb(255, 120, 20), 0.4 * k);
-        draw_vertex_colour(cn_x + lengthdir_x(L, cn_dir + half), cn_y + lengthdir_y(L, cn_dir + half), make_color_rgb(120, 10, 20), 0.07 * k);
-        draw_vertex_colour(cn_x + lengthdir_x(L, cn_dir - half), cn_y + lengthdir_y(L, cn_dir - half), make_color_rgb(120, 10, 20), 0.07 * k);
-        draw_vertex_colour(cn_x, cn_y, make_color_rgb(255, 210, 60), 0.25 * k);
-        draw_vertex_colour(cn_x + lengthdir_x(L, cn_dir + (half * 0.4)), cn_y + lengthdir_y(L, cn_dir + (half * 0.4)), make_color_rgb(200, 40, 10), 0.03 * k);
-        draw_vertex_colour(cn_x + lengthdir_x(L, cn_dir - (half * 0.4)), cn_y + lengthdir_y(L, cn_dir - (half * 0.4)), make_color_rgb(200, 40, 10), 0.03 * k);
+        draw_primitive_begin(pr_trianglestrip);
+        draw_vertex_colour(lx, cn_y - hh, cedge, 0.14 * k);
+        draw_vertex_colour(sx, cn_y - hh, cedge, 0.14 * k);
+        draw_vertex_colour(lx, cn_y, cmid, 0.34 * k);
+        draw_vertex_colour(sx, cn_y, cmid, 0.34 * k);
+        draw_vertex_colour(lx, cn_y + hh, cedge, 0.14 * k);
+        draw_vertex_colour(sx, cn_y + hh, cedge, 0.14 * k);
         draw_primitive_end();
-        // flames streaming out through it
-        for (var si = 0; si < 22; si++)
+        // flames streaming through it
+        for (var si = 0; si < 26; si++)
         {
             var fa = frac(abs(sin((si + 1) * 12.9898) * 43758.5453));
-            var sa = cn_dir + (((fa * 2) - 1) * half * 0.94);
-            var sd = ((t * (18 + (si mod 4) * 4)) + (si * 131)) mod L;
+            var syy = cn_y + (((fa * 2) - 1) * hh * 0.92);
+            var sd = ((t * (20 + ((si mod 4) * 5))) + (si * 131)) mod L;
             var sl = 40 + ((si mod 3) * 24);
-            scr_sr_fbeamline(cn_x + lengthdir_x(sd, sa), cn_y + lengthdir_y(sd, sa), sa, sl, 0.5, c_white, 0.75 * k * min(1, sd / 40), (bfr + si) mod 4);
+            scr_sr_fbeamline(sx - sd, syy, 180, sl, 0.5, c_white, 0.75 * k, (bfr + si) mod 4);
         }
         // its burning edges, and the core
-        scr_sr_fbeamline(cn_x, cn_y, cn_dir + half, L, 1, c_white, 0.9 * k, bfr);
-        scr_sr_fbeamline(cn_x, cn_y, cn_dir - half, L, 1, c_white, 0.9 * k, (bfr + 2) mod 4);
-        scr_sr_fbeamline(cn_x, cn_y, cn_dir, L, 1.5, c_white, 0.25 * k, (bfr + 1) mod 4);
+        scr_sr_fbeamline(sx, cn_y - hh, 180, L, 1, c_white, 0.9 * k, bfr);
+        scr_sr_fbeamline(sx, cn_y + hh, 180, L, 1, c_white, 0.9 * k, (bfr + 2) mod 4);
+        scr_sr_fbeamline(sx, cn_y, 180, L, 1.5, c_white, 0.25 * k, (bfr + 1) mod 4);
         draw_set_blend_mode(bm_normal);
     }
-    // the light in his hand
-    var msp = scr_sr_art("sr_fstar", 4, 16, 16);
-    draw_set_blend_mode(bm_add);
-    draw_sprite_ext(msp, 1, cn_x, cn_y, 0.9 + (0.15 * sin(t / 2)), 0.9 + (0.15 * sin(t / 2)), t * 4, c_orange, 0.6);
-    draw_set_blend_mode(bm_normal);
-    draw_sprite_ext(msp, (t div 3) mod 2 * 3, cn_x, cn_y, 0.5, 0.5, -t * 6, c_white, 1);
 }
 if (glow > 0 && i_ex(obj_heart))
 {
