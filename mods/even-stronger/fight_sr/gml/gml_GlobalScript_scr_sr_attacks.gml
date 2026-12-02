@@ -828,7 +828,7 @@ function scr_sr_atk_tick()
                     // a star every 4 frames: sizes and angles spread out so they cover the cone, the big slow ones
                     // and the small fast ones mixed; a small fast one never comes straight at the soul
                     v17bt++;
-                    if ((v17made == 0 && v17bt >= 14) || (v17made > 0 && v17bt >= scr_sr_wait(4)))
+                    if ((v17made == 0 && v17bt >= 14) || (v17made > 0 && v17bt >= scr_sr_wait(6)))
                     {
                         if (v17made == 0)
                         {
@@ -841,6 +841,10 @@ function scr_sr_atk_tick()
                             v17size = (v17size + 0.5 + (sin(v17made) * 0.5)) mod 1;
                         }
                         var sy = over.cn_y + (v17spec * over.cn_ang);
+                        // there's always a way through: a lane that drifts slowly up and down the band stays clear
+                        var lane17 = over.cn_y + (sin(t / 40) * over.cn_ang * 0.3);
+                        if (abs(sy - lane17) < 26)
+                            sy = lane17 + ((sy < lane17) ? -26 : 26) - (sy - lane17) * 0.3;
                         if (v17size <= 0.1 && i_ex(obj_heart) && abs(sy - (obj_heart.y + 10)) < 16)
                             sy = clamp(sy + ((sy < (obj_heart.y + 10)) ? -20 : 20), over.cn_y - (over.cn_ang / 2), over.cn_y + (over.cn_ang / 2));
                         var st = scr_sr_bnew("fstar", over.cn_x, sy);
@@ -853,9 +857,9 @@ function scr_sr_atk_tick()
                         v17made++;
                         v17bt = 0;
                     }
-                    if (v17hold >= 45)
+                    if (v17hold >= 36)
                     {
-                        // the band shuts: every star still out there brakes; they go off three at a time, the farthest from
+                        // the band shuts: every star still out there brakes; they go off two at a time, the farthest from
                         // Ralsei first, working back toward him
                         v17state = 2;
                         var ox17 = over.cn_x, oy17 = over.cn_y;
@@ -884,8 +888,8 @@ function scr_sr_atk_tick()
                         {
                             if (kind == "fstar" && phase == 1 && ctimer == 1)
                             {
-                                ctimer = -(rnk div 3) * 6;
-                                loud = ((rnk mod 3) == 0);
+                                ctimer = -(rnk div 2) * 10;
+                                loud = ((rnk mod 2) == 0);
                             }
                         }
                         snd_play_pitch(snd_explosion_firework, 0.6);

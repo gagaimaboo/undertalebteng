@@ -107,7 +107,7 @@ function scr_sr_bnew(_kind, _x, _y)
             b.mask_index = scr_sr_art("sr_fmask", 1, 8, 8);
             b.image_xscale = 7 / 16;
             b.image_yscale = 7 / 16;
-            b.grav = 0.17;
+            b.grav = 0.14;
             b.vis = 0;
             b.fling = 30;
             b.flung = 0;
@@ -469,7 +469,7 @@ function scr_sr_b_step()
             if (phase == 0)
             {
                 // out of the beam spinning, weaving side to side like a flame (wider as it grows)
-                sc += grow;
+                sc = min(0.75, sc + grow);
                 bx += lengthdir_x(spd, dir);
                 by += lengthdir_y(spd, dir);
                 var wv = sin((life * 0.22) + seed) * min(12, 4 + (30 * sc));
@@ -489,11 +489,11 @@ function scr_sr_b_step()
                 if (!is_array(eplan))
                 {
                     eplan = [];
-                    var m = 0.8 + (sc * 0.5);
-                    for (var ei = 0; ei < 4; ei++)
+                    var m = 0.8 + (sc * 0.3);
+                    for (var ei = 0; ei < 3; ei++)
                     {
-                        var eang = 90 + ((ei - 1.5) * 34) + random_range(-6, 6);
-                        var esp2 = (((ei mod 2) == 0) ? 4.4 : 2.9) * m;
+                        var eang = 90 + ((ei - 1) * 40) + random_range(-5, 5);
+                        var esp2 = ((ei == 1) ? 3.4 : 2.5) * m;
                         array_push(eplan, [lengthdir_x(esp2, eang), lengthdir_y(esp2, eang)]);
                     }
                     pina = random(360);
@@ -547,7 +547,7 @@ function scr_sr_b_step()
                 }
             }
             // the hitbox: the middle of the star, not its points
-            image_xscale = ((26 * sc) + 4) / 16;
+            image_xscale = ((20 * sc) + 4) / 16;
             image_yscale = image_xscale;
             break;
         case "fember":
@@ -610,7 +610,7 @@ function scr_sr_b_step()
             }
             else
             {
-                spd = min(spd + 0.25, scr_sr_spd(6.5));
+                spd = min(spd + 0.2, scr_sr_spd(5));
                 if ((life - fling) < 25)
                     dir -= sign(w) * 0.8;
                 x += lengthdir_x(spd, dir);
@@ -848,7 +848,7 @@ function scr_sr_b_draw()
             {
                 // heating up: dull, then brighter and redder, glowing round the edge; what it'll throw out shows faintly
                 var heat = (phase == 1) ? clamp(ctimer / 30, 0, 1) : 0;
-                if (phase == 1 && ctimer > 0 && is_array(eplan))
+                if (phase == 1 && ctimer > 0 && is_array(eplan) && i_ex(obj_growtangle) && x >= (scr_sr_box_l() - 40) && x <= (scr_sr_box_r() + 40) && y >= (scr_sr_box_t() - 60) && y <= (scr_sr_box_b() + 20))
                 {
                     var ba = clamp((ctimer / 30) - ((sin(ctimer * 3) + 1) * 0.25), 0, 1);
                     scr_sr_fwarn(x, y, ba, burst, eplan, pina + (life * pinw), pinw);
@@ -874,7 +874,7 @@ function scr_sr_b_draw()
             var psp = scr_sr_art("sr_fshard", 2, 8, 4);
             var pa = flung ? dir : (a + (90 * sign(w)));
             // just before it lets go it flashes, and the way it'll leave flickers in
-            if (!flung && (fling - life) < 10)
+            if (!flung && (fling - life) < 16)
             {
                 draw_set_blend_mode(bm_add);
                 scr_sr_fbeamline(x, y, pa, 70, 0.35, c_white, ((life mod 2) == 0) ? 0.7 : 0.3, (life div 2) mod 4);
@@ -1092,7 +1092,7 @@ function scr_sr_fwarn(_x, _y, _a, _burst, _plan, _ang, _w)
             {
                 var f = k * 4;
                 draw_set_alpha(_a * (1 - (k / 14)));
-                var px = _x + (vx0 * f), py = _y + (vy0 * f) + (0.17 * f * (f + 1) / 2);
+                var px = _x + (vx0 * f), py = _y + (vy0 * f) + (0.14 * f * (f + 1) / 2);
                 draw_rectangle(px - 1, py - 1, px + 1, py + 1, false);
             }
         }
@@ -1112,10 +1112,12 @@ function scr_sr_fwarn(_x, _y, _a, _burst, _plan, _ang, _w)
     draw_set_color(c_white);
 }
 
-// a fire star bursts: _burst 0 = four embers thrown up like firework sparks (the arcs it showed); 1 = a pinwheel
+// a fire star bursts: _burst 0 = three embers thrown up like firework sparks (the arcs it showed); 1 = a pinwheel
 // of three flames that spins where it burst, then flings them off along the spin
 function scr_sr_fburst(_x, _y, _burst)
 {
+    if (i_ex(obj_growtangle) && (_x < (scr_sr_box_l() - 40) || _x > (scr_sr_box_r() + 40) || _y < (scr_sr_box_t() - 60) || _y > (scr_sr_box_b() + 20)))
+        return;
     if (_burst == 0)
     {
         for (var i = 0; i < array_length(eplan); i++)
@@ -1136,7 +1138,7 @@ function scr_sr_fburst(_x, _y, _burst)
             p.a = a0 + (i * 120);
             p.r = 4;
             p.w = pinw;
-            p.fling = 30 + ((order mod 3) * 4);
+            p.fling = 40 + ((order mod 3) * 6);
         }
         snd_play_pitch(snd_spellcast, 1.3);
     }
