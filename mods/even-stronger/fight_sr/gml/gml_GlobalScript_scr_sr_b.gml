@@ -1183,7 +1183,11 @@ function scr_sr_fburst(_x, _y, _burst)
 // glowing orange while it gets ready to breathe fire and swelling red before it bursts into a ring of fire
 function scr_sr_dsdraw()
 {
-    var S = 1.7, W = 92, H = 46;
+    // how big: 1.7x normally, more where an attack says so (sr_scale); the surface grows to fit
+    var S = variable_instance_exists(id, "sr_scale") ? sr_scale : 1.7;
+    var W = ceil(46 * S) + 14, H = W div 2;
+    if (variable_instance_exists(id, "sr_surf") && surface_exists(sr_surf) && surface_get_width(sr_surf) != W)
+        surface_free(sr_surf);
     if (!variable_instance_exists(id, "sr_surf") || !surface_exists(sr_surf))
         sr_surf = surface_create(W, W);
     surface_set_target(sr_surf);
@@ -1335,9 +1339,11 @@ function scr_sr_dsupdate(_tg)
             sr_breath = 34 + irandom(30);
             sr_warm = 0;
             sr_boom = 0;
-            image_xscale = 1.7;
-            image_yscale = 1.7;
-            pushback_radius = 72;
+            if (!variable_instance_exists(id, "sr_scale"))
+                sr_scale = 1.7;
+            image_xscale = sr_scale;
+            image_yscale = sr_scale;
+            pushback_radius = 42 * sr_scale;
         }
         if (sr_boom > 0)
         {

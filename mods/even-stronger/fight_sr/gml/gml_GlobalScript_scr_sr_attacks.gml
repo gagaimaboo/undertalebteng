@@ -769,19 +769,26 @@ function scr_sr_atk_tick()
                 var sy19 = cameray() + 50 + random(380);
                 with (obj_darkshape_manager)
                 {
-                    scr_bullet_create(camerax() + (side19 ? 595 : 45), sy19, obj_darkshape);
+                    scr_bullet_create(camerax() + (side19 ? 605 : 35), sy19, obj_darkshape);
                     sr_spawned++;
                 }
                 unext = t + max(scr_sr_wait(16), ugap);
                 ugap -= 2;
             }
-            // and the longer you last, the faster they come at you
-            var fast19 = 1 + min(1.3, t / 300);
+            // they're huge here (2.6x) but slow: slower than normal at first, picking up the longer you last
+            var fast19 = 0.6 + min(0.65, t / 450);
             // inside the fire they're behind it (you only see them once they come out), and they burn the whole time
             with (obj_darkshape)
             {
+                if (!variable_instance_exists(id, "sr_scale"))
+                {
+                    sr_scale = 2.6;
+                    image_xscale = sr_scale;
+                    image_yscale = sr_scale;
+                    pushback_radius = 42 * sr_scale;
+                }
                 speed_max_multiplier = fast19;
-                var infire = (x < (camerax() + 100) || x > (camerax() + 540));
+                var infire = (x < (camerax() + 85) || x > (camerax() + 555));
                 depth = infire ? -20 : -25;
                 sr_burning = 1;
                 if (!infire && (other.t mod 3) == 0)
