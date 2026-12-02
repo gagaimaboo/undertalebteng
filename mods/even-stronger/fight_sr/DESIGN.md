@@ -57,7 +57,8 @@ Ralsei can be killed and the ending cutscene plays (my own take).
 15. Ralsei is a titan spawn (theory): ~5 creatures spawn, brighten them away while dodging dark FIRE
     Ralsei throws (knight fire sprite). Lasts until all are wiped out.
 16. Red soul, bigger box, dark fire in the center spawns a ring every 2s that spins while moving out;
-    gaps start big and shrink, and the spawn interval shrinks over time.
+    gaps start big and shrink, and the spawn interval shrinks over time. (Built as: evenly spaced flames with
+    short gaps between every pair, like the Titan Spawns' ring bursts; a few more flames each ring. Same in 19.)
 17. Ralsei burns the box walls (touching them hurts, like the knight's star attack). Fire thrown from
     the right, plus spinning gapped rings; near the end every fire explodes into a fast ring.
 18. Susie gets back up: a BARRAGE of red busters, reaction based; near the end a full circle of rude

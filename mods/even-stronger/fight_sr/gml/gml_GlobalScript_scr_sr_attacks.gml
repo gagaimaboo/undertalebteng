@@ -688,7 +688,8 @@ function scr_sr_atk_tick()
             break;
         case 16:
         case 19:
-            // a dark fire in the middle; every so often a ring of fire spins out of it, the gap shrinking each time
+            // a dark fire in the middle; every so often a ring of fire spins out of it: evenly spaced flames with short
+            // gaps between them to slip through (wider the further out it gets), a few more flames each time
             if (t == 2)
             {
                 // the soul starts clear of the fire in the middle
@@ -704,7 +705,7 @@ function scr_sr_atk_tick()
                 core.maxlife = dur + 10;
                 ringnext = 40;
                 ringint = (atk == 19) ? 52 : 64;
-                ringgap = (atk == 19) ? 96 : 112;
+                ringn = (atk == 19) ? 12 : 11;
                 ringat = irandom(359);
                 ringdir = 1;
             }
@@ -718,9 +719,9 @@ function scr_sr_atk_tick()
             {
                 ringat += irandom_range(-70, 70);
                 ringdir = -ringdir;
-                scr_sr_ring(obj_growtangle.x, obj_growtangle.y, (atk == 19) ? 40 : 30, ringat, ringgap, 14, (atk == 19) ? 1.5 : 1.3, ((atk == 19) ? 1.1 : 0.8) * ringdir, 0, 0);
+                scr_sr_ring(obj_growtangle.x, obj_growtangle.y, ringn, 0, 0, 14, (atk == 19) ? 1.5 : 1.3, ((atk == 19) ? 1.1 : 0.8) * ringdir, 0, 0, ringat);
                 snd_play_pitch(snd_spellcast, 0.7);
-                ringgap = max((atk == 19) ? 42 : 50, ringgap - 8);
+                ringn = min((atk == 19) ? 16 : 14, ringn + 1);
                 ringint = max((atk == 19) ? 26 : 34, ringint - 3);
                 ringnext = t + scr_sr_wait(ringint);
                 scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);

@@ -976,12 +976,12 @@ function scr_sr_throw(_tx, _ty, _sub, _sc, _tt = 30)
     return b;
 }
 
-// a ring of flames around (cx, cy) with a gap of gapsize degrees at angle gapat
-function scr_sr_ring(_cx, _cy, _n, _gapat, _gapsize, _r0, _dr, _w, _cvx, _cvy)
+// a ring of flames around (cx, cy) with a gap of gapsize degrees at angle gapat (0 = no gap), turned by _a0
+function scr_sr_ring(_cx, _cy, _n, _gapat, _gapsize, _r0, _dr, _w, _cvx, _cvy, _a0 = 0)
 {
     for (var i = 0; i < _n; i++)
     {
-        var a = (360 / _n) * i;
+        var a = ((360 / _n) * i) + _a0;
         if (abs(angle_difference(a, _gapat)) < (_gapsize / 2))
             continue;
         var f = scr_sr_bnew("ring", _cx, _cy);
