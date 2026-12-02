@@ -14,6 +14,12 @@ Two ways:
 `%LOCALAPPDATA%\DELTARUNE_EVEN_STRONGER`, so your real install and saves are untouched. The zip holds game files,
 so it's for your own use; it's never committed here.
 
+**C. xdelta patch** (`DT_Even_Stronger_xdelta.zip`, built with `./make_xdelta.sh <DELTARUNE folder>`): a patch for
+Chapter 2's `data.win` plus the `even_stronger` folder the mod loads music and art from. Apply it with Delta Patcher (or
+any xdelta tool) and copy the folder next to `data.win`; the zip's README has the steps. Everything borrowed from the other
+chapters is already inside the patch, so only Chapter 2 is needed. It fits one exact `data.win` (the README lists its MD5),
+so it's tied to one DELTARUNE version; the patcher below works across versions.
+
 **B. Patcher**, which modifies your installed game:
 
 1. Put `EvenStrongerPatcher.exe` in your DELTARUNE folder (next to `DELTARUNE.exe`) and run it.

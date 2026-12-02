@@ -6,9 +6,12 @@ What's in here
 
 How to install
   1. Back up DELTARUNE/chapter2_windows/data.win (copy it somewhere safe).
-  2. Apply even_stronger.xdelta to that data.win with any xdelta tool
-     (Delta Patcher, xdelta UI, or: xdelta3 -d -s data.win even_stronger.xdelta data_new.win),
-     then put the patched file back as chapter2_windows/data.win.
+  2. Patch it with Delta Patcher (in the DeltaPatcher folder, if your zip came with it):
+       - "Original file": DELTARUNE/chapter2_windows/data.win
+       - "XDelta patch":  chapter2_windows/even_stronger.xdelta from this zip
+       - press "Apply patch". It patches data.win in place.
+     (Any xdelta tool works: xdelta UI, or  xdelta3 -d -s data.win even_stronger.xdelta data_new.win
+     and then rename data_new.win to data.win.)
   3. Copy the even_stronger folder into DELTARUNE/chapter2_windows/ (next to data.win).
   4. Start Chapter 2 on a NEW file.
 
