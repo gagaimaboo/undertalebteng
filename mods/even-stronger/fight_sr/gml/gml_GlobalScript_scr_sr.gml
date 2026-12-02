@@ -134,14 +134,16 @@ function scr_sr_monstersetup()
     if (global.monstertype[myself] == 120)
     {
         global.monstername[myself] = "Susie";
-        global.monstermaxhp[myself] = hard ? 3200 : 2600;
+        // enough to see all twelve of her attacks: a turn of FIGHT + Ice Shock does ~450-600 here, Snowgrave ~1500
+        global.monstermaxhp[myself] = hard ? 9000 : 7500;
         global.monsterat[myself] = hard ? 11 : 9;
         global.monsterdf[myself] = 2;
     }
     else
     {
         global.monstername[myself] = "Ralsei";
-        global.monstermaxhp[myself] = hard ? 2600 : 2100;
+        // enough to see his five (and the ones after) before he goes down
+        global.monstermaxhp[myself] = hard ? 5400 : 4500;
         global.monsterat[myself] = hard ? 11 : 9;
         global.monsterdf[myself] = 1;
     }

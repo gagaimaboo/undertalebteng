@@ -113,6 +113,8 @@ Ralsei can be killed and the ending cutscene plays (my own take).
   flings them off along the spin, each flashing the way it'll go just before.
   Burning walls: own flame tiles; the burn strips follow the box and only reach 3px past where the soul's
   hitbox stops (6.75/6.25/4.75/4.25 px from the left/top/right/bottom edge), so only hugging a wall burns.
+- HP: Susie 7500 (hard 9000), Ralsei 4500 (hard 5400): a turn of FIGHT + Ice Shock does ~450-600 on this route
+  and Snowgrave ~1500, so you see every attack before they go down.
 - Hard route: shots 15% faster, 15% less time between them, more HP.
 - Grazing doesn't shorten turns here (timepoints 0), so every attack plays out in full.
 - Music: placeholder (berdly_battle_heartbeat_true.ogg) until the OST.
