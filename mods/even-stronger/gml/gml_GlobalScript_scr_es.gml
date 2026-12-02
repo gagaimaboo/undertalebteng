@@ -10,7 +10,9 @@
 //   2456  Berdly killed: LV 3
 //   2457-2459  the secret rings (scr_es_rings)
 //   2465  Noelle turned, after the car ride (the weird route sting)
-//   2466  'Who do you think you are.': Kris gave up fighting the player
+//   2466  'Who do you think you are.': Kris gave up fighting the player (the Susie & Ralsei fight is harder)
+//   2467  the carnival scene with Susie and Ralsei has played (a retry goes straight to their fight)
+//   2468  Susie and Ralsei's fight is over (Ralsei is dead)
 //
 // spells added: 40 X-Slash (Kris), 41 Slashrush (Kris), 42 FrostNova (Noelle)
 
@@ -46,6 +48,9 @@ function scr_es_setspells()
 function scr_es_fightdmg(argument0)
 {
     var d = argument0;
+    // Susie and Ralsei: FIGHT works (the fight's own HP gates decide when anyone goes down)
+    if (scr_es_srfight())
+        return d;
     // the Roaring Knight: FIGHT works, but the party hits 20% softer and FIGHT another 3% softer
     if (scr_es_knightfight())
         return max(1, round(d * 0.8 * 0.97));
@@ -88,6 +93,9 @@ function scr_es_knightfight()
 // a slash is about to hit monster slot argument0 for argument1 damage: make it a real kill
 function scr_es_markslashkill(argument0, argument1)
 {
+    // Susie and Ralsei only go down when their fight says so
+    if (scr_es_srfight())
+        exit;
     if (argument1 >= global.monsterhp[argument0] && i_ex(global.monsterinstance[argument0]))
     {
         if (global.flag[51 + argument0] == 0)
@@ -542,6 +550,29 @@ function scr_es_text(argument0)
             {
                 msgsetloc(0, "\\E6* ...right./", "es_rk_16");
                 msgnextloc("\\E1* I'll stay anyway./%", "es_rk_17");
+            }
+            return 1;
+        // the carnival, in the red: the one choice there is (the other only asks again)
+        case 24540:
+            global.choicemsg[0] = "Proceed.";
+            global.choicemsg[1] = "......";
+            global.choicemsg[2] = " ";
+            global.choicemsg[3] = " ";
+            scr_speaker("no_name");
+            msgsetloc(0, "* ...../", "es_sr_pr1");
+            msgnextloc("\\C2 ", "es_sr_pr2");
+            return 1;
+        case 24541:
+            scr_speaker("no_name");
+            if (global.choice == 0)
+            {
+                msgsetloc(0, "* ...../%", "es_sr_pr3");
+            }
+            else
+            {
+                msgsetloc(0, "* ...../", "es_sr_pr4");
+                msgnextloc("\\C2 ", "es_sr_pr5");
+                global.msc = 24540;
             }
             return 1;
         // after the car ride: Noelle, off the road, thinking out loud

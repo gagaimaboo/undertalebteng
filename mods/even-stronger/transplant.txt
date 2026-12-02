@@ -62,3 +62,7 @@ argfix scr_var 1 sprite
 argfix scr_var_delayed 1 sprite
 argfix scr_draw_beam_color 4 sprite
 argfix scr_script_repeat 5 object
+
+# the Susie & Ralsei fight: Ralsei's dark fire (the Roaring Knight's) and its ground fire
+sprite spr_roaring_fire2
+sprite spr_rk_split_flame

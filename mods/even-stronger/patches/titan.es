@@ -4,7 +4,7 @@
 @find
 switch (arg0)
 @before
-if (scr_es_on() && arg0 != 240 && arg0 != 241 && arg0 != 242 && scr_es_titan_flag(global.flag[54]))
+if (scr_es_on() && arg0 != 240 && arg0 != 241 && arg0 != 242 && arg0 != 250 && scr_es_titan_flag(global.flag[54]))
     arg0 = (global.flag[54] == 534 || global.flag[54] == 570) ? 242 : 241;
 @end
 

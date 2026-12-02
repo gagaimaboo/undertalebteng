@@ -1,0 +1,67 @@
+# Copied from the player's own Chapter 4 at patch time (see ../patcher/Transplant.cs). Names only.
+# Gerson's green soul: the shield and the spears/shells it blocks. Axes and busters are drawn over them.
+object obj_spearblocker
+object obj_spearshot
+allow obj_spearblocker
+allow obj_spearshot
+allow obj_shield_just_particle
+allow obj_green_heart_particle
+allow obj_heart_sparkle
+allow obj_gerson_gradient_telegraph
+allow obj_es_stub
+allow obj_gerson_animation
+# Chapter 2's battle, party and dialogue run the show
+keep scr_attack_override
+keep scr_attackphase
+keep scr_damage
+keep scr_damage_all
+keep scr_debug
+keep scr_defeatrun
+keep scr_enemy_object_init
+keep scr_enemyblcon
+keep scr_gameover
+keep scr_guardpeek
+keep scr_monstersetup
+keep scr_moveheart
+keep scr_speaker
+keep scr_spellmenu_setup
+keep scr_tensionheal
+keep snd_play
+keep scr_monsterdefeat
+keep scr_spareanim
+keep scr_recruit
+keep scr_wincombat
+keep scr_nextact
+keep scr_battletext_default
+keep scr_randomtarget
+keep scr_turntimer
+keep scr_bullet_inherit
+keep scr_enemy_hurt
+keep scr_healitemspell
+keep scr_oflash
+keep scr_shakeobj
+keep scr_heartcolor
+keep scr_bullet_init
+# the shield is Kris's sword here, not Susie's axe (art/sr_kris_sword.png, same 64x64 layout, 3 frames)
+rename spr_spearblocker scr_sr_sword()
+# fire: Ralsei's (the incense fireball and its burst), small flames for sparks, the Titan Spawn for attack 15
+sprite spr_incense_fire_bullet
+sprite spr_incense_fire_explosion1
+sprite spr_toriel_flame
+sprite spr_bullet_ghostfire
+sprite spr_titan_spawn_idle
+# the shield asks Gerson's enemy object two things (diagonals on, transform sound played): a stand-in answers
+rename obj_hammer_of_justice_enemy obj_sr_hoj
+# attack 15: the Titan Spawns' own bullets (darkshapes) and the light around the soul that burns them away
+object obj_darkshape_manager
+allow obj_darkshape
+allow obj_redshape
+# attack 12: Gerson's red-soul shell (the pinball) and everything it does, batted around by Susie instead of Gerson
+object obj_gerson_shell_pinball
+allow obj_gerson_shell_pinball
+allow obj_battle_marker
+rename obj_gerson_shell_kick_controller obj_sr_atk
+rename obj_gerson_teleport_generic obj_sr_susiepop
+rename spr_gerson_swing spr_susieb_attack
+rename spr_gerson_swing_down_new spr_susieb_attack
+rename spr_thrash_star scr_sr_firespr()

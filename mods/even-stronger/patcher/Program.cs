@@ -301,8 +301,9 @@ static class Program
         var edited = new Dictionary<string, List<string>>();
         // 0. code, sprites and sounds copied from the player's own other chapters:
         //    transplant.txt = Chapter 3 (the Roaring Knight), transplant4.txt = Chapter 4 (Titan Spawns, Gerson),
-        //    transplant5.txt = Chapter 5, transplant1.txt = Chapter 1
-        foreach (var (file, chap, prefix) in new[] { ("transplant1.txt", 1, "es1_"), ("transplant.txt", 3, "es3_"), ("transplant4.txt", 4, "es4_"), ("transplant5.txt", 5, "es5_") })
+        //    transplant5.txt = Chapter 5, transplant1.txt = Chapter 1, transplant4_sr.txt = Chapter 4 again for the
+        //    Susie & Ralsei fight (its own renames and its own copies of functions, so it can't touch the Titan Spawns')
+        foreach (var (file, chap, prefix) in new[] { ("transplant1.txt", 1, "es1_"), ("transplant.txt", 3, "es3_"), ("transplant4.txt", 4, "es4_"), ("transplant4_sr.txt", 4, "sr4_"), ("transplant5.txt", 5, "es5_") })
         {
             string tspec = ModText(file);
             if (tspec.Trim().Length == 0) continue;

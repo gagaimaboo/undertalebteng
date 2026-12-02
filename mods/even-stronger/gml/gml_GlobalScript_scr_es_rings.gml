@@ -58,6 +58,9 @@ function scr_es_ringcost(_spell, _cost)
 {
     if (_spell != 9 && _spell != 10 && _spell != 42)
         return _cost;
+    // heavily nerfed against Susie and Ralsei: barely cheaper at all
+    if (scr_es_srfight() && (global.charweapon[4] == 61 || global.charweapon[4] == 62))
+        return _cost * ((global.charweapon[4] == 61) ? 0.85 : 0.8);
     if (global.charweapon[4] == 61)
         return _cost * 0.4;
     if (global.charweapon[4] == 62)
@@ -143,6 +146,8 @@ function scr_es_ringtint()
 // Returns 1 when the ring took over.
 function scr_es_noellekill(_s, _dmg)
 {
+    if (scr_es_srfight())
+        return 0;
     var w = global.charweapon[4];
     if (w != 61 && w != 62)
         return 0;
