@@ -23,7 +23,7 @@ so it's for your own use; it's never committed here.
 The patcher backs up the original as `chapter2_windows/data.win.even_stronger_backup`. Running it again re-patches from
 that clean backup. To uninstall run `EvenStrongerPatcher.exe --restore`.
 
-The Titan Spawns come from your own Chapter 4 the same way (Chapter 4 has to be installed too). The Roaring Knight's sprites and sounds come from your own Chapter 3, so Chapter 3 has to be installed next to
+The Titan Spawns come from your own Chapter 4 the same way (Chapter 4 has to be installed too). Susie and Ralsei's fight borrows from your own Chapters 1, 4 and 5 too (Susie's Chapter 1 axe, Gerson's green-soul shield and spears, Chapter 5's purple soul), so a full DELTARUNE install is needed. The Roaring Knight's sprites and sounds come from your own Chapter 3, so Chapter 3 has to be installed next to
 Chapter 2 (it is in any full DELTARUNE install).
 
 If a game update moves something the mod hooks into, the patcher still finishes. It prints a warning for each hook
