@@ -117,15 +117,15 @@ it couldn't place, so send that list over.
   - The third mouse room comes up already solved, the way the weird route leaves it: the puzzle and its tower are frozen solid, no platform falls, and the way out is open.
   - It snows under a dark blue filter, both taken from Chapter 3's snowing green room.
   - The music is slowed to a quarter of its speed.
-- **The carnival:** Susie and Ralsei finally catch up, see Kris and Noelle, and back away. They'll find the Fountain themselves. Then Queen stops running.
-- **Early Queen fight:**
-  - Her theme is slowed down.
-  - FIGHT works here, and abilities hit harder.
-  - She has +10% HP and damage, and her attacks are 3% faster.
-  - Her shields still soak damage until they break.
-  - Berdly isn't plugged in as her battery, because he's gone.
-  - The fight ends the moment she hits 0.
-- **Queen's death:** a long last talk, with three of her memories shown as pictures: her lit-up city, the lights going out, then snow. Then she really dies. Berdly's city scenes are skipped.
+- **The carnival:** Queen isn't there. Kris takes the prize off the empty stand and opens it early: a chewed paper crown. Noelle freezes it on Kris's say-so and Kris tosses it aside.
+  - Susie and Ralsei catch up. They recognise the faces from the screens, but Susie shrugs it off (Queen's just scared they'll seal the Fountain), and they join the party... the jingle starts normal and slows right down.
+  - A little way on, Kris shakes. Black. Then everything's red and everyone's a black silhouette, and there's one choice: **Proceed.** (the other one only asks again). Kris cuts Ralsei five times and he goes down.
+  - The light comes back with GALLERY. Susie's axe catches Kris (the damage carries into the fight), Kris misses her, she goes for a Rude Buster, and it cuts to black: Noelle's ice, Susie's grunt, a slash. Both of them on the floor. They talk, get back up, and the fight starts.
+- **Susie & Ralsei** (replaces the early Queen fight): 19 attacks. Susie first (her axes, Gerson's green-soul shield and spears from your own Chapter 4, rude busters, Chapter 5's purple soul), then Ralsei once she's down (fire, his song, Titan Spawns and the bright soul from Chapter 4), then Susie gets back up for a barrage, then Ralsei's ult. After the ult, any hit on either of them ends it: Ralsei dies (`obj_deathanim`, like every kill here), Susie drops her axe.
+  - "Who do you think you are." makes the whole fight faster and tougher.
+  - FIGHT works in this fight. The ToxicRing and BloodRing are heavily nerfed here (most of their ATK/MAG is gone and ice spells cost almost full price).
+  - A game over brings you straight back into the fight.
+  - Afterwards Susie is left on the ground, and Kris and Noelle move on. Berdly's city scenes are skipped.
 - **City music:** the city and the trash zone play the alternate Cyber City track.
 - **Battle theme:** regular encounters play Chapter 3's **Vapor Buster** instead of the normal battle music. Bosses keep theirs.
 

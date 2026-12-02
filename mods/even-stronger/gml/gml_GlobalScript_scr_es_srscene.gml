@@ -57,23 +57,26 @@ function scr_es_sr_battle(_sm, _rm)
     scr_battle(250, 1, _sm, _rm, 0);
 }
 
-// a pose on an actor that faces the other way: battle sprites face right, so flipped ones are mirrored in place
+// a pose on an actor, in place: the body and the feet stay where they were. Battle sprites are wider and taller
+// than overworld ones and face right, so a flipped one is mirrored around the body.
+function scr_es_sr_bodyoff(_spr)
+{
+    var w = sprite_get_width(_spr);
+    return (w > 50) ? (w * 2 * 0.4) : w;
+}
+
 function scr_es_sr_pose(_a, _spr, _img, _flip)
 {
     with (_a)
     {
-        var wasflip = (image_xscale < 0);
-        if (wasflip)
-            x -= sprite_get_width(sprite_index) * 2;
+        var cx = (image_xscale < 0) ? (x - scr_es_sr_bodyoff(sprite_index)) : (x + scr_es_sr_bodyoff(sprite_index));
+        var foot = y + (sprite_get_height(sprite_index) * 2);
         sprite_index = _spr;
         image_index = _img;
         image_speed = 0;
-        image_xscale = 2;
-        if (_flip)
-        {
-            image_xscale = -2;
-            x += sprite_get_width(_spr) * 2;
-        }
+        image_xscale = _flip ? -2 : 2;
+        x = _flip ? (cx + scr_es_sr_bodyoff(_spr)) : (cx - scr_es_sr_bodyoff(_spr));
+        y = foot - (sprite_get_height(_spr) * 2);
     }
 }
 
@@ -134,7 +137,7 @@ function scr_es_city07_step()
         c_wait(20);
         c_speaker("no_name");
         c_msgsetloc(0, "* (You opened it early.)/", "es_sr_a3");
-        c_msgnextloc("* (Inside is a paper crown with \"#1 FAN\" written on it. Someone chewed on the corner.)/", "es_sr_a4");
+        c_msgnextloc("* (Inside is a paper crown with \"No. 1 FAN\" written on it. Someone chewed on the corner.)/", "es_sr_a4");
         c_msgnextloc("* (It's absolute trash.)/%", "es_sr_a5");
         c_talk_wait();
         c_sel(kr);
@@ -264,6 +267,7 @@ function scr_es_city07_step()
         // the frozen prize stays where it landed
         es_gift = scr_dark_marker(es_giftx, es_gifty, spr_cutscene_15_gift);
         es_gift.image_blend = make_color_rgb(140, 200, 255);
+        es_gift.depth = 100000 - (es_gifty * 10);
         with (obj_caterpillarchara)
         {
             visible = 1;
@@ -396,7 +400,7 @@ function scr_es_sr_snapscene()
     c_wait(10);
     // Kris is at Ralsei's side in a blink, and cuts him five times
     c_sel(kr);
-    c_setxy(rx + 54, ry);
+    c_setxy(rx + 70, ry);
     c_var_instance(id, "es_ev", 2);
     c_wait(4);
     c_var_instance(ov, "slash", 1);
@@ -535,7 +539,6 @@ function scr_es_sr_event(_ev)
         case 3:
             // Ralsei goes down
             scr_es_sr_pose(ra_actor, spr_ralseib_defeat, 0, false);
-            ra_actor.y += 6;
             break;
         case 4:
             // Kris lowers the sword; the light comes back
@@ -593,7 +596,6 @@ function scr_es_sr_event(_ev)
             scr_es_sr_pose(su_actor, spr_susieb_attackready_unhappy, 0, true);
             su_actor.image_blend = c_white;
             scr_es_sr_pose(ra_actor, spr_ralseib_attackready, 0, true);
-            ra_actor.y -= 6;
             break;
     }
 }
