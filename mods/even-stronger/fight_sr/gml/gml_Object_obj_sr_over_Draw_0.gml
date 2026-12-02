@@ -7,6 +7,19 @@ if (black > 0)
     draw_set_alpha(1);
     draw_set_color(c_white);
 }
+if (ult > 0)
+{
+    // the ult: Snowgrave's wash of colour (white to blue there, deep red to orange here) and its snow, two layers of
+    // bg_snowfall tiled and scrolling, as heat raining down
+    draw_set_alpha(ult * 0.35);
+    draw_rectangle_colour(camerax() - 10, cameray() - 10, camerax() + 700, cameray() + 500, make_color_rgb(110, 0, 12), make_color_rgb(110, 0, 12), make_color_rgb(255, 110, 20), make_color_rgb(255, 110, 20), false);
+    draw_set_alpha(1);
+    heatx += 1.5;
+    draw_set_blend_mode(bm_add);
+    draw_background_tiled_ext(bg_snowfall, heatx / 1.5, t * 6, 2, 2, make_color_rgb(255, 140, 40), ult * 0.5);
+    draw_background_tiled_ext(bg_snowfall, heatx, t * 8, 2, 2, make_color_rgb(255, 70, 20), ult);
+    draw_set_blend_mode(bm_normal);
+}
 if (walls > 0 && i_ex(obj_growtangle))
 {
     // the walls are on fire (art/sr_fwall.png): flames lick in from every side of the box

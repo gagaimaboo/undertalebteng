@@ -118,3 +118,9 @@ Ralsei can be killed and the ending cutscene plays (my own take).
 - Hard route: shots 15% faster, 15% less time between them, more HP.
 - Grazing doesn't shorten turns here (timepoints 0), so every attack plays out in full.
 - Music: placeholder (berdly_battle_heartbeat_true.ogg) until the OST.
+- Ult (19), rebuilt: the battle box is the whole screen with its borders hidden. Walls of fire up both sides (Chapter 2's
+  Snowgrave snowflake pillar, its spawn/rise/twist/mirror code, made of fire, three columns a side) that burn if you go in;
+  heat raining down (Snowgrave's bg_snowfall layers, tinted) over a deep red wash. Titan Spawns crawl out of the fire
+  (hidden behind it until they're out), burning, faster the longer you last; at the end eight come out and burst one after
+  another; then Ralsei lets it melt (the walls drip and go out, the dark lifts). After the ult any hit on either of them
+  is lethal and ends the fight (both left on 1 HP).

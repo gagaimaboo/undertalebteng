@@ -170,7 +170,10 @@ function scr_sr_hplock(_who)
     if (inst.object_index == obj_sr_susie_enemy)
     {
         global.monsterhp[_who] = 1;
-        global.sr_susiedown = 1;
+        if (global.sr_ralseikillable)
+            global.sr_ending = 1;
+        else
+            global.sr_susiedown = 1;
     }
     else if (inst.object_index == obj_sr_ralsei_enemy)
     {
@@ -204,7 +207,7 @@ function scr_sr_nextattack()
         a++;
         if (a > 17)
             a = 13;
-        if (global.sr_ralseidown)
+        if (global.sr_ralseidown && !global.sr_ralseikillable)
             a = 18;
     }
     else if (a == 18)
@@ -213,7 +216,8 @@ function scr_sr_nextattack()
     }
     else
     {
-        a = 19;
+        // after the ult they're spent: one hit on either of them ends it. Until then, his five again
+        a = 13;
         global.sr_ralseikillable = 1;
     }
     global.sr_attack = a;
@@ -323,6 +327,9 @@ function scr_sr_damagefilter(_who, _dmg)
     if (!i_ex(global.monsterinstance[_who]))
         return _dmg;
     var inst = global.monsterinstance[_who];
+    // after the ult, any hit at all is the last one
+    if (global.sr_ralseikillable && _dmg > 0)
+        return max(_dmg, global.monsterhp[_who]);
     if (inst.object_index == obj_sr_ralsei_enemy && global.sr_phase == 0 && _dmg > 0)
     {
         with (obj_sr_susie_enemy)

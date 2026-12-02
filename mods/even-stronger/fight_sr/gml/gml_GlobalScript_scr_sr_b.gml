@@ -112,6 +112,14 @@ function scr_sr_bnew(_kind, _x, _y)
             b.fling = 30;
             b.flung = 0;
             break;
+        case "fflake":
+            // a flame of the ult's fire walls: Chapter 2's Snowgrave snowflake, made of fire
+            b.active = 0;
+            b.siner = 0;
+            b.fframe = 0;
+            b.fsz = 2;
+            b.melt = 0;
+            break;
         case "faft":
             b.active = 0;
             b.spr = spr_pixel_white;
@@ -637,6 +645,18 @@ function scr_sr_b_step()
             image_xscale = 8 / 16;
             image_yscale = image_xscale;
             break;
+        case "fflake":
+            // Snowgrave's snowflake: twisting as it goes (Step), gone after 30 frames; melting ones drip and fade
+            active = 0;
+            siner++;
+            if (melt)
+                image_alpha = max(0, image_alpha - 0.035);
+            if (life >= 30)
+            {
+                instance_destroy();
+                exit;
+            }
+            break;
         case "shock":
             // a ring of heat rushing out from a burst
             active = 0;
@@ -885,6 +905,21 @@ function scr_sr_b_draw()
             draw_sprite_ext(psp, 1, x, y, 2, 1.7, pa, c_red, vis * 0.35);
             draw_set_blend_mode(bm_normal);
             draw_sprite_ext(psp, 0, x, y, 1.6, 1.4, pa, c_white, vis);
+            break;
+        case "fflake":
+            // as Snowgrave draws its snowflakes: itself (twisting), and two copies swinging out either side, wider here
+            var flsp = scr_sr_art("sr_fstar", 4, 16, 16);
+            var fcol = melt ? make_color_rgb(150, 40, 30) : c_white;
+            var sw = sin(siner / 3);
+            draw_sprite_ext(flsp, fframe, x, y, sin(siner) * fsz, fsz, 0, fcol, image_alpha);
+            draw_sprite_ext(flsp, fframe, x + (sw * 45), y, sw * fsz, fsz, 0, fcol, image_alpha);
+            draw_sprite_ext(flsp, fframe, x - (sw * 45), y, sw * fsz, fsz, 0, fcol, image_alpha);
+            if (!melt)
+            {
+                draw_set_blend_mode(bm_add);
+                draw_sprite_ext(flsp, 1, x, y, fsz * 1.2, fsz * 1.2, 0, c_orange, 0.12);
+                draw_set_blend_mode(bm_normal);
+            }
             break;
         case "shock":
             draw_set_blend_mode(bm_add);
@@ -1172,6 +1207,11 @@ function scr_sr_dsdraw()
     var spr = (image != 0) ? shrink_sprite : sprite_index;
     var img = (image != 0) ? image : ((timer + individuality) * 0.25);
     var heat = 0, hcol = c_orange;
+    if (variable_instance_exists(id, "sr_burning") && sr_burning)
+    {
+        heat = 0.22 + (0.12 * sin((timer + individuality) * 0.6));
+        hcol = merge_color(c_orange, c_red, 0.4 + (0.3 * sin(timer * 0.3)));
+    }
     if (warm)
         heat = 0.45 + (0.25 * sin(timer * 0.8));
     if (boom > 0)
@@ -1281,5 +1321,70 @@ function scr_sr_dsboom(_target)
         db.xs = 0.6 + random(0.5);
         db.ys = db.xs;
         db.fade = 0.035;
+    }
+}
+
+// every Titan Spawn's turn (attacks 15 and 19): bigger, breathing fire at the soul (glowing first), and when one's
+// been told to burst (sr_boom > 0) it swells for 40 frames and goes off as a ring of fire
+function scr_sr_dsupdate(_tg)
+{
+    with (obj_darkshape)
+    {
+        if (!variable_instance_exists(id, "sr_breath"))
+        {
+            sr_breath = 34 + irandom(30);
+            sr_warm = 0;
+            sr_boom = 0;
+            image_xscale = 1.7;
+            image_yscale = 1.7;
+            pushback_radius = 72;
+        }
+        if (sr_boom > 0)
+        {
+            sr_boom++;
+            myspeed = 0;
+            if (sr_boom >= 40)
+            {
+                scr_sr_dsboom(_tg);
+                instance_destroy();
+            }
+        }
+        else if (active && light < 0.8 && i_ex(obj_heart) && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) < 220)
+        {
+            sr_breath--;
+            if (sr_breath == 20)
+            {
+                sr_warm = 1;
+                snd_play_pitch(snd_rocket, 1.3);
+            }
+            if (sr_breath <= 0 && (sr_breath mod 4) == 0)
+                scr_sr_dsbreath(_tg);
+            if (sr_breath <= -14)
+            {
+                sr_breath = 70 + irandom(50);
+                sr_warm = 0;
+            }
+        }
+        else
+            sr_warm = 0;
+    }
+}
+
+// embers coming off a burning Titan Spawn (the ult): _n of them, drifting up and fading
+function scr_sr_dsember(_x, _y, _n)
+{
+    for (var i = 0; i < _n; i++)
+    {
+        var e = scr_sr_bnew("faft", _x + random_range(-22, 22), _y + random_range(-22, 22));
+        e.spr = scr_sr_art("sr_fshard", 2, 8, 4);
+        e.fr = (_n > 1) ? 0 : 1;
+        e.ang = 90;
+        e.dir = 90 + random_range(-35, 35);
+        e.spd = (_n > 1) ? (1.5 + random(3)) : (0.8 + random(1.2));
+        e.xs = 0.5 + random(0.5);
+        e.ys = e.xs;
+        e.col = choose(c_white, c_orange, make_color_rgb(255, 200, 120));
+        e.addb = (_n == 1);
+        e.fade = (_n > 1) ? 0.03 : 0.05;
     }
 }

@@ -38,3 +38,9 @@ if (atk == 14)
 // attack 10 sped the soul up
 with (obj_heart)
     wspeed = global.sp;
+// the ult's over: both of them are down to their last
+if (atk == 19)
+{
+    global.monsterhp[0] = 1;
+    global.monsterhp[1] = 1;
+}

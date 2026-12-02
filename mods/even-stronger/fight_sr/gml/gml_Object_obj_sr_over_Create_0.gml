@@ -11,3 +11,6 @@ cn_y = 0;
 cn_dir = 180;
 cn_ang = 0;
 cn_warn = -1;
+// the ult: Snowgrave's sky and falling snow, as heat
+ult = 0;
+heatx = 0;

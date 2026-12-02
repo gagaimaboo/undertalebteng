@@ -359,13 +359,45 @@ function scr_sr_atk_setup()
             }
             break;
         case 19:
-            // ULT: the box takes the whole screen and everything else goes dark
-            dur = 760;
-            boxsx = 8.6;
-            boxsy = 6.5;
+            // ULT: Ralsei's fire takes the whole screen. Walls of fire up both sides (Snowgrave's pillar, as fire), heat
+            // raining down (Snowgrave's snow, as heat), and Titan Spawns crawling out of the fire, faster the longer
+            // you last; at the end a crowd of them comes out and bursts, then Ralsei lets it all melt away
+            dur = 820;
+            // the battle box is the whole screen, its borders hidden: the screen's edges are the only edges, and the walls
+            // of fire on either side are what you can't go through (they burn)
+            boxsx = 640 / 75;
+            boxsy = 480 / 75;
             scr_sr_soul(0);
             scr_sr_pose(obj_sr_ralsei_enemy, 1, 60);
             scr_sr_pose(obj_sr_susie_enemy, 2, 45);
+            var dm19 = instance_create(0, 0, obj_darkshape_manager);
+            dm19.damage = global.monsterat[1] * 5;
+            dm19.target = mytarget;
+            dm19.grazepoints = 3;
+            dm19.timepoints = 0;
+            dm19.inv = 60;
+            with (dm19)
+            {
+                sr_spawned = 0;
+                pattern_to_use = function()
+                {
+                };
+            }
+            with (obj_darkshape_light_aura)
+                radius_goal = 56;
+            unext = 60;
+            ugap = 46;
+            melt = 0;
+            // the fire walls' burn zones (the solid part of each pillar)
+            for (var wi = 0; wi < 2; wi++)
+            {
+                var ww19 = scr_sr_bnew("wall", camerax() + ((wi == 0) ? 0 : 536), cameray());
+                ww19.image_xscale = 104 / 4;
+                ww19.image_yscale = 480 / 4;
+                ww19.maxlife = dur + 10;
+                ww19.active = 0;
+                ww19.side = 9;
+            }
             break;
         default:
             dur = 200;
@@ -625,47 +657,7 @@ function scr_sr_atk_tick()
         case 15:
             // the Titan Spawns are bigger here, breathe fire at the soul (they glow first), and now and then one swells
             // up and bursts into a ring of fire (never one right next to the soul, at most four a turn)
-            var tg15 = mytarget;
-            with (obj_darkshape)
-            {
-                if (!variable_instance_exists(id, "sr_breath"))
-                {
-                    sr_breath = 34 + irandom(30);
-                    sr_warm = 0;
-                    sr_boom = 0;
-                    image_xscale = 1.7;
-                    image_yscale = 1.7;
-                    pushback_radius = 72;
-                }
-                if (sr_boom > 0)
-                {
-                    sr_boom++;
-                    myspeed = 0;
-                    if (sr_boom >= 40)
-                    {
-                        scr_sr_dsboom(tg15);
-                        instance_destroy();
-                    }
-                }
-                else if (active && light < 0.8 && i_ex(obj_heart) && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) < 220)
-                {
-                    sr_breath--;
-                    if (sr_breath == 20)
-                    {
-                        sr_warm = 1;
-                        snd_play_pitch(snd_rocket, 1.3);
-                    }
-                    if (sr_breath <= 0 && (sr_breath mod 4) == 0)
-                        scr_sr_dsbreath(tg15);
-                    if (sr_breath <= -14)
-                    {
-                        sr_breath = 70 + irandom(50);
-                        sr_warm = 0;
-                    }
-                }
-                else
-                    sr_warm = 0;
-            }
+            scr_sr_dsupdate(mytarget);
             if (t > 90 && booms < 4 && (t mod 95) == 0)
             {
                 var pick = noone;
@@ -690,7 +682,6 @@ function scr_sr_atk_tick()
                 global.turntimer = 24;
             break;
         case 16:
-        case 19:
             // a dark fire in the middle; every so often a ring of fire spins out of it: evenly spaced flames with short
             // gaps between them to slip through (wider the further out it gets), a few more flames each time
             if (t == 2)
@@ -712,12 +703,6 @@ function scr_sr_atk_tick()
                 ringat = irandom(359);
                 ringdir = 1;
             }
-            if (atk == 19)
-            {
-                over.black = min(1, over.black + 0.05);
-                if (i_ex(obj_heart))
-                    obj_heart.depth = -30;
-            }
             if (t == ringnext && t < (dur - 60))
             {
                 ringat += irandom_range(-70, 70);
@@ -729,21 +714,127 @@ function scr_sr_atk_tick()
                 ringnext = t + scr_sr_wait(ringint);
                 scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
             }
-            // the ULT: Susie's busters sweep along the bottom, faster and faster: stay up
-            if (atk == 19 && t > 60 && t < (dur - 40))
+            break;
+        case 19:
+            // the box is the whole screen and you don't see it
+            with (obj_growtangle)
             {
-                var bi = max(16, 44 - floor(t / 25));
-                if ((t mod bi) == 0)
+                x = lerp(x, camerax() + 320, 0.25);
+                y = lerp(y, cameray() + 240, 0.25);
+                visible = (other.melt && other.t > 760);
+            }
+            var won19 = (t > 30 && !melt);
+            with (obj_sr_b)
+            {
+                if (kind == "wall" && side == 9)
+                    active = won19;
+            }
+            if (i_ex(obj_heart))
+            {
+                obj_heart.depth = -30;
+                if (t == 6)
                 {
-                    var fromleft = (irandom(1) == 0);
-                    var ln19 = scr_sr_bnew("line", fromleft ? (camerax() - 30) : (camerax() + 670), cameray() + 300 + random(150));
-                    ln19.dir = fromleft ? 0 : 180;
-                    ln19.spd = scr_sr_spd(5);
-                    ln19.acc = 0.12;
-                    ln19.maxlife = 150;
-                    ln19.image_xscale = 0.8;
-                    ln19.image_yscale = 0.8;
-                    snd_play_pitch(snd_rudebuster_swing, 1.2);
+                    obj_heart.x = camerax() + 310;
+                    obj_heart.y = cameray() + 220;
+                }
+            }
+            if (!melt)
+            {
+                over.black = min(0.9, over.black + 0.05);
+                over.ult = min(1, over.ult + 0.04);
+            }
+            // the walls of fire: Snowgrave's pillar, three columns of it up each side of the screen
+            if (t >= 4 && (!melt || (t mod 2) == 0) && t < (dur - 30))
+            {
+                var cols = [20, 62, 104, 536, 578, 620];
+                var cy0 = [560, 600, 520, 520, 600, 560];
+                for (var ci = 0; ci < 6; ci++)
+                {
+                    var fl = scr_sr_bnew("fflake", camerax() + cols[ci], cameray() + cy0[ci]);
+                    fl.gravity = melt ? 0.5 : -2;
+                    fl.vspeed = sin(t / 2) * 0.5;
+                    if (melt)
+                        fl.y = cameray() - 20 - random(60);
+                    fl.siner = t / 2;
+                    fl.fframe = ((ci + t) mod 2) * 3;
+                    fl.melt = melt;
+                }
+            }
+            if (t == 4)
+                snd_play_pitch(snd_snowgrave, 0.6);
+            // Titan Spawns crawl out of the fire on either side, more and more often
+            if (t >= unext && t < 540)
+            {
+                var side19 = irandom(1);
+                var sy19 = cameray() + 50 + random(380);
+                with (obj_darkshape_manager)
+                {
+                    scr_bullet_create(camerax() + (side19 ? 595 : 45), sy19, obj_darkshape);
+                    sr_spawned++;
+                }
+                unext = t + max(scr_sr_wait(16), ugap);
+                ugap -= 2;
+            }
+            // and the longer you last, the faster they come at you
+            var fast19 = 1 + min(1.3, t / 300);
+            // inside the fire they're behind it (you only see them once they come out), and they burn the whole time
+            with (obj_darkshape)
+            {
+                speed_max_multiplier = fast19;
+                var infire = (x < (camerax() + 100) || x > (camerax() + 540));
+                depth = infire ? -20 : -25;
+                sr_burning = 1;
+                if (!infire && (other.t mod 3) == 0)
+                    scr_sr_dsember(x, y, 1);
+                // and when the light finishes one, it goes up in embers
+                if (light >= 0.97 && !variable_instance_exists(id, "sr_embered"))
+                {
+                    sr_embered = 1;
+                    scr_sr_dsember(x, y, 12);
+                    snd_play_pitch(snd_rocket, 1.8);
+                }
+            }
+            scr_sr_dsupdate(mytarget);
+            // the end of it: a crowd of them comes out of the walls and they go off one after another
+            if (t == 560)
+            {
+                snd_play_pitch(snd_chargeshot_charge, 0.9);
+                for (var fi = 0; fi < 8; fi++)
+                {
+                    var fy19 = cameray() + 70 + ((fi div 2) * 110);
+                    var fx19 = camerax() + (((fi mod 2) == 0) ? 118 : 522);
+                    with (obj_darkshape_manager)
+                    {
+                        var nb19 = scr_bullet_create(fx19, fy19, obj_darkshape);
+                        nb19.sr_boomat = 600 + (fi * 12);
+                    }
+                }
+            }
+            with (obj_darkshape)
+            {
+                if (variable_instance_exists(id, "sr_boomat") && variable_instance_exists(id, "sr_boom") && sr_boom == 0 && other.t >= sr_boomat)
+                {
+                    sr_boom = 1;
+                    sr_warm = 0;
+                }
+            }
+            // Ralsei lets it melt: the walls drip down and go out, the heat stops, the dark lifts
+            if (t == 720)
+            {
+                melt = 1;
+                boxsx = 2.6;
+                boxsy = 2.4;
+                snd_play_pitch(snd_snowgrave, 0.4);
+                scr_sr_pose(obj_sr_ralsei_enemy, 1, 60);
+            }
+            if (melt)
+            {
+                over.ult = max(0, over.ult - 0.02);
+                over.black = max(0, over.black - 0.015);
+                with (obj_darkshape)
+                {
+                    if (!variable_instance_exists(id, "sr_boomat"))
+                        light = min(1, light + 0.05);
                 }
             }
             break;
