@@ -107,7 +107,7 @@ function scr_sr_bnew(_kind, _x, _y)
             b.mask_index = scr_sr_art("sr_fmask", 1, 8, 8);
             b.image_xscale = 7 / 16;
             b.image_yscale = 7 / 16;
-            b.grav = 0.14;
+            b.grav = 0.155;
             b.vis = 0;
             b.fling = 30;
             b.flung = 0;
@@ -469,7 +469,7 @@ function scr_sr_b_step()
             if (phase == 0)
             {
                 // out of the beam spinning, weaving side to side like a flame (wider as it grows)
-                sc = min(0.75, sc + grow);
+                sc = min(0.85, sc + grow);
                 bx += lengthdir_x(spd, dir);
                 by += lengthdir_y(spd, dir);
                 var wv = sin((life * 0.22) + seed) * min(12, 4 + (30 * sc));
@@ -493,7 +493,7 @@ function scr_sr_b_step()
                     for (var ei = 0; ei < 3; ei++)
                     {
                         var eang = 90 + ((ei - 1) * 40) + random_range(-5, 5);
-                        var esp2 = ((ei == 1) ? 3.4 : 2.5) * m;
+                        var esp2 = ((ei == 1) ? 3.9 : 2.8) * m;
                         array_push(eplan, [lengthdir_x(esp2, eang), lengthdir_y(esp2, eang)]);
                     }
                     pina = random(360);
@@ -547,7 +547,7 @@ function scr_sr_b_step()
                 }
             }
             // the hitbox: the middle of the star, not its points
-            image_xscale = ((20 * sc) + 4) / 16;
+            image_xscale = ((23 * sc) + 4) / 16;
             image_yscale = image_xscale;
             break;
         case "fember":
@@ -610,7 +610,7 @@ function scr_sr_b_step()
             }
             else
             {
-                spd = min(spd + 0.2, scr_sr_spd(5));
+                spd = min(spd + 0.22, scr_sr_spd(5.8));
                 if ((life - fling) < 25)
                     dir -= sign(w) * 0.8;
                 x += lengthdir_x(spd, dir);
@@ -874,7 +874,7 @@ function scr_sr_b_draw()
             var psp = scr_sr_art("sr_fshard", 2, 8, 4);
             var pa = flung ? dir : (a + (90 * sign(w)));
             // just before it lets go it flashes, and the way it'll leave flickers in
-            if (!flung && (fling - life) < 16)
+            if (!flung && (fling - life) < 14)
             {
                 draw_set_blend_mode(bm_add);
                 scr_sr_fbeamline(x, y, pa, 70, 0.35, c_white, ((life mod 2) == 0) ? 0.7 : 0.3, (life div 2) mod 4);
@@ -1092,7 +1092,7 @@ function scr_sr_fwarn(_x, _y, _a, _burst, _plan, _ang, _w)
             {
                 var f = k * 4;
                 draw_set_alpha(_a * (1 - (k / 14)));
-                var px = _x + (vx0 * f), py = _y + (vy0 * f) + (0.14 * f * (f + 1) / 2);
+                var px = _x + (vx0 * f), py = _y + (vy0 * f) + (0.155 * f * (f + 1) / 2);
                 draw_rectangle(px - 1, py - 1, px + 1, py + 1, false);
             }
         }
@@ -1138,7 +1138,7 @@ function scr_sr_fburst(_x, _y, _burst)
             p.a = a0 + (i * 120);
             p.r = 4;
             p.w = pinw;
-            p.fling = 40 + ((order mod 3) * 6);
+            p.fling = 36 + ((order mod 3) * 5);
         }
         snd_play_pitch(snd_spellcast, 1.3);
     }

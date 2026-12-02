@@ -295,7 +295,7 @@ function scr_sr_atk_setup()
                 sr_spawned = 0;
                 pattern_to_use = function()
                 {
-                    if (sr_spawned < 6 && timer >= 20 && ((timer - 20) mod 36) == 0)
+                    if (sr_spawned < 10 && timer >= 20 && ((timer - 20) mod 28) == 0)
                     {
                         if (sr_spawned == 0)
                             snd_play(snd_ominous);
@@ -621,7 +621,7 @@ function scr_sr_atk_tick()
             break;
         case 15:
             // the Titan Spawns are bigger here, breathe fire at the soul (they glow first), and now and then one swells
-            // up and bursts into a ring of fire (never one right next to the soul, at most two a turn)
+            // up and bursts into a ring of fire (never one right next to the soul, at most four a turn)
             var tg15 = mytarget;
             with (obj_darkshape)
             {
@@ -663,7 +663,7 @@ function scr_sr_atk_tick()
                 else
                     sr_warm = 0;
             }
-            if (t > 120 && booms < 2 && (t mod 150) == 0)
+            if (t > 90 && booms < 4 && (t mod 95) == 0)
             {
                 var pick = noone;
                 with (obj_darkshape)
@@ -679,11 +679,11 @@ function scr_sr_atk_tick()
                     snd_play_pitch(snd_chargeshot_charge, 1.2);
                 }
             }
-            // done once all six are gone
+            // done once all ten are gone
             var dmn = noone;
             with (obj_darkshape_manager)
                 dmn = id;
-            if (dmn != noone && dmn.sr_spawned >= 6 && !instance_exists(obj_darkshape) && global.turntimer > 24)
+            if (dmn != noone && dmn.sr_spawned >= 10 && !instance_exists(obj_darkshape) && global.turntimer > 24)
                 global.turntimer = 24;
             break;
         case 16:
@@ -828,7 +828,7 @@ function scr_sr_atk_tick()
                     // a star every 4 frames: sizes and angles spread out so they cover the cone, the big slow ones
                     // and the small fast ones mixed; a small fast one never comes straight at the soul
                     v17bt++;
-                    if ((v17made == 0 && v17bt >= 14) || (v17made > 0 && v17bt >= scr_sr_wait(6)))
+                    if ((v17made == 0 && v17bt >= 14) || (v17made > 0 && v17bt >= scr_sr_wait(5)))
                     {
                         if (v17made == 0)
                         {
@@ -843,8 +843,8 @@ function scr_sr_atk_tick()
                         var sy = over.cn_y + (v17spec * over.cn_ang);
                         // there's always a way through: a lane that drifts slowly up and down the band stays clear
                         var lane17 = over.cn_y + (sin(t / 40) * over.cn_ang * 0.3);
-                        if (abs(sy - lane17) < 26)
-                            sy = lane17 + ((sy < lane17) ? -26 : 26) - (sy - lane17) * 0.3;
+                        if (abs(sy - lane17) < 22)
+                            sy = lane17 + ((sy < lane17) ? -22 : 22) - (sy - lane17) * 0.3;
                         if (v17size <= 0.1 && i_ex(obj_heart) && abs(sy - (obj_heart.y + 10)) < 16)
                             sy = clamp(sy + ((sy < (obj_heart.y + 10)) ? -20 : 20), over.cn_y - (over.cn_ang / 2), over.cn_y + (over.cn_ang / 2));
                         var st = scr_sr_bnew("fstar", over.cn_x, sy);
@@ -857,7 +857,7 @@ function scr_sr_atk_tick()
                         v17made++;
                         v17bt = 0;
                     }
-                    if (v17hold >= 36)
+                    if (v17hold >= 40)
                     {
                         // the band shuts: every star still out there brakes; they go off two at a time, the farthest from
                         // Ralsei first, working back toward him
@@ -888,7 +888,7 @@ function scr_sr_atk_tick()
                         {
                             if (kind == "fstar" && phase == 1 && ctimer == 1)
                             {
-                                ctimer = -(rnk div 2) * 10;
+                                ctimer = -(rnk div 2) * 8;
                                 loud = ((rnk mod 2) == 0);
                             }
                         }
