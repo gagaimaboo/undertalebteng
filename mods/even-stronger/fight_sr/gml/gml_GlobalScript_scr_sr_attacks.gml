@@ -743,22 +743,15 @@ function scr_sr_atk_tick()
                 over.black = min(0.9, over.black + 0.05);
                 over.ult = min(1, over.ult + 0.04);
             }
-            // the walls of fire: Snowgrave's pillar, three columns of it up each side of the screen
-            if (t >= 4 && (!melt || (t mod 2) == 0) && t < (dur - 30))
+            // the walls of fire: Snowgrave's pillar, three columns of it up each side of the screen (obj_sr_pillar)
+            if (!i_ex(obj_sr_pillar))
+                pil19 = instance_create(0, 0, obj_sr_pillar);
+            with (obj_sr_pillar)
             {
-                var cols = [20, 62, 104, 536, 578, 620];
-                var cy0 = [560, 600, 520, 520, 600, 560];
-                for (var ci = 0; ci < 6; ci++)
-                {
-                    var fl = scr_sr_bnew("fflake", camerax() + cols[ci], cameray() + cy0[ci]);
-                    fl.gravity = melt ? 0.5 : -2;
-                    fl.vspeed = sin(t / 2) * 0.5;
-                    if (melt)
-                        fl.y = cameray() - 20 - random(60);
-                    fl.siner = t / 2;
-                    fl.fframe = ((ci + t) mod 2) * 3;
-                    fl.melt = melt;
-                }
+                pt = other.t;
+                endt = other.dur - 30;
+                if (other.melt && meltt < 0)
+                    meltt = other.t;
             }
             if (t == 4)
                 snd_play_pitch(snd_snowgrave, 0.6);

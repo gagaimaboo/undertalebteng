@@ -44,3 +44,5 @@ if (atk == 19)
     global.monsterhp[0] = 1;
     global.monsterhp[1] = 1;
 }
+with (obj_sr_pillar)
+    instance_destroy();

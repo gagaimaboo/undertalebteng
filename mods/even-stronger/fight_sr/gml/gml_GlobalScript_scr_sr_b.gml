@@ -301,9 +301,9 @@ function scr_sr_b_step()
             x += lengthdir_x(spd, dir);
             y += lengthdir_y(spd, dir);
             image_angle = pointy ? dir : (dir - 90);
-            if (pointy && (life mod 2) == 0)
+            if (pointy && (life mod 3) == 0 && instance_number(obj_sr_b) < 320)
             {
-                // a trail of heat behind a flame, and now and then an ember drifting off it
+                // a trail of heat behind a flame, and now and then an ember drifting off it (fewer when the screen's full)
                 var ht = scr_sr_bnew("faft", x - lengthdir_x(6, dir), y - lengthdir_y(6, dir));
                 ht.spr = scr_sr_art("sr_fshard", 2, 8, 4);
                 ht.fr = 1;
@@ -315,7 +315,7 @@ function scr_sr_b_step()
                 ht.image_alpha = 0.45;
                 ht.fade = 0.07;
                 ht.grow2 = -0.04;
-                if (irandom(2) == 0)
+                if (irandom(2) == 0 && instance_number(obj_sr_b) < 200)
                 {
                     var em = scr_sr_bnew("faft", x + random_range(-4, 4), y + random_range(-4, 4));
                     em.spr = scr_sr_art("sr_fshard", 2, 8, 4);
@@ -1314,7 +1314,7 @@ function scr_sr_dsboom(_target)
         sw.r1 = 90 + (k * 40);
         sw.image_alpha = 1 - (k * 0.3);
     }
-    for (var k = 0; k < 12; k++)
+    for (var k = 0; k < ((instance_number(obj_sr_b) > 260) ? 5 : 12); k++)
     {
         var db = scr_sr_bnew("faft", x, y);
         db.spr = scr_sr_art("sr_fshard", 2, 8, 4);
@@ -1379,6 +1379,8 @@ function scr_sr_dsupdate(_tg)
 // embers coming off a burning Titan Spawn (the ult): _n of them, drifting up and fading
 function scr_sr_dsember(_x, _y, _n)
 {
+    if (instance_number(obj_sr_b) > 260)
+        _n = min(_n, 3);
     for (var i = 0; i < _n; i++)
     {
         var e = scr_sr_bnew("faft", _x + random_range(-22, 22), _y + random_range(-22, 22));
@@ -1392,5 +1394,67 @@ function scr_sr_dsember(_x, _y, _n)
         e.col = choose(c_white, c_orange, make_color_rgb(255, 200, 120));
         e.addb = (_n == 1);
         e.fade = (_n > 1) ? 0.03 : 0.05;
+    }
+}
+
+// the ult's walls of fire. Chapter 2's Snowgrave spawns a snowflake every frame per column that rises (gravity -2),
+// twists, and draws itself plus two mirrored copies swinging out either side; here that's worked out straight from
+// the frame number instead of ~180 live instances: a flake spawned at frame ts is n frames old, so it's at
+// y0 + n*v0 - n(n+1) with v0 = sin(ts/2)/2 and siner = ts/2 + n (the same numbers the instances had)
+function scr_sr_pillardraw()
+{
+    var flsp = scr_sr_art("sr_fstar", 4, 16, 16);
+    var cols = [20, 62, 104, 536, 578, 620];
+    var cy0 = [560, 600, 520, 520, 600, 560];
+    var cx = camerax(), cyy = cameray();
+    // rising
+    for (var n = 1; n <= 24; n++)
+    {
+        var ts = pt - n;
+        if (ts < 4 || ts >= endt || (meltt >= 0 && ts >= meltt))
+            continue;
+        var v0 = sin(ts / 2) * 0.5;
+        var sn = (ts / 2) + n;
+        var sw = sin(sn / 3);
+        var tw = sin(sn) * 2;
+        for (var c = 0; c < 6; c++)
+        {
+            var yy = cyy + cy0[c] + (n * v0) - (n * (n + 1));
+            if (yy < (cyy - 50))
+                continue;
+            var fx = cx + cols[c];
+            var fr = ((c + ts) mod 2) * 3;
+            draw_sprite_ext(flsp, fr, fx, yy, tw, 2, 0, c_white, 1);
+            draw_sprite_ext(flsp, fr, fx + (sw * 45), yy, sw * 2, 2, 0, c_white, 1);
+            draw_sprite_ext(flsp, fr, fx - (sw * 45), yy, sw * 2, 2, 0, c_white, 1);
+        }
+    }
+    // melting: every other frame a flake drips down from the top, darkening and fading
+    if (meltt >= 0)
+    {
+        var mcol = make_color_rgb(150, 40, 30);
+        for (var n = 1; n <= 29; n++)
+        {
+            var ts = pt - n;
+            if (ts < meltt || ts >= endt || (ts mod 2) != 0)
+                continue;
+            var al = 1 - (0.035 * n);
+            if (al <= 0)
+                continue;
+            var v0 = sin(ts / 2) * 0.5;
+            var sn = (ts / 2) + n;
+            var sw = sin(sn / 3);
+            var tw = sin(sn) * 2;
+            for (var c = 0; c < 6; c++)
+            {
+                var r = frac(abs(sin((ts * 12.9898) + (c * 78.233)) * 43758.5453));
+                var yy = cyy - 20 - (r * 60) + (n * v0) + (0.25 * n * (n + 1));
+                var fx = cx + cols[c];
+                var fr = ((c + ts) mod 2) * 3;
+                draw_sprite_ext(flsp, fr, fx, yy, tw, 2, 0, mcol, al);
+                draw_sprite_ext(flsp, fr, fx + (sw * 45), yy, sw * 2, 2, 0, mcol, al);
+                draw_sprite_ext(flsp, fr, fx - (sw * 45), yy, sw * 2, 2, 0, mcol, al);
+            }
+        }
     }
 }

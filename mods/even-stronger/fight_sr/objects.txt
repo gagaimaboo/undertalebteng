@@ -13,5 +13,6 @@ obj_sr_ending
 obj_sr_heart depth=-40
 obj_sr_b parent=obj_collidebullet depth=-22
 obj_sr_over depth=-8
+obj_sr_pillar depth=-22
 obj_sr_hoj visible=0
 obj_sr_susiepop
