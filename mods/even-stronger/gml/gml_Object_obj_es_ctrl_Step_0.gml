@@ -34,8 +34,8 @@ if (instance_exists(obj_battlecontroller) && global.fighting == 1)
         var mul = (global.flag[2451] == 1) ? 1.1 : 1.2;
         for (var i = 0; i < 3; i++)
         {
-            // (not the knight: its 9500 is exact)
-            if (!scr_es_knightfight() && global.monster[i] == 1 && global.monsterhp[i] > 0 && global.monsterhp[i] >= global.monstermaxhp[i])
+            // (not the knight: its 9500 is exact; nor Susie and Ralsei, theirs are tuned by hand)
+            if (!scr_es_knightfight() && !scr_es_srfight() && global.monster[i] == 1 && global.monsterhp[i] > 0 && global.monsterhp[i] >= global.monstermaxhp[i])
             {
                 global.monstermaxhp[i] = ceil(global.monstermaxhp[i] * mul);
                 global.monsterhp[i] = global.monstermaxhp[i];

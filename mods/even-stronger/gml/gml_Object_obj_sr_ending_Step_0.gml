@@ -96,31 +96,23 @@ switch (stage)
         }
         break;
     case 3:
-        // she drops her axe; the battle's over
+        // she drops her axe; the battle's over. Even Stronger closes it by hand (like the old Queen fight did), and
+        // the carnival takes it from there (scr_es_city07_step)
         if (t == 20)
         {
             snd_play(snd_bump);
-            global.monster[0] = 0;
-            global.battlemsg[0] = "* Susie dropped her axe.";
-            global.mnfight = 2;
-            global.turntimer = 1;
-            stage = 4;
-            t = 0;
-        }
-        break;
-    case 4:
-        // once the battle has closed
-        if (!global.fighting && !i_ex(obj_battlecontroller))
-        {
-            endt++;
-            if (endt == 40)
+            with (obj_sr_susie_enemy)
             {
-                // Even Stronger: Ralsei is dead (a kill), the carnival takes it from here (scr_es_city07_step)
-                global.flag[2468] = 1;
-                global.flag[2452] += 1;
-                global.es_srfight = 0;
-                instance_destroy();
+                pose = 3;
+                scr_shakeobj();
             }
+        }
+        if (t == 80)
+        {
+            global.flag[2468] = 1;
+            global.flag[2452] += 1;
+            scr_es_sr_teardown();
+            instance_destroy();
         }
         break;
 }

@@ -303,6 +303,10 @@ function scr_es_city07_step()
     if (con == 10 && !instance_exists(obj_cutscene_master))
     {
         con = 11;
+        // back to their overworld sprites, feet where they were, before anyone's position is read
+        scr_es_sr_pose(kr_actor, obj_mainchara.lsprite, 0, false);
+        scr_es_sr_pose(su_actor, spr_susie_walk_left_dw, 0, false);
+        scr_es_sr_pose(ra_actor, spr_ralsei_walk_left, 0, false);
         with (obj_actor)
             visible = 0;
         var sm = scr_dark_marker(su_actor.x, su_actor.y, spr_susie_walk_left_dw);
@@ -666,4 +670,60 @@ function scr_es_sr_after()
     else
         c_wait(60);
     c_var_instance(id, "con", 13);
+}
+
+// the battle, closed by hand at the end (everything the battle made goes, Kris and Noelle are back in the carnival)
+function scr_es_sr_teardown()
+{
+    snd_free_all();
+    global.es_srfight = 0;
+    with (obj_sr_atk)
+        instance_destroy();
+    with (obj_sr_b)
+        instance_destroy();
+    with (obj_sr_over)
+        instance_destroy();
+    with (obj_sr_pillar)
+        instance_destroy();
+    with (obj_monsterparent)
+        instance_destroy();
+    with (obj_bulletparent)
+        instance_destroy();
+    with (obj_heroparent)
+        instance_destroy();
+    with (obj_writer)
+        instance_destroy();
+    with (obj_face)
+        instance_destroy();
+    with (obj_growtangle)
+        instance_destroy();
+    with (obj_heart)
+        instance_destroy();
+    with (obj_tensionbar)
+        instance_destroy();
+    with (obj_battlealphaer)
+        instance_destroy();
+    with (obj_darkener)
+        instance_destroy();
+    with (obj_deathanim)
+        instance_destroy();
+    if (i_ex(obj_battleback))
+    {
+        with (obj_battleback)
+            destroy = 1;
+    }
+    with (obj_battlecontroller)
+        instance_destroy();
+    global.fighting = 0;
+    global.interact = 1;
+    with (obj_mainchara)
+    {
+        visible = 1;
+        cutscene = 1;
+    }
+    with (obj_caterpillarchara)
+    {
+        visible = 1;
+        image_alpha = 1;
+    }
 }
