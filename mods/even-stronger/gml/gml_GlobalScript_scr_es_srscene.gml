@@ -42,8 +42,7 @@ function scr_es_sr_battle(_sm, _rm)
     global.sr_start = 1;
     global.es_srfight = 1;
     global.es_srnerf = 1;
-    // the track: "Vs Susie - Remix Cover" by Vetrom (music/es_srfight.ogg) once it's in; until then the weird
-    // route's Berdly theme
+    // the track: "vs. susie (arrangement)" by rundown (music/es_srfight.ogg); without it, the weird route's Berdly theme
     global.flag[9] = 2;
     snd_free_all();
     var trk = "berdly_battle_heartbeat_true.ogg";

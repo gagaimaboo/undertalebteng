@@ -32,10 +32,11 @@ function scr_sr_laneaxes(_lanes, _hs)
     scr_sr_pose(obj_sr_susie_enemy, 1, 18);
 }
 
-// Susie winds up, the box edge flashes, then a buster as big as the box hits the soul
-function scr_sr_bigbuster_warn(_col)
+// Susie winds up (and the box edge flashes, unless _flash is false), then a buster as big as the box hits the soul.
+// The ones that change the soul come with no flash.
+function scr_sr_bigbuster_warn(_col, _flash = true)
 {
-    warn = 22;
+    warn = _flash ? 22 : 0;
     warncol = _col;
     warnside = 0;
     scr_sr_pose(obj_sr_susie_enemy, 2, 45);
@@ -434,7 +435,7 @@ function scr_sr_atk_tick()
             }
             // ...then a red buster as big as the box: purple
             if (t == 92)
-                scr_sr_bigbuster_warn(c_red);
+                scr_sr_bigbuster_warn(c_red, false);
             if (t == 114)
                 scr_sr_bigbuster(2, c_red);
             // purple: the axes ride the strings, and come back down them
@@ -453,7 +454,7 @@ function scr_sr_atk_tick()
                 scr_sr_laneaxes(seq2[k2], -5.8);
             // ...then a green buster: Gerson's soul
             if (t == 96)
-                scr_sr_bigbuster_warn(c_lime);
+                scr_sr_bigbuster_warn(c_lime, false);
             if (t == 118)
                 scr_sr_bigbuster(1, c_lime);
             break;
@@ -567,7 +568,7 @@ function scr_sr_atk_tick()
             {
                 full_timer--;
                 if (full_timer == 46)
-                    scr_sr_bigbuster_warn(make_color_rgb(213, 53, 217));
+                    scr_sr_bigbuster_warn(make_color_rgb(213, 53, 217), false);
                 if (full_timer == 24)
                     scr_sr_bigbuster(2, make_color_rgb(213, 53, 217));
                 if (full_timer <= 2 && global.turntimer > 1)

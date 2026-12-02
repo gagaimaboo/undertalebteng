@@ -133,6 +133,7 @@ it couldn't place, so send that list over.
 
 - Berdly's death: Undertale's monster vaporize effect and sound (Toby Fox), ported from the Undertale decompile.
 - Roaring Knight fight: "Nuzlocke" by **wd gaster (photons_negative)** and **audacitation**. Go check them out, they make some very good fan tracks!
+- Susie & Ralsei fight: "vs. susie (arrangement)" by **rundown**.
 
 ## Building
 

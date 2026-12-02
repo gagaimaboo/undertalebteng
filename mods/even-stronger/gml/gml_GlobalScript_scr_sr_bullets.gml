@@ -220,7 +220,8 @@ function scr_sr_axe(_y, _hs, _vs)
     a.vspeed = _vs;
     a.target = mytarget;
     a.damage = global.monsterat[0] * 5;
-    snd_play_pitch(snd_spearappear, 1.4);
+    // Chapter 1's own throw sound (Susie's axe attack plays snd_laz_c as she swings)
+    snd_play(snd_laz_c);
     return a;
 }
 
