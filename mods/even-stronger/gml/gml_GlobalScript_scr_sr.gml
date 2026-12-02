@@ -246,6 +246,9 @@ function scr_sr_damagefilter(_who, _dmg)
     if (!i_ex(global.monsterinstance[_who]))
         return _dmg;
     var inst = global.monsterinstance[_who];
+    // every other battle goes straight through (this runs inside scr_damage_enemy for all of them)
+    if (inst.object_index != obj_sr_susie_enemy && inst.object_index != obj_sr_ralsei_enemy)
+        return _dmg;
     // after the ult, any hit at all is the last one
     if (global.sr_ralseikillable && _dmg > 0)
         return max(_dmg, global.monsterhp[_who]);

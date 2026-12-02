@@ -256,6 +256,19 @@ function scr_es_test_tick()
                     }
                 }
                 break;
+            case "dmgall":
+                // hit every enemy through scr_damage_enemy, like an ability does
+                if (instance_exists(obj_battlecontroller))
+                for (var di = 0; di < 3; di++)
+                {
+                    if (global.monster[di] == 1 && i_ex(global.monsterinstance[di]))
+                    {
+                        caster = 0;
+                        star = di;
+                        scr_damage_enemy(di, real(n1));
+                    }
+                }
+                break;
             case "slashall":
                 // kill every enemy the way X-Slash does (a real kill, not a freeze)
                 if (instance_exists(obj_battlecontroller))

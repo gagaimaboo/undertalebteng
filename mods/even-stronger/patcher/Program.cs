@@ -26,7 +26,7 @@ namespace EvenStronger;
 
 static class Program
 {
-    const string EsVersion = "0.1.57";
+    const string EsVersion = "0.1.58";
     const string MarkerCode = "gml_GlobalScript_scr_es_version";
     // modinfo.txt (key=value) lets the same patcher build another mod (the fight test); defaults = Even Stronger
     static string Version = EsVersion;
