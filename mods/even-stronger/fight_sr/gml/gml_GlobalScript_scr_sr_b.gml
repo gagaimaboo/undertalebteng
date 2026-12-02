@@ -293,6 +293,33 @@ function scr_sr_b_step()
             x += lengthdir_x(spd, dir);
             y += lengthdir_y(spd, dir);
             image_angle = pointy ? dir : (dir - 90);
+            if (pointy && (life mod 2) == 0)
+            {
+                // a trail of heat behind a flame, and now and then an ember drifting off it
+                var ht = scr_sr_bnew("faft", x - lengthdir_x(6, dir), y - lengthdir_y(6, dir));
+                ht.spr = scr_sr_art("sr_fshard", 2, 8, 4);
+                ht.fr = 1;
+                ht.xs = 1.5;
+                ht.ys = 1.1;
+                ht.ang = dir;
+                ht.col = merge_color(c_orange, c_red, 0.5);
+                ht.addb = 1;
+                ht.image_alpha = 0.45;
+                ht.fade = 0.07;
+                ht.grow2 = -0.04;
+                if (irandom(2) == 0)
+                {
+                    var em = scr_sr_bnew("faft", x + random_range(-4, 4), y + random_range(-4, 4));
+                    em.spr = scr_sr_art("sr_fshard", 2, 8, 4);
+                    em.fr = 0;
+                    em.xs = 0.35;
+                    em.ys = 0.35;
+                    em.ang = 90;
+                    em.dir = 90 + random_range(-30, 30);
+                    em.spd = 0.6 + random(0.8);
+                    em.fade = 0.04;
+                }
+            }
             if (life > maxlife)
             {
                 image_alpha -= 0.1;
@@ -610,6 +637,14 @@ function scr_sr_b_step()
             image_xscale = 8 / 16;
             image_yscale = image_xscale;
             break;
+        case "shock":
+            // a ring of heat rushing out from a burst
+            active = 0;
+            r += max(1, (r1 - r) * 0.22);
+            image_alpha -= 0.06;
+            if (image_alpha <= 0)
+                instance_destroy();
+            break;
         case "faft":
             active = 0;
             image_alpha -= fade;
@@ -850,6 +885,19 @@ function scr_sr_b_draw()
             draw_sprite_ext(psp, 1, x, y, 2, 1.7, pa, c_red, vis * 0.35);
             draw_set_blend_mode(bm_normal);
             draw_sprite_ext(psp, 0, x, y, 1.6, 1.4, pa, c_white, vis);
+            break;
+        case "shock":
+            draw_set_blend_mode(bm_add);
+            draw_set_alpha(image_alpha);
+            draw_set_color(make_color_rgb(255, 150, 40));
+            for (var ri = 0; ri < 4; ri++)
+                draw_circle(x, y, r - ri, true);
+            draw_set_alpha(image_alpha * 0.5);
+            draw_set_color(make_color_rgb(255, 230, 160));
+            draw_circle(x, y, r + 2, true);
+            draw_set_alpha(1);
+            draw_set_color(c_white);
+            draw_set_blend_mode(bm_normal);
             break;
         case "faft":
             if (addb)
@@ -1159,6 +1207,20 @@ function scr_sr_dsbreath(_target)
     f.image_yscale = 9 / 16;
     f.burn = 1;
     f.target = _target;
+    // the flare at its mouth
+    var mf = scr_sr_bnew("faft", f.x, f.y);
+    mf.spr = scr_sr_art("sr_fstar", 4, 16, 16);
+    mf.fr = 1;
+    mf.xs = 0.6;
+    mf.ys = 0.6;
+    mf.ang = random(360);
+    mf.col = c_orange;
+    mf.addb = 1;
+    mf.image_alpha = 0.8;
+    mf.fade = 0.16;
+    mf.grow2 = 0.07;
+    if ((sr_breath mod 8) == 0)
+        snd_play_pitch(snd_rocket, 1.5 + random(0.2));
 }
 
 // it bursts: a ring of fire with a gap, flying out from where it was
@@ -1190,4 +1252,32 @@ function scr_sr_dsboom(_target)
     e.maxlife = 10;
     e.image_xscale = 2;
     e.image_yscale = 2;
+    // a white-hot flash, two rings of heat rushing out, and burning debris
+    var fl = scr_sr_bnew("faft", x, y);
+    fl.spr = scr_sr_art("sr_fstar", 4, 16, 16);
+    fl.fr = 2;
+    fl.xs = 1.6;
+    fl.ys = 1.6;
+    fl.addb = 1;
+    fl.fade = 0.11;
+    fl.grow2 = 0.3;
+    for (var k = 0; k < 2; k++)
+    {
+        var sw = scr_sr_bnew("shock", x, y);
+        sw.r = 8 + (k * 4);
+        sw.r1 = 90 + (k * 40);
+        sw.image_alpha = 1 - (k * 0.3);
+    }
+    for (var k = 0; k < 12; k++)
+    {
+        var db = scr_sr_bnew("faft", x, y);
+        db.spr = scr_sr_art("sr_fshard", 2, 8, 4);
+        db.fr = 0;
+        db.dir = random(360);
+        db.ang = db.dir;
+        db.spd = 2 + random(4);
+        db.xs = 0.6 + random(0.5);
+        db.ys = db.xs;
+        db.fade = 0.035;
+    }
 }

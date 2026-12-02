@@ -29,3 +29,4 @@ side = 0;
 
 rnk = 0;
 pointy = 0;
+r1 = 60;

@@ -627,7 +627,7 @@ function scr_sr_atk_tick()
             {
                 if (!variable_instance_exists(id, "sr_breath"))
                 {
-                    sr_breath = 70 + irandom(70);
+                    sr_breath = 34 + irandom(30);
                     sr_warm = 0;
                     sr_boom = 0;
                     image_xscale = 1.7;
@@ -644,7 +644,7 @@ function scr_sr_atk_tick()
                         instance_destroy();
                     }
                 }
-                else if (active && light < 0.6 && i_ex(obj_heart) && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) < 200)
+                else if (active && light < 0.8 && i_ex(obj_heart) && point_distance(x, y, obj_heart.x + 10, obj_heart.y + 10) < 220)
                 {
                     sr_breath--;
                     if (sr_breath == 20)
@@ -656,7 +656,7 @@ function scr_sr_atk_tick()
                         scr_sr_dsbreath(tg15);
                     if (sr_breath <= -14)
                     {
-                        sr_breath = 90 + irandom(60);
+                        sr_breath = 70 + irandom(50);
                         sr_warm = 0;
                     }
                 }
@@ -678,16 +678,6 @@ function scr_sr_atk_tick()
                     booms++;
                     snd_play_pitch(snd_chargeshot_charge, 1.2);
                 }
-            }
-            // Ralsei's dark fire
-            var gap15 = max(scr_sr_wait(34), scr_sr_wait(56) - floor(t / 60) * 3);
-            if (t > 40 && (t mod gap15) == 0)
-            {
-                var df = scr_sr_bnew("dark", scr_sr_box_r() + 10, scr_sr_box_t() + 10 + random(scr_sr_box_b() - scr_sr_box_t() - 20));
-                df.dir = point_direction(df.x, df.y, obj_heart.x + 10, obj_heart.y + 10);
-                df.spd = scr_sr_spd(2.6);
-                df.maxlife = 200;
-                scr_sr_pose(obj_sr_ralsei_enemy, 1, 30);
             }
             // done once all six are gone
             var dmn = noone;

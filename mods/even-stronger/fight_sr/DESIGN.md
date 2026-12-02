@@ -94,7 +94,9 @@ Ralsei can be killed and the ending cutscene plays (my own take).
   eighths, Ch5's eighth), faster, in a wider box. Ralsei sings THE WORLD REVOLVING (from the user's MIDI,
   190 BPM): the intro hook is sung only, every lead note is sung and flies at you on its beat.
 - Attack 10: Susie's ring (own take on Jevil's spade ring). Attack 12: Gerson's real shell pinball.
-  Attack 15: Chapter 4's real Titan Spawn bullets and soul light.
+  Attack 15: Chapter 4's real Titan Spawn bullets and soul light (Ch4's own obj_heart light-aura draw, patched into
+  Ch2's heart, patches/bright.es). The spawns are 1.7x bigger here, breathe fire at the soul (they glow first) and
+  up to twice a turn one swells and bursts into a ring of fire with a gap. No dark fire from Ralsei.
 - Fire: the Roaring Knight's dark fire (Ch3 spr_roaring_fire2) and ground fire (spr_rk_split_flame) for
   Ralsei; Ch4's incense fireball for the fire trail and the grid fires; Ch4 Titan Spawn sprite.
 - Gates: Susie at 0 HP is down (HP stays 1), her finale (12) comes next, then the cutscene. Ralsei is
