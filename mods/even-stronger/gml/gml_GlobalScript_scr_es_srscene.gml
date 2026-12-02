@@ -50,6 +50,7 @@ function scr_es_sr_battle(_sm, _rm)
         trk = "es_srfight.ogg";
     global.currentsong[0] = snd_init(trk);
     global.currentsong[1] = mus_loop(global.currentsong[0]);
+    audio_sound_pitch(global.currentsong[1], 1);
     global.flag[54] = 0;
     // a game over comes back to right here
     scr_tempsave();
@@ -81,6 +82,9 @@ function scr_es_sr_pose(_a, _spr, _img, _flip)
 
 function scr_es_city07_step()
 {
+    // walking in (or back in after a game over): the city's slowed music, until the scene starts
+    if (con == -1 && !global.fighting && variable_global_exists("es_musfree") && global.es_musfree == 1)
+        global.es_musfree = 0;
     // ---- Kris walks in
     if (con == -1 && obj_mainchara.x > (x - 60))
     {
@@ -92,6 +96,8 @@ function scr_es_city07_step()
         con = 1;
         global.interact = 1;
         global.facing = 1;
+        // from here to the end of the fight the music plays at its own speed (not the city's quarter speed)
+        global.es_musfree = 1;
         es_jt = 0;
         es_ev = 0;
         cutscene_master = scr_cutscene_make();
@@ -346,6 +352,7 @@ function scr_es_city07_step()
         global.facing = 0;
         global.plot = 99;
         global.es_srfight = 0;
+        global.es_musfree = 0;
         obj_mainchara.visible = 1;
         obj_mainchara.cutscene = 0;
         with (obj_caterpillarchara)
@@ -607,6 +614,7 @@ function scr_es_sr_event(_ev)
 function scr_es_sr_retryscene()
 {
     con = 6;
+    global.es_musfree = 1;
     global.interact = 1;
     global.facing = 1;
     es_ev = 0;
