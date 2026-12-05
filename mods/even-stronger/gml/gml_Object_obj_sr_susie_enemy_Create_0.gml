@@ -1,0 +1,18 @@
+scr_enemy_object_init();
+image_speed = 0;
+image_xscale = 2;
+image_yscale = 2;
+siner = 0;
+talked = 0;
+attacked = 0;
+rtimer = 0;
+talktimer = 0;
+pose = 0;
+posetimer = 0;
+candodge = 0;
+mytarget = 0;
+sprite_index = spr_susieb_idle;
+idlesprite = spr_susieb_idle;
+hurtsprite = spr_susieb_hurt;
+sparedsprite = spr_susieb_defeat;
+talkmax = 200;

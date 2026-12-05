@@ -1,0 +1,3 @@
+# Copied from the player's own Chapter 1 at patch time. Names only.
+# Susie's axe from her Chapter 1 fight
+sprite spr_axebullet_b

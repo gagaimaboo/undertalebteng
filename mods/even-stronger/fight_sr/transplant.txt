@@ -1,0 +1,4 @@
+# Copied from the player's own Chapter 3 at patch time. Names only.
+# the Roaring Knight's dark fire: Ralsei's dark fire, and the burning walls
+sprite spr_roaring_fire2
+sprite spr_rk_split_flame
