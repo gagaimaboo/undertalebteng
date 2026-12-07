@@ -1,3 +1,6 @@
 # mobile artifact build (tools/artifact/build.py)
 .artifact-cache/
 .artifact-build/
+
+# kept on the local machine only, never pushed
+mods/even-stronger/
